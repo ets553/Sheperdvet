@@ -40,6 +40,8 @@ Contact details in any lead include only family members who each consented.
 | D9 | Possible broker fee: a broker pays for its realtors' service without using it. |
 | D10 | Lead prices are set by admins; discounts must be possible. |
 | D11 | Each realtor is a framework business; a broker is a separate business that realtors affiliate with. |
+| D12 | A consumer belongs to one family only (storyboard change: no multi-household membership; a helper joins as a viewer). |
+| D13 | "Why?" reasons are never shown to any business (product rule, since framework sharing is all or nothing). Proposed. |
 
 ## Section 0: core model (agreed)
 
@@ -50,17 +52,18 @@ Contact details in any lead include only family members who each consented.
 | Broker | A second kind of business | Framework | New (NEW-6) | MVP |
 | Realtor belongs to broker; broker approves 20% model | Business affiliation with parent approvals | Framework | New (NEW-5) | MVP |
 | Broker pays for its realtors | Sponsored billing | Framework | New (NEW-11) | Later |
-| Consumer | Consumer account | Framework | Built; self-signup Check (NEW-3) | MVP |
-| Family | Families | Framework | Built; roles and one-family rule Check (NEW-4) | MVP |
+| Consumer | Consumer account (self-signup with no business) | Framework | Built | MVP |
+| Family | Families with roles; one family per consumer | Framework | Built | MVP |
 | Consumer ↔ realtor relationship | Consent-based connection | Framework | Built | MVP |
 | Open lead sold to up to 4 realtors | Brokered connections with a cap | Framework | New (NEW-1) | MVP |
 | Buy leads by area | Consumer matching subscriptions | Framework + settings | New (NEW-7) | MVP |
 | House | Shared asset with consumer links and "listed by" business | Framework + settings (A4 catalog) | Built mechanism; sharing Check (NEW-9) | MVP |
+| What a connected realtor sees | All-or-nothing sharing; "Why?" reasons never shown to businesses (product rule) | Framework + Product | Built; detailed sharing New (NEW-13, Later) | MVP |
 | Houses from the MLS feed | Scheduled import job | Product, on B1 | B1 on roadmap | MVP |
-| House profile | Consumer needs / profile fields | Framework + settings | Check (relates to Advertising spec) | MVP |
-| Listing agent subscription; free tier for non-subscribers | Plan entitlements; free plan | Framework | Check (NEW-10) | MVP |
+| House profile | Consumer profile fields (owner answered "sure"; read as existing) | Framework + settings | Built (confirm) | MVP |
+| Listing agent subscription; free tier for non-subscribers | Plan feature gating; free plan | Framework | Built | MVP |
 | Per-lead price | Usage-based billing with admin-set prices | Framework | On roadmap (A3); price list New (NEW-12) | MVP |
-| Discounts | Coupons (incl. on usage) | Framework | On roadmap (A3); usage Check | MVP |
+| Discounts | Coupons (subscriptions); discounts on lead charges | Framework | On roadmap (A3); usage discounts New (NEW-12) | MVP |
 | 20% at closing | One-off invoices | Framework | New (NEW-8, under A3) | Later |
 | Match notification | Notifications + email | Framework | On roadmap (B2); email Built | MVP |
 | Industry wording | Rename + real-estate template | Framework + settings | On roadmap (A4) | MVP |
@@ -69,29 +72,26 @@ Contact details in any lead include only family members who each consented.
 
 | ID | Addition | Generic because | Priority | Status |
 |---|---|---|---|---|
-| NEW-1 | Brokered connections with a cap: up-front consent to up to N businesses of a kind; consent wording and channel recorded; platform creates connections; consumer told who | Any marketplace or lead-gen product | MVP | New |
+| NEW-1 | Brokered connections with a cap: up-front consent to up to N businesses of a kind; consent record stores wording, time and channels (phone, text, email); platform creates connections; consumer told who | Any marketplace or lead-gen product | MVP | New (consent-record part pending check 7) |
 | NEW-2 | Assignment and member-scoped visibility | Any CRM-style product with teams | Later | New |
-| NEW-3 | Consumer self-signup with no business | Any marketplace | MVP | Check |
-| NEW-4 | Family roles; one primary family per consumer | Families in any industry | MVP | Check |
 | NEW-5 | Business affiliations with parent approvals | Franchises, agencies, independent contractors | MVP | New |
 | NEW-6 | More than one kind of business per product | Two-sided B2B products | MVP | New (possibly part of A4) |
 | NEW-7 | Consumer matching subscriptions | Lead-gen, related to Advertising spec | MVP | New |
 | NEW-8 | One-off invoices for amounts known later | Success fees, commissions | Later | New (A3) |
 | NEW-9 | Shared assets: many-to-many consumer links with a type; "listed by" business | Inventory, rentals, events | MVP | Check |
-| NEW-10 | Plan entitlements and a free plan | Freemium SaaS | MVP | Check |
 | NEW-11 | Sponsored billing: parent business pays for affiliates | Franchises, agencies | Later | New |
-| NEW-12 | Admin-managed prices for usage charges; discounts on usage | Any usage-billed product | MVP | New (A3) |
+| NEW-12 | Admin-managed prices for usage charges; discounts on usage charges | Any usage-billed product | MVP | New (A3) |
+| NEW-13 | Detailed sharing settings: share some data with a business, not all | Privacy-sensitive products | Later | New |
+
+Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one family), NEW-10 (plan gating, free plan).
 
 ## Checks for the owner
 
-1. Consumer self-signup with no business?
-2. Family roles; consumer in more than one family?
-3. Shared assets; asset linked to a business?
-4. Plan feature gating; free plan?
-5. A3 coupons on usage charges?
-6. Granularity of "consumer chooses what the business may see"?
-7. Consent stores exact wording and channel?
-8. Consumer custom profile fields?
+Answered: self-signup yes; family roles yes, one family only; plan gating and free plan yes; coupons on usage no; sharing all or nothing; consumer profile fields "sure" (read as yes).
+
+Still open:
+3. Assets: one house shared by many consumers (Option A), or one copy per consumer (Option B)? Can an asset be linked to a business?
+7. When a consumer approves a connection, does the framework store the consent wording, time and channels, or only "approved, on date"?
 
 ## Open questions (product)
 
