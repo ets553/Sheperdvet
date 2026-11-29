@@ -342,7 +342,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     { id: 'home', name: 'Home', url: 'nestmatch.com', purpose: 'The landing page: what Nestmatch does in one line, search straight from the hero, how it works, households, value badges, markets, and a pitch to agents.', tryit: 'Type a ZIP code in the hero search and press Search. “Start matching” opens the app storyboard in a new tab.' },
     { id: 'search', name: 'Search', url: 'nestmatch.com/homes?area=denver', purpose: 'Listing search from the MLS feed, with value badges, a map, and the MLS attribution every listing needs.', tryit: 'Tick “Good value or better”, sort by best value, then open a listing.' },
     { id: 'listing', name: 'Listing page', url: 'nestmatch.com/homes/4120-larkspur-lane', purpose: 'One home: the value estimate with its comparable sales, a payment estimate, and an “ask about this home” form that records consent before any lead is sold.', tryit: 'Fill in the form, read the consent text, and send it. The confirmation says who will reply.' },
-    { id: 'agents', name: 'For agents', url: 'nestmatch.com/agents', purpose: 'Sells to agents and brokerages: lead types, the website and widget, plans, and common questions.', tryit: 'Open the FAQ about represented buyers. “Join as an agent” opens the realtor portal storyboard.' },
+    { id: 'agents', name: 'For agents', url: 'nestmatch.com/agents', purpose: 'Sells to realtors and brokers: area leads paid per lead or at closing, free matches, the listing agent subscription, the listings plugin add-on, and verification.', tryit: 'Open the FAQ “How many realtors get the same lead?”. “Join as a realtor” opens the realtor portal storyboard.' },
     { id: 'privacy', name: 'Privacy choices', url: 'nestmatch.com/privacy/choices', purpose: 'Privacy controls required by state laws: sharing choices, and requests to see, correct or delete your data.', tryit: 'Submit a delete request. It gets an ID and a due date, like the requests in the admin console.' },
   ];
   const st = { page: 'home', loc: 'zip', onlyGood: false, sort: 'Newest', type: 'Any type', maxPrice: 'Any price', saved: new Set(), listing: 'p1', sent: false, prReq: null };
@@ -446,15 +446,16 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         </div>
         <aside class="side">
           <div class="box" style="margin:0"><h3>Ask about this home</h3>
-            ${st.sent ? `<div class="done"><b>Sent.</b> A local agent will reply within a few hours, usually much sooner. You’ll also get a copy by email.</div>`
+            ${st.sent ? `<div class="done"><b>Check your email to finish your account.</b> We sent a link to the address you gave. Your question is already on its way: up to 4 local realtors, which may include this home’s listing agent, can now reply. We’ll tell you who they are.</div>`
             : `<form class="form" id="askForm">
               <label class="f">Name<input type="text" id="aName" autocomplete="name" required></label>
               <label class="f">Email<input type="email" id="aEmail" autocomplete="email" required></label>
               <label class="f">Phone (optional)<input type="tel" id="aPhone" autocomplete="tel"></label>
               <label class="f">Message<textarea id="aMsg">I’d like to see ${h.addr}.</textarea></label>
-              <label class="consent"><input type="checkbox" id="aConsent"><span>I agree that Nestmatch Realty and one local real estate agent may call or text me at the number above about homes, including with automated technology. Consent isn’t required to buy or rent. Message and data rates may apply. Reply STOP to opt out.</span></label>
+              <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45">By sending, I ask Nestmatch to share my question and contact details with up to 4 local realtors, which may include this home’s listing agent. They may email me about homes, and I can stop this any time.</p>
+              <label class="consent"><input type="checkbox" id="aConsent"><span>I agree that up to 4 local realtors, which may include this home’s listing agent, may call or text me at the number above about homes, including with automated technology. Consent isn’t required to buy or rent. Message and data rates may apply. Reply STOP to opt out.</span></label>
               <button class="btn" type="submit" id="aSend" disabled>Send</button>
-              <p style="margin:0;font-size:12px;color:var(--muted)">Without the box ticked, we’ll only reply by email. We never sell your details to data brokers.</p>
+              <p style="margin:0;font-size:12px;color:var(--muted)">Without the box ticked, realtors can only email you. We never sell your details to data brokers. Consent wording v3, set by Nestmatch.</p>
             </form>`}
           </div>
           <div class="box" style="margin:0"><h3>Estimated monthly payment</h3><div class="pay">${usd(pay)}<span style="font-size:14px;font-weight:500;color:var(--muted)"> /month</span></div><p style="margin:6px 0 0;font-size:13px;color:var(--muted)">With 10% down at 6.5% for 30 years, plus taxes and insurance. Illustration only.</p></div>
@@ -464,27 +465,28 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   };
 
   P.agents = () => `<div class="page">
-    <section class="ahero"><p class="eyebrow">For agents and brokerages</p><h1>Buyers who already know what they want.</h1>
-      <p>Every Nestmatch lead comes with a house profile, the homes they saved, the people they’re deciding with, and consent to be contacted.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Join as an agent</a><button class="btn ghost" data-act="demo">Book a demo</button></div></section>
-    <div class="stats"><div><b>9 min</b><span>median first reply from Nestmatch agents</span></div><div><b>34%</b><span>of buyer leads tour a home</span></div><div><b>2.1%</b><span>of leads refunded for bad contact details</span></div></div>
-    <section class="band" style="padding-top:8px"><h2>What you can buy</h2><p class="sub">Example prices for the Denver area. You set a weekly budget and stop any time.</p>
+    <section class="ahero"><p class="eyebrow">For realtors and brokers</p><h1>Buyers who already know what they want.</h1>
+      <p>Every Nestmatch lead comes with a house profile, the homes the family saved, who they’re deciding with, and their consent to be contacted. Buy by ZIP code, school district or city.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Join as a realtor</a><a class="btn ghost" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Join as a broker</a><button class="btn ghost" data-act="demo">Book a demo</button></div></section>
+    <div class="stats"><div><b>4 max</b><span>realtors per lead. Never a list sold to dozens.</span></div><div><b>1 per family</b><span>if a couple both save a home, you pay once</span></div><div><b>Verified</b><span>every realtor’s license and MLS ID checked before buying</span></div></div>
+    <section class="band" style="padding-top:8px"><h2>Two ways to pay for area leads</h2><p class="sub">Choose for each area you buy. Prices are set by Nestmatch and can change; the figures below are examples.</p>
       <div class="products">
-        <div class="prod"><h3>Buyer leads</h3><p>Unrepresented buyers in the markets you choose, with their profile and saved homes. Yours alone for 30 days.</p><span class="price">From $60 per lead</span></div>
-        <div class="prod"><h3>Agent connections</h3><p>When a buyer who already has an agent saves your listing, we introduce you to their agent.</p><span class="price">$30 per connection</span></div>
-        <div class="prod"><h3>Referral leads</h3><p>Pay nothing up front. Pay a share of your commission at closing, through Nestmatch Realty.</p><span class="price">25–35% of commission</span></div>
+        <div class="prod"><h3>Pay per lead</h3><p>A family with no realtor asks for help in your area. You get their contact details, profile and saved homes. Paid from prepaid lead credits.</p><span class="price">$30 per lead (example price)</span></div>
+        <div class="prod"><h3>Pay at closing</h3><p>Nothing up front. Pay 20% of your commission when the sale closes. Needs your broker’s approval and a signed referral agreement.</p><span class="price">20% of commission</span></div>
+        <div class="prod"><h3>Your own clients are free</h3><p>When a buyer who already works with you saves a home, you’re told straight away. That’s a match, and it never costs anything.</p><span class="price">Free</span></div>
       </div></section>
-    <section class="band"><h2>Plans</h2><p class="sub">Every plan includes your own website with the swipe widget and the agent portal.</p>
+    <section class="band"><h2>For listing agents</h2><p class="sub">See how buyers react to your listings, then reach the ones who want to hear from you.</p>
       <div class="plans">
-        <div class="plan"><h3>Solo</h3><div class="amt">$79<small> /month</small></div><ul><li>One agent</li><li>Website and swipe widget</li><li>Weekly email reports</li></ul><a class="btn ghost" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Start Solo</a></div>
-        <div class="plan feature"><h3>Pro</h3><div class="amt">$59<small> /agent/month</small></div><ul><li>2 to 25 agents</li><li>Brokerage reports and team routing</li><li>Pricing tool for listings</li></ul><a class="btn" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Start Pro</a></div>
-        <div class="plan"><h3>Team</h3><div class="amt">Custom</div><ul><li>26 agents or more</li><li>Volume lead pricing</li><li>Dedicated support</li></ul><button class="btn ghost" data-act="demo">Talk to sales</button></div>
+        <div class="plan"><h3>Free</h3><div class="amt">$0</div><ul><li>Anonymised interest in your listings: saves, budgets, timelines</li><li>Buy area leads with credits</li><li>Verified profile</li></ul><a class="btn ghost" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Start free</a></div>
+        <div class="plan feature"><h3>Listing agent subscription</h3><div class="amt">$49<small> /realtor/month (example)</small></div><ul><li>Contact details of buyers who saved your listing and opted in to hear from listing agents</li><li>Introductions to buyers’ own realtors</li><li>Pricing tool built on the value estimate</li></ul><a class="btn" href="https://claude.ai/artifact/FaUW2vEmoutLpMcZeFkHHB" target="_blank" rel="noopener">Subscribe</a></div>
+        <div class="plan"><h3>Listings plugin add-on</h3><div class="amt">$29<small> /month (example)</small></div><ul><li>An eye-catching plugin of all your listings for your own website</li><li>Swipe, value badges, and every lead goes to you</li><li>Needs your broker’s approval</li></ul><button class="btn ghost" data-act="demo">See the plugin</button></div>
       </div></section>
     <section class="band"><h2>Common questions</h2><div class="faq">
-      <details><summary>What happens when a buyer already has an agent?</summary><p>We never sell a represented buyer to another agent. If they save your listing, you’re introduced to their agent instead, following NAR Code of Ethics Article 16.</p></details>
-      <details><summary>Can I get a refund on a bad lead?</summary><p>Yes, within 7 days, for a phone number that doesn’t work, a duplicate or fake request, or someone who was already your client.</p></details>
-      <details><summary>Do my listings show a value badge?</summary><p>Buyers see a badge when there are enough nearby sales. Your website only shows Great value, Good value and Fair price, and your seller can turn the estimate off.</p></details>
-      <details><summary>Who holds the licenses?</summary><p>Nestmatch Realty is a licensed brokerage. It holds the MLS memberships behind our listing data and receives referral fees.</p></details>
+      <details><summary>How many realtors get the same lead?</summary><p>At most 4. Realtors who buy an area take turns, and the buyer is told who you are. There’s no exclusivity.</p></details>
+      <details><summary>What happens when a buyer already has a realtor?</summary><p>They’re never sold to anyone else. Their realtor gets a free match when they save a home. If you’re the listing agent and subscribe, you’re introduced to their realtor instead (NAR Code of Ethics, Article 16).</p></details>
+      <details><summary>How do lead credits work?</summary><p>Top up in advance; each lead draws down your balance. Set a weekly cap and pause any time. Refunds within 7 days come back as credits, for a phone number that doesn’t work, a duplicate or someone already your client.</p></details>
+      <details><summary>Why does my broker need to approve some things?</summary><p>Commission-based fees are paid broker to broker, and listings shown on your own website run under your broker’s MLS membership. So your broker approves the pay-at-closing option and the listings plugin.</p></details>
+      <details><summary>Who checks that I’m a licensed realtor?</summary><p>We verify your license number and MLS agent ID before you can buy leads or see buyers’ contact details.</p></details>
     </div></section>
   </div>`;
 

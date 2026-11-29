@@ -251,6 +251,43 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .vb-none { background: var(--chip); color: var(--muted); font-weight: 600; }
 .valline { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* phase tags in the rail */
+.phase { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 1px 7px; vertical-align: 1px; }
+.phase.proto { background: var(--accent-soft); color: var(--accent); }
+.phase.golive { background: color-mix(in srgb, var(--sun) 28%, transparent); color: var(--ink); }
+.phase.later { background: var(--chip); color: var(--muted); }
+
+/* step 5: save your search */
+.sso { display: grid; gap: 10px; }
+.sso button { display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel); font-weight: 600; font-size: 15px; cursor: pointer; }
+.sso button.apple { background: var(--ink); color: var(--screen); border-color: var(--ink); }
+.sso button svg { width: 20px; height: 20px; flex: none; }
+.signedin { display: flex; align-items: center; gap: 10px; background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+.signedin b { display: block; }
+
+/* step 6: realtor, help, household */
+.qblock { border: 1.5px solid var(--line); background: var(--panel); border-radius: 16px; padding: 14px; display: grid; gap: 10px; margin-bottom: 12px; }
+.qblock h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.qblock .qn { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.suggest { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; gap: 10px; align-items: center; text-align: left; border: 1.5px solid var(--line); background: var(--screen); border-radius: 12px; padding: 8px 10px; cursor: pointer; width: 100%; }
+.suggest[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.suggest .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; }
+.suggest small { display: block; color: var(--muted); font-size: 12px; }
+.consent { font-size: 12px; line-height: 1.45; background: var(--chip); border-radius: 10px; padding: 10px 12px; color: var(--ink); }
+.optin { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 10px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.optin input { width: 18px; height: 18px; accent-color: var(--accent); margin: 1px 0 0; }
+.choice { display: grid; gap: 8px; }
+.choice button { text-align: left; border: 1.5px solid var(--line); background: var(--screen); border-radius: 12px; padding: 10px 12px; font-weight: 600; cursor: pointer; }
+.choice button small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.choice button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.invite { display: grid; grid-template-columns: minmax(0,1fr) 104px; gap: 8px; }
+.invite .field { height: 44px; font-size: 14px; }
+.invited { display: grid; gap: 6px; }
+.invited div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; background: var(--chip); border-radius: 10px; padding: 8px 10px; }
+.invited small { color: var(--muted); }
+.cfgnote { font-size: 11px; color: var(--muted); margin: 4px 0 0; }
+.toast small { font-family: var(--font-body); font-weight: 600; font-size: 12px; opacity: .92; white-space: normal; max-width: 220px; text-align: center; }
+
 /* why sheet */
 .sheet-scrim { position: absolute; inset: 0; background: rgba(8, 16, 12, .45); z-index: 25; }
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--panel); border-radius: 24px 24px 0 0; padding: 10px 22px 22px; display: grid; gap: 12px; box-shadow: 0 -10px 30px -12px rgba(0,0,0,.35); }
@@ -325,7 +362,7 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
   <aside class="board">
     <p class="eyebrow">App storyboard · clickable prototype</p>
     <h1>Nestmatch</h1>
-    <p class="lede">Real estate lead gen with a swipe. A six-question interview collects what the buyer wants and who to loop in, then a short thinking screen leads into a deck of matched homes to swipe on. After that, a household sees what everyone saved, the app learns what each member values, and buyers can rethink their goals.</p>
+    <p class="lede">Real estate lead gen with a swipe. A six-step interview collects what the buyer wants, saves the search with a one-tap sign-in, and asks whether they have a realtor or want local realtors to help, then a short thinking screen leads into a deck of matched homes to swipe on. After that, a household sees what everyone saved, the app learns what each member values, and buyers can rethink their goals.</p>
     <p class="eyebrow">Screens</p>
     <ol class="steps" id="rail"></ol>
     <div class="note">
@@ -337,6 +374,8 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
       <div>Drag the card, or tap the buttons under it. The three homes are sample listings.</div>
       <div>Value badges compare the list price with an estimated value from nearby sales: Great value, Good value, Fair price, Above market, Room to negotiate.</div>
       <div>After each swipe, an optional “Why?” sheet asks for reasons. Household screens use an example partner, Sam, with made-up swipes.</div>
+      <div><b>Configurable:</b> the interview questions, their order, the realtor cap and the consent wording are edited by Nestmatch admins, not hard-coded.</div>
+      <div class="legend"><span><span class="phase proto">Prototype</span></span><span><span class="phase golive">Go-live</span></span><span><span class="phase later">Later</span></span></div>
     </div>
   </aside>
 
@@ -427,39 +466,66 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
           <div class="scr-foot"><button class="btn" data-next>Continue</button></div>
         </section>
 
-        <!-- 5. Info -->
+        <!-- 5. Save your search -->
         <section class="scr" data-step="info" hidden>
           <div class="topnav"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="progress"><i></i></div><span class="stepcount"></span></div>
           <div class="scr-body">
-            <h2 class="q">What’s your info?</h2>
-            <p class="hint">So we can send your matches and new listings.</p>
-            <form class="form" id="infoForm">
-              <label>Full name<input class="field" id="fName" autocomplete="name" placeholder="Jordan Rivera"></label>
-              <label>Email<input class="field" id="fEmail" type="email" autocomplete="email" placeholder="jordan@example.com"></label>
-              <label>Mobile phone<input class="field" id="fPhone" type="tel" autocomplete="tel" placeholder="(555) 014-2290"></label>
-              <label>When do you want to move?
-                <select class="field" id="fWhen"><option>In 0–3 months</option><option selected>In 3–6 months</option><option>In 6–12 months</option><option>Just browsing</option></select>
-              </label>
-              <div class="toggle"><span>Text me when a new match lists</span><input type="checkbox" id="fText" checked></div>
-            </form>
-            <p class="fine">Your info is shared only with the people you pick on the next screen.</p>
+            <h2 class="q">Save your search</h2>
+            <p class="hint">Sign in to keep your answers and the homes you like. No password needed.</p>
+            <div class="sso" id="sso">
+              <button class="apple" data-sso="Apple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Continue with Apple</button>
+              <button data-sso="Google"><svg viewBox="0 0 24 24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" fill="#34A853"/><path d="M6.4 13.9a6 6 0 010-3.8V7.5H3.1a10 10 0 000 9z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 003.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg>Continue with Google</button>
+              <button data-sso="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M13.3 20v-6.1h2l.3-2.4h-2.3V10c0-.7.2-1.2 1.2-1.2h1.2V6.7c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H8.9v2.4H11V20z" fill="#fff"/></svg>Continue with Facebook</button>
+              <button data-sso="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email me a sign-in link</button>
+            </div>
+            <div id="afterSignin" hidden>
+              <div class="signedin"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--accent)"/><path d="M6 10.5l2.6 2.5L14 7.5" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b id="signedAs">Signed in</b>jordan.rivera@example.com</span></div>
+              <form class="form" id="infoForm" style="margin-top:14px">
+                <label>Mobile phone (optional)<input class="field" id="fPhone" type="tel" autocomplete="tel" placeholder="(555) 014-2290"></label>
+                <label>When do you want to move?
+                  <select class="field" id="fWhen"><option>In 0–3 months</option><option selected>In 3–6 months</option><option>In 6–12 months</option><option>Just browsing</option></select>
+                </label>
+                <div class="toggle"><span>Email me when new homes match</span><input type="checkbox" id="fText" checked></div>
+              </form>
+            </div>
           </div>
           <div class="scr-foot"><button class="btn" data-next id="infoNext" disabled>Continue</button></div>
         </section>
 
-        <!-- 6. Share -->
+        <!-- 6. Realtor and household -->
         <section class="scr" data-step="share" hidden>
           <div class="topnav"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="progress"><i></i></div><span class="stepcount"></span></div>
           <div class="scr-body">
-            <h2 class="q">Who should see the homes you like?</h2>
-            <p class="hint">Each person gets your saved homes as you swipe.</p>
-            <div class="people" id="people"></div>
-            <div class="inputwrap">
-              <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <input class="field" id="inviteInput" placeholder="Invite someone by email or phone" autocomplete="off">
+            <h2 class="q">Who’s helping you?</h2>
+            <p class="hint">Three quick questions, then your homes.</p>
+            <div class="qblock">
+              <span class="qn">Question 1</span><h3>Are you working with a realtor?</h3>
+              <div class="seg two" id="hasRealtor"><button aria-pressed="false" data-v="yes">Yes</button><button aria-pressed="false" data-v="no">No</button></div>
+              <div id="realtorFind" hidden>
+                <input class="field" id="realtorQ" placeholder="Your realtor’s name or email" autocomplete="off" style="height:44px;font-size:14px">
+                <button class="suggest" id="realtorPick" aria-pressed="false" style="margin-top:8px"><span class="av">DO</span><span><b>Dana Okafor</b><small>Dana Okafor Real Estate · on Nestmatch</small></span><span class="pill"></span></button>
+                <p class="cfgnote">Not on Nestmatch yet? We’ll email them an invite. Your saves go to them, and no other realtor is sold your details.</p>
+              </div>
+            </div>
+            <div class="qblock" id="helpBlock" hidden>
+              <span class="qn">Question 2</span><h3>Want up to 4 local realtors to help?</h3>
+              <p class="consent" id="consentText">By choosing “Yes, connect me”, I ask Nestmatch to share my contact details, search and saved homes with up to 4 local realtors in my search area, which may include the listing agent of a home I save. They may email me about homes. I’ll be told which realtors they are, and I can stop this at any time.</p>
+              <label class="optin"><input type="checkbox" id="callText"><span>They may also call or text me at my mobile number, including with automated technology. Consent isn’t required to buy a home. Message and data rates may apply. Reply STOP to opt out.</span></label>
+              <div class="choice" id="helpChoice">
+                <button aria-pressed="false" data-v="help">Yes, connect me<small>Up to 4 local realtors get your details</small></button>
+                <button aria-pressed="false" data-v="browse">Just browsing<small>No one will contact you</small></button>
+              </div>
+              <p class="cfgnote">Consent wording v3 · set by Nestmatch admins</p>
+            </div>
+            <div class="qblock">
+              <span class="qn">Question 3</span><h3>Searching with anyone?</h3>
+              <p class="cfgnote" style="margin:0">They swipe on their own phone; you see the homes you all saved. Each person can be in one household.</p>
+              <div class="invite"><input class="field" id="inviteEmail" type="email" placeholder="Their email" autocomplete="off"><select class="field" id="inviteRole" aria-label="Role"><option>Partner</option><option>Family</option><option>Viewer</option></select></div>
+              <button class="btn ghost" id="inviteAdd" style="height:40px;flex:none">Send invite</button>
+              <div class="invited" id="invited"></div>
             </div>
           </div>
-          <div class="scr-foot"><button class="btn" data-next id="shareNext">Find my homes</button></div>
+          <div class="scr-foot"><button class="btn" data-next id="shareNext" disabled>Find my homes</button></div>
         </section>
 
         <!-- 7. Thinking -->
@@ -561,26 +627,27 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
 <script>
 (() => {
   const STEPS = [
-    { id: 'type', name: 'Home type', d: 'Condo, attached, free standing, multi-family' },
-    { id: 'where', name: 'Where', d: 'ZIP code, city, or school district' },
-    { id: 'features', name: 'Features', d: 'Bedrooms, baths, garage, must-haves' },
-    { id: 'price', name: 'Price range', d: 'Min and max with monthly estimate' },
-    { id: 'info', name: 'Your info', d: 'Name, email, phone, move timing' },
-    { id: 'share', name: 'Share your likes', d: 'Agent, partner, family, lender' },
-    { id: 'thinking', name: 'Thinking splash', d: 'Waits 5 seconds' },
-    { id: 'swipe', name: 'Swipe homes', d: 'Three example homes' },
-    { id: 'done', name: 'Wrap-up', d: 'Saved homes and who sees them' },
-    { id: 'household', name: 'Household lists', d: 'Common, waiting on you, denied' },
-    { id: 'family', name: 'Family picks', d: 'Personal vs family recommendations' },
-    { id: 'rethink', name: 'Rethink goals', d: 'Reasons, check-ins, profile text' },
+    { id: 'type', name: 'Home type', d: 'Condo, attached, free standing, multi-family', ph: 'proto' },
+    { id: 'where', name: 'Where', d: 'ZIP code, city, or school district', ph: 'proto' },
+    { id: 'features', name: 'Features', d: 'Bedrooms, baths, garage, must-haves', ph: 'proto' },
+    { id: 'price', name: 'Price range', d: 'Min and max with monthly estimate', ph: 'proto' },
+    { id: 'info', name: 'Save your search', d: 'Sign in with Apple, Google, Facebook or email', ph: 'proto' },
+    { id: 'share', name: 'Realtor and household', d: 'Your realtor, up to 4 realtors with consent, or browsing; invite family', ph: 'proto' },
+    { id: 'thinking', name: 'Thinking splash', d: 'Waits 5 seconds', ph: 'proto' },
+    { id: 'swipe', name: 'Swipe homes', d: 'Saving a home creates a lead; value badges are Go-live', ph: 'proto' },
+    { id: 'done', name: 'Wrap-up', d: 'Saved homes and who gets them', ph: 'proto' },
+    { id: 'household', name: 'Household lists', d: 'Common, waiting on you, denied', ph: 'proto' },
+    { id: 'family', name: 'Family picks', d: 'Personal vs family recommendations', ph: 'later' },
+    { id: 'rethink', name: 'Rethink goals', d: 'Reasons, check-ins, profile text', ph: 'later' },
   ];
+  const PHASE = { proto: 'Prototype', golive: 'Go-live', later: 'Later' };
   const INTERVIEW = 6;
 
   const state = {
     types: new Set(), locMode: 'zip', loc: '', radius: '5 mi',
     beds: 3, baths: 2, garage: 1, feats: new Set(['Home office', 'Fenced yard']),
     min: 350000, max: 650000, fin: 'Pre-approved',
-    share: new Set(['agent']), saved: [], removed: [],
+    path: null, realtor: false, invited: [], signedIn: null, saved: [], removed: [],
     mine: {}, reasons: {}, veto: 'any', hhTab: 'common', askWhy: true, view: 'you', narrDirty: false,
   };
 
@@ -590,7 +657,7 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
 
   /* ---------- rail ---------- */
   const rail = $('#rail');
-  rail.innerHTML = STEPS.map((s, i) => `<li><button data-go="${s.id}"><span class="n">${i + 1}</span><span><strong>${s.name}</strong><span class="d">${s.d}</span></span></button></li>`).join('');
+  rail.innerHTML = STEPS.map((s, i) => `<li><button data-go="${s.id}"><span class="n">${i + 1}</span><span><strong>${s.name}<span class="phase ${s.ph}">${PHASE[s.ph]}</span></strong><span class="d">${s.d}</span></span></button></li>`).join('');
   rail.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { deckMode = 'match'; go(b.dataset.go); } });
 
   let current = 'type', thinkTimer = null, thinkRaf = null;
@@ -709,30 +776,47 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
   $('#finChips').innerHTML = FIN.map(f => `<button class="chip" aria-pressed="${f === state.fin}">${f}</button>`).join('');
   $('#finChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; state.fin = b.textContent; $$('#finChips .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 
-  /* ---------- 5. info ---------- */
-  const infoCheck = () => { $('#infoNext').disabled = !($('#fName').value.trim() && /.+@.+\..+/.test($('#fEmail').value)); };
-  $('#infoForm').addEventListener('input', infoCheck);
+  /* ---------- 5. save your search ---------- */
+  $('#sso').addEventListener('click', e => {
+    const b = e.target.closest('[data-sso]'); if (!b) return;
+    state.signedIn = b.dataset.sso;
+    $('#signedAs').textContent = b.dataset.sso === 'email' ? 'Sign-in link sent · signed in' : `Signed in with ${b.dataset.sso}`;
+    $('#sso').hidden = true; $('#afterSignin').hidden = false; $('#infoNext').disabled = false;
+  });
   $('#infoForm').addEventListener('submit', e => e.preventDefault());
 
-  /* ---------- 6. share ---------- */
-  const PEOPLE = [
-    { id: 'agent', name: 'My agent', sub: 'Dana Okafor · Summit Ridge Realty', ini: 'DO', c: '#1e5a45' },
-    { id: 'partner', name: 'Partner or spouse', sub: 'Decide together as you swipe', ini: '♥', c: '#b5476b' },
-    { id: 'family', name: 'Family member', sub: 'Parents, siblings, roommates', ini: 'FM', c: '#5a5fc2' },
-    { id: 'lender', name: 'My lender', sub: 'Keeps your pre-approval current', ini: '$', c: '#b07a12' },
-    { id: 'none', name: 'Keep it private', sub: 'Only you see what you save', ini: '🔒', c: '#5c6b64' },
-  ];
-  function renderPeople() {
-    $('#people').innerHTML = PEOPLE.map(p => `<button class="person" data-p="${p.id}" aria-pressed="${state.share.has(p.id)}"><span class="av" style="background:${p.c}">${p.ini}</span><span><strong>${p.name}</strong><small>${p.sub}</small></span><span class="box"></span></button>`).join('');
+  /* ---------- 6. realtor, help, household ---------- */
+  function shareCheck() {
+    $('#shareNext').disabled = !(state.path === 'realtor' ? state.realtor : state.path === 'help' || state.path === 'browse');
   }
-  $('#people').addEventListener('click', e => {
-    const b = e.target.closest('.person'); if (!b) return;
-    const id = b.dataset.p;
-    if (id === 'none') { state.share = state.share.has('none') ? new Set() : new Set(['none']); }
-    else { state.share.delete('none'); state.share.has(id) ? state.share.delete(id) : state.share.add(id); }
-    renderPeople();
+  $('#hasRealtor').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#hasRealtor button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const yes = b.dataset.v === 'yes';
+    $('#realtorFind').hidden = !yes; $('#helpBlock').hidden = yes;
+    state.path = yes ? 'realtor' : null;
+    if (!yes) $$('#helpChoice button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    shareCheck();
   });
-  renderPeople();
+  $('#realtorPick').addEventListener('click', () => {
+    state.realtor = !state.realtor; $('#realtorPick').setAttribute('aria-pressed', state.realtor);
+    if (state.realtor) $('#realtorQ').value = 'Dana Okafor';
+    shareCheck();
+  });
+  $('#realtorQ').addEventListener('input', () => { /* storyboard: one suggestion is always shown */ });
+  $('#helpChoice').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#helpChoice button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    state.path = b.dataset.v; shareCheck();
+  });
+  function renderInvited() {
+    $('#invited').innerHTML = state.invited.map(i => `<div><span>${i.email.replace(/</g, '&lt;')}</span><small>${i.role} · invite sent</small></div>`).join('');
+  }
+  $('#inviteAdd').addEventListener('click', () => {
+    const em = $('#inviteEmail').value.trim();
+    if (!/.+@.+\..+/.test(em)) { $('#inviteEmail').focus(); return; }
+    state.invited.push({ email: em, role: $('#inviteRole').value }); $('#inviteEmail').value = ''; renderInvited();
+  });
 
   /* ---------- 7. thinking (5 s) ---------- */
   function startThinking() {
@@ -872,8 +956,9 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
   const t = $('#toast');
   function toast(action) {
     t.className = 'toast ' + action;
+    const hint = { realtor: 'Dana was notified', help: 'Shared with local realtors (up to 4)' }[state.path];
     t.innerHTML = action === 'save'
-      ? `<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>House saved`
+      ? `<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>House saved${hint ? `<small>${hint}</small>` : ''}`
       : `<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>House removed`;
     requestAnimationFrame(() => t.classList.add('show'));
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 950);
@@ -891,9 +976,13 @@ textarea.field { height: auto; min-height: 160px; padding: 12px 14px; line-heigh
     $('#doneTitle').textContent = n === 1 ? 'You saved 1 home' : `You saved ${n} homes`;
     $('#savedList').innerHTML = n ? state.saved.map(h => `<div class="saved-item"><div class="thumb">${pic(h)}</div><div><strong>$${h.price.toLocaleString()}</strong><small>${h.addr} · ${h.beds} bd · ${h.baths} ba</small></div></div>`).join('')
       : `<div class="empty">No saved homes this round. Swipe left on a home to save it.</div>`;
-    const who = state.share.has('none') || !state.share.size ? 'Only you' : [...state.share].map(id => PEOPLE.find(p => p.id === id).name).join(', ');
-    const name = $('#fName').value.trim();
-    $('#summary').innerHTML = `<div><b>Shared with:</b> ${who}</div><div><b>Lead:</b> ${name || 'Name not entered'} · ${$('#fWhen').value.toLowerCase()} · ${state.fin.toLowerCase()}</div><div><b>Removed:</b> ${state.removed.length} of ${HOMES.length}</div>`;
+    const path = {
+      realtor: '<b>Your realtor:</b> Dana Okafor was notified of each home you saved. No other realtor gets your details.',
+      help: '<b>Local realtors:</b> up to 4 realtors in your area get your details. We’ll tell you who they are, and you can stop this any time.',
+      browse: '<b>Just browsing:</b> no one will contact you. Listing agents only see that someone saved their home, never who.',
+    }[state.path] || '<b>Not answered:</b> go back to step 6 to choose who helps you.';
+    const hh = state.invited.length ? state.invited.map(i => `${i.email} (${i.role.toLowerCase()})`).join(', ') : 'Only you so far';
+    $('#summary').innerHTML = `<div>${path}</div><div><b>Household:</b> ${hh}</div><div><b>Search:</b> ${$('#fWhen').value.toLowerCase()} · ${state.fin.toLowerCase()} · signed in with ${state.signedIn || '—'}</div><div><b>Removed:</b> ${state.removed.length} of ${HOMES.length}</div>`;
   }
   $('#again').onclick = () => go('swipe');
   $('#toHousehold').onclick = () => go('household');

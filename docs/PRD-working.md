@@ -343,4 +343,4 @@ None. Section 3 answers: a broker-owner can also sell as a realtor (assumed one 
 - [x] 3. Realtor portal
 - [x] 4. Admin console
 - [x] 5. Cross-cutting: billing, MLS feeds, value ratings, compliance
-- [ ] 6. Assemble the PRD
+- [x] 6. Assemble the PRD (docs/PRD.md, docs/Nestmatch-PRD.docx, Google Doc, Claude Doc)
