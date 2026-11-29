@@ -49,6 +49,11 @@ Contact details in any lead include only family members who each consented.
 | D16 | Email alerts first; text messages later. |
 | D17 | "Why?" reasons, family picks and rethink goals are Later. |
 | D18 | Prototype runs as a mobile website. Go-live ships the same site inside an App Store / Google Play app shell (option B). Consumer app stays free; all realtor purchases stay on the website. |
+| D19 | The listing page's "Ask about this home" form creates a consumer without sign-in; they claim the account by email link (NEW-20). |
+| D20 | The form's consent wording comes from the editable consent text and names the up-to-4-realtors rule (may include the listing agent). |
+| D21 | Listing pages are indexable by search engines at go-live, within MLS rules (Section 5). |
+| D22 | The For agents page shows the current pricing model, with prices from admin settings (NEW-12). |
+| D23 | Privacy choices page at go-live (NEW-19). |
 
 ## Section 0: core model (agreed)
 
@@ -109,6 +114,29 @@ Contact details in any lead include only family members who each consented.
 
 Storyboard changes from Section 1: move sign-in to step 5; rebuild step 6 as three questions with a consent screen; remove the lender option; remove "Keep it private" (replaced by "just browsing", which sells no leads).
 
+## Section 2: public website (agreed)
+
+The framework has no public pages today, not even a landing page (owner confirmed). NEW-22 adds the public site shell.
+
+| # | Page or feature | Framework pieces | Bucket | Status | Roadmap | Priority |
+|---|---|---|---|---|---|---|
+| 1 | Home page: headline, how it works, households, value badges, markets | Public site shell; copy from the real-estate template; brand from the rebrand file | Framework + settings | New | NEW-22, A2, A4 | Prototype |
+| 1a | Hero search that starts the interview with the location filled in | Configurable onboarding entered with a pre-filled answer | Framework + settings | New | NEW-15 | Prototype |
+| 1b | "Start matching" and "Agent sign in" | Consumer sign-up; member sign-in | Framework | Built | n/a | Prototype |
+| 2 | Listing search with filters, value filter, map | Houses are assets; search, filters, map in product | Product | New | NEW-9 | Prototype (value filter Go-live) |
+| 2a | MLS credit and disclaimer on every listing | MLS display rules | Product | New (Section 5) | n/a | Prototype |
+| 3 | Listing page: photos, facts, features, payment estimate | Asset attributes; photos | Framework + Product | Attributes Built; photos On roadmap | B4 | Prototype |
+| 3a | "Is it a good price?": estimate and comparable sales | Value ratings | Product | New (Section 5) | n/a | Go-live |
+| 3b | "Ask about this home" form with separate call/text opt-in | Consumer created from a public form; consent record; lead rules | Framework + Product | New | NEW-20, NEW-1, NEW-15 | Prototype |
+| 4 | For agents page: lead types, plans, FAQ, "Join as an agent" | Public pricing page generated from configured plans; realtor business sign-up; admin-set lead prices | Framework + settings | Sign-up Built; pricing page New | NEW-22, NEW-12, A4 | Go-live |
+| 4a | Broker sign-up | Second kind of business | Framework | New | NEW-6 | Go-live |
+| 4b | "Book a demo" | Link to a scheduling tool | Product | New | n/a | Later |
+| 5 | Privacy choices: don't sell or share; see, correct or delete my data, with deadlines; browser privacy signals | Privacy request queue; data export; account deletion | Framework | New | NEW-19, B6, NEW-18 | Go-live |
+| 6 | Footer: license line, Equal Housing Opportunity, fair housing statement, legal pages | Public site shell; legal pages from the rebrand file; real-estate text from the template | Framework + settings | New / On roadmap | NEW-22, A2, A4 | Prototype |
+| 7 | Search engines index listing pages | Sitemap, page titles, structured data for public assets | Framework | New | NEW-21 | Go-live |
+
+Storyboard changes from Section 2: form consent wording names the up-to-4-realtors rule; For agents page uses the current pricing model (no 30-day exclusivity, no $60–$95 range, no 25–35% referral); public pages indexable at go-live.
+
 ## Framework roadmap additions (to take back to the framework repo)
 
 | ID | Addition | Generic because | Priority | Status |
@@ -128,6 +156,10 @@ Storyboard changes from Section 1: move sign-in to step 5; rebuild step 6 as thr
 | NEW-16 | Sign in with Apple and Facebook (Better Auth providers), with account linking, Apple private relay email, and Meta's data deletion callback. Apple requires an equivalent option when an iPhone app offers Google or Facebook sign-in. | Any product with an iPhone app | Go-live | New (A1b Better Auth is done) |
 | NEW-17 | App shell support: push notifications, sign-in links that open inside the app | Any product shipping to app stores | Go-live | New (with PWA) |
 | NEW-18 | In-app account deletion for consumers and members (Apple requirement), with confirmation, email receipt and audit log | Any product with an app | Go-live | New (relates to B6) |
+| NEW-19 | Privacy requests and choices: consumers ask to see, correct or delete their data; requests get an ID and legal deadline; admin queue; "Don't sell or share" switch; honour Global Privacy Control | Any product with consumers in privacy-law states | Go-live | New (uses B6, NEW-18) |
+| NEW-20 | Consumers created from a public form: consent saved; account claimed by email link (one-at-a-time version of B3) | Contact and enquiry forms in any industry | Prototype | New (relates to B3) |
+| NEW-21 | Search-engine-ready public pages: sitemap, page titles, structured data for public assets | Catalog and marketplace products | Go-live | New |
+| NEW-22 | Public site shell: landing page, pricing page generated from configured plans, legal pages, contact page; content from the rebrand file and industry template | Every product needs a public front door | Prototype | New (A2 and A4 fill it) |
 | PWA | Promote from nice-to-have to roadmap; groundwork for NEW-17 | Any consumer product | Go-live | On roadmap (nice to have) |
 | B2 note | Notifications must cover consumers, not only business members | Any product with consumers | Prototype (email) | Confirm with B2 scope |
 
@@ -137,7 +169,7 @@ Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one
 
 ## Checks for the owner
 
-All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating and free plan: yes. Coupons on usage: no. Sharing: all or nothing. Consumer profile fields: "sure" (read as yes). Assets: one copy per house, with who saved it and when (swipe history kept in the product). Consent record: assumed not stored today; covered by NEW-1. Consumers can start connections: yes. Family invite by email: yes.
+All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating and free plan: yes. Coupons on usage: no. Sharing: all or nothing. Consumer profile fields: "sure" (read as yes). Assets: one copy per house, with who saved it and when (swipe history kept in the product). Consent record: assumed not stored today; covered by NEW-1. Consumers can start connections: yes. Family invite by email: yes. Public pages: none exist yet, including no landing page.
 
 ## Open questions (product)
 
@@ -150,7 +182,7 @@ All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating 
 
 - [x] 0. Core model
 - [x] 1. Buyer app
-- [ ] 2. Public website
+- [x] 2. Public website
 - [ ] 3. Realtor portal
 - [ ] 4. Admin console
 - [ ] 5. Cross-cutting: billing, MLS feeds, value ratings, compliance
