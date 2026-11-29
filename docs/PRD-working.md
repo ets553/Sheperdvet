@@ -60,6 +60,11 @@ Contact details in any lead include only family members who each consented.
 | D27 | Realtors use the same app as consumers (option B shell) to get push alerts for new leads; text messages are a later fallback. |
 | D28 | Realtor listings plugin is a paid add-on: an eye-catching embeddable plugin showing all of a realtor's listings (swipe, value badges, leads to that realtor), plus an optional hosted page. Important; Go-live. |
 | D29 | Realtor and broker reports, with email scheduling, are needed for go-live. |
+| D30 | The admin console is rebuilt around realtors and brokers: verification queue, admin-set per-lead prices, the 20% rate, add-on prices, lead rules (cap of 4, locked rules); no exclusivity or in-brokerage routing. |
+| D31 | Staff see consumers' personal details, or sign in as a user, only after giving a reason that is logged (NEW-28). |
+| D32 | Vendors, ads and market data are Later, built on the framework's Advertising spec. |
+| D33 | Business metrics (B7) must include usage revenue from leads, not only subscriptions. |
+| D34 | Staff permission levels exist in the framework but aren't needed yet; every staff member has full access for now. |
 
 ## Section 0: core model (agreed)
 
@@ -183,6 +188,35 @@ Storyboard changes from Section 2: form consent wording names the up-to-4-realto
 
 Storyboard changes from Section 3: separate realtor and broker workspaces (no role switch); remove in-brokerage routing; replace 30-day exclusivity with "shared with up to 4 realtors"; add verification at sign-up; household view shows only members who shared; "My website" becomes the paid listings plugin add-on.
 
+## Section 4: admin console (agreed)
+
+| # | Feature | Framework pieces | Bucket | Status | Roadmap | Priority |
+|---|---|---|---|---|---|---|
+| 1 | Overview: subscription numbers (recurring revenue, churn, sign-ups) | Business metrics, including usage revenue (D33) | Framework | On roadmap | B7 | Go-live |
+| 1a | Overview: lead numbers (created, sold, matches, lead and add-on revenue, interview-to-lead funnel) | Product dashboards; usage revenue | Product + Framework | New; usage On roadmap | A3 | Prototype (counts); Go-live (revenue) |
+| 1b | Needs attention list | Product rules | Product | New | n/a | Go-live |
+| 2 | Realtors and brokers: list, plan, add-ons, affiliations, spend; CSV export | Platform admin console; affiliations | Framework | Console Built; affiliations New | NEW-5, NEW-6 | Prototype |
+| 2a | Verification queue: license and MLS agent ID | Business verification | Framework + Product | New | NEW-24 | Prototype (by hand); Go-live (queue) |
+| 2b | Pause a realtor's lead buying | Product setting on a business | Product | New | n/a | Go-live |
+| 2c | Sign in as a user (support) | Support tooling; reason logged | Framework | On roadmap | B6, NEW-28 | Go-live |
+| 3 | Consumers: profile, family, connections, consent; contact hidden until a reason is logged | Admin console; reason-logged access | Framework | Console Built; reason logging New | NEW-28 | Go-live |
+| 4 | Reports: build and schedule realtor and broker reports on their behalf | Scheduled email reports, admin-managed | Framework + Product | New | NEW-26 | Go-live |
+| 5 | Leads ledger: every lead, routing trace, which realtors bought it | Product; brokered connections | Product + Framework | New | NEW-1 | Prototype |
+| 5a | Refunds and disputes | Refunds and credits on usage charges | Framework + Product | New | NEW-12 | Go-live |
+| 5b | Record a closing for the 20% model and invoice it | One-off invoices | Framework + Product | New | NEW-8 | Later |
+| 6 | Pricing: per-lead price by area, discounts, 20% rate, subscription and plugin add-on prices | Admin-set usage prices; plan and add-on prices | Framework + settings | Plans Built; usage prices New | NEW-12 | Go-live |
+| 6a | Lead rules: realtor cap (4); locked rules (consent required; represented buyers never sold) | Brokered connection cap; product rules | Framework + Product | New | NEW-1 | Prototype |
+| 6b | Interview and consent editor | Configurable onboarding | Framework | New | NEW-15 | Go-live |
+| 7 | MLS feeds: health, refresh, compliance checks | Product on background jobs and monitoring | Product | New (Section 5) | B1, B9 | Prototype |
+| 8 | Value ratings: thresholds, minimum comparable sales | Product | Product | New (Section 5) | n/a | Go-live |
+| 9 | Vendors and ads | Advertising spec | Framework + Product | Future | Advertising spec | Later |
+| 10 | Privacy requests with deadlines | Privacy requests | Framework | New | NEW-19 | Go-live |
+| 10a | Consent records admin view | Consent record | Framework | New | NEW-1 | Prototype |
+| 10b | Audit log | Audit log | Framework | Built | n/a | Prototype |
+| 11 | Staff permission levels | Platform staff roles | Framework | Built (not used yet, D34) | n/a | Later |
+
+Storyboard changes from Section 4: tenants become realtors and brokers; add verification queue; pricing becomes per-lead prices, 20% rate and add-on prices; lead rules show the cap and locked rules; remove exclusivity and in-brokerage routing; vendors and ads marked Later.
+
 ## Framework roadmap additions (to take back to the framework repo)
 
 | ID | Addition | Generic because | Priority | Status |
@@ -209,13 +243,15 @@ Storyboard changes from Section 3: separate realtor and broker workspaces (no ro
 | NEW-23 | Basic CRM on connections: configurable stages, private notes, activity history | Any product where businesses manage consumer relationships | Prototype | New |
 | NEW-24 | Business verification: a status only platform admins can set, required before selected actions | Any marketplace | Prototype (by hand); Go-live (workflow) | New |
 | NEW-25 | Embeddable widgets and public business pages: a business embeds a widget of its public assets on any website (theming, allowed domains), plus an optional hosted page with custom domain | Catalog and inventory products | Go-live | New |
-| NEW-26 | Scheduled email reports: a business picks a report, frequency, time and recipients | Any B2B product | Go-live | New (uses B1) |
+| NEW-26 | Scheduled email reports: a business picks a report, frequency, time and recipients; platform admins can manage schedules on a business's behalf | Any B2B product | Go-live | New (uses B1) |
+| NEW-28 | Reason-logged staff access: personal details hidden from staff by default; viewing them or signing in as a user requires a reason written to the audit log | Any product holding consumer data | Go-live | New (pairs with B6) |
+| B7 note | Business metrics include usage revenue (A3), not only subscriptions | Usage-billed products | Go-live | Note for B7 |
 | PWA | Promote from nice-to-have to roadmap; groundwork for NEW-17 | Any consumer product | Go-live | On roadmap (nice to have) |
 | B2 note | Notifications must cover consumers, not only business members | Any product with consumers | Prototype (email) | Confirm with B2 scope |
 
 A1b (Better Auth) is done. Framework request sent: docs/framework-requests/app-shell-and-social-login.md
 
-Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one family), NEW-10 (plan gating, free plan), NEW-27 (paid add-ons on a plan).
+Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one family), NEW-10 (plan gating, free plan), NEW-27 (paid add-ons on a plan), NEW-29 (platform staff roles; not used yet).
 
 ## Checks for the owner
 
@@ -238,6 +274,6 @@ None. Section 3 answers: a broker-owner can also sell as a realtor (assumed one 
 - [x] 1. Buyer app
 - [x] 2. Public website
 - [x] 3. Realtor portal
-- [ ] 4. Admin console
+- [x] 4. Admin console
 - [ ] 5. Cross-cutting: billing, MLS feeds, value ratings, compliance
 - [ ] 6. Assemble the PRD
