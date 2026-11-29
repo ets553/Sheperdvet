@@ -54,6 +54,12 @@ Contact details in any lead include only family members who each consented.
 | D21 | Listing pages are indexable by search engines at go-live, within MLS rules (Section 5). |
 | D22 | The For agents page shows the current pricing model, with prices from admin settings (NEW-12). |
 | D23 | Privacy choices page at go-live (NEW-19). |
+| D24 | The realtor portal splits into a realtor workspace and a broker workspace (no role switch). In-brokerage lead routing is dropped: leads are sold to individual realtors. |
+| D25 | Realtors see household members' saves only for members who agreed; when one member adds a realtor, the others are prompted to share too (product prompt, no framework change). |
+| D26 | Realtors must be verified (license, MLS agent ID) before buying leads or receiving listing contacts (NEW-24). Prototype: admins set it by hand. |
+| D27 | Realtors use the same app as consumers (option B shell) to get push alerts for new leads; text messages are a later fallback. |
+| D28 | Realtor listings plugin is a paid add-on: an eye-catching embeddable plugin showing all of a realtor's listings (swipe, value badges, leads to that realtor), plus an optional hosted page. Important; Go-live. |
+| D29 | Realtor and broker reports, with email scheduling, are needed for go-live. |
 
 ## Section 0: core model (agreed)
 
@@ -137,6 +143,46 @@ The framework has no public pages today, not even a landing page (owner confirme
 
 Storyboard changes from Section 2: form consent wording names the up-to-4-realtors rule; For agents page uses the current pricing model (no 30-day exclusivity, no $60–$95 range, no 25–35% referral); public pages indexable at go-live.
 
+## Section 3: realtor portal (agreed)
+
+### Realtor workspace
+
+| # | Feature | Framework pieces | Bucket | Status | Roadmap | Priority |
+|---|---|---|---|---|---|---|
+| 1 | Realtor sign-up: license number, MLS agent ID, lead areas, ask to join a broker | Business sign-up; business profile fields; affiliation request | Framework + settings | Sign-up Built; profile fields Check; affiliation New | NEW-5 | Prototype |
+| 1a | Realtor verification before buying leads or claiming listings | Business verification status set by platform admins | Framework | New | NEW-24 | Prototype (by hand); Go-live (workflow) |
+| 2 | Today: leads waiting with reply timers, activity feed, numbers | Product views; notifications | Product + Framework | New; in-app On roadmap | B2 | Prototype |
+| 3 | Leads list and detail: contact, profile, saved homes, consent wording | Connection; consent record | Framework | Built; consent record New | NEW-1 | Prototype |
+| 3a | "Shared with up to 4 realtors" on each lead | Brokered connection cap | Framework + Product | New | NEW-1 | Prototype |
+| 3b | Lead stages, private notes, activity history | Basic CRM on connections | Framework + settings | New | NEW-23 | Prototype |
+| 3c | Refund request within 7 days | Refunds/credits on usage charges | Framework + Product | New | NEW-12 | Go-live |
+| 3d | Introduction to a represented buyer's realtor (listing agent subscribers) | Product record between two realtor businesses | Product | New | D6 | Go-live |
+| 4 | Clients and households: lists, members, send a home | Connections; families; household lists; share prompt (D25) | Framework + Product | Built; lists New | n/a | Prototype |
+| 4a | Where they differ; goals history | Preference learning | Product | New | D17 | Later |
+| 5 | My listings: anonymised saves (free), opted-in contacts (subscription) | Business-owned assets; plan gating | Framework + Product | Gating Built; ownership New | NEW-9 | Prototype |
+| 5a | Listings matched to the realtor by MLS agent ID | Feed import and matching | Product | New (Section 5) | B1 | Prototype |
+| 5b | Pricing tool; show-estimate switch | Value ratings | Product | New (Section 5) | n/a | Go-live |
+| 6 | Buy leads: areas, per-lead or 20% model, pause | Matching subscriptions; admin-set prices | Framework + settings | New | NEW-7, NEW-12 | Prototype (free); Go-live (paid) |
+| 6a | Weekly budget cap | Spending caps on usage charges | Framework | New | NEW-12 | Go-live |
+| 6b | 20% model (broker approval, signed referral agreement) | Affiliation approvals; agreement in product | Framework + Product | New | NEW-5 | Go-live |
+| 6c | Charges and invoices | Stripe customer portal; usage line items | Framework | Built; usage On roadmap | A3 | Go-live |
+| 7 | New-lead alerts | Email now; push via app shell; text later | Framework | Email Built; push New; text New | B2, NEW-17, NEW-14 | Prototype (email); Go-live (push) |
+| 8 | Listings plugin (paid add-on): embeddable plugin with all the realtor's listings, swipe, value badges, leads to the realtor; optional hosted page with custom domain | Embeddable widgets and public business pages; add-on billing | Framework + Product (plugin, MLS display rules) | New; add-ons Check | NEW-25, NEW-27 | Go-live |
+| 9 | Reports and email schedule | Scheduled email reports; background jobs | Framework + Product (report content) | New; jobs On roadmap | NEW-26, B1 | Go-live |
+| 10 | Assistant access | Member / Viewer | Framework | Built | n/a | Later |
+
+### Broker workspace
+
+| # | Feature | Framework pieces | Bucket | Status | Roadmap | Priority |
+|---|---|---|---|---|---|---|
+| 11 | Broker sign-up | Second kind of business | Framework | New | NEW-6 | Go-live |
+| 12 | Affiliated realtors: accept, remove, activity, response times | Affiliations; parent-visible reports | Framework | New | NEW-5 | Go-live |
+| 13 | Approve the 20% model per realtor | Affiliation approvals | Framework + Product | New | NEW-5 | Go-live |
+| 14 | Brokerage report, emailed on a schedule | Scheduled email reports | Framework | New | NEW-26 | Go-live |
+| 15 | Pay for realtors' service (broker fee) | Sponsored billing | Framework | New | NEW-11 | Later |
+
+Storyboard changes from Section 3: separate realtor and broker workspaces (no role switch); remove in-brokerage routing; replace 30-day exclusivity with "shared with up to 4 realtors"; add verification at sign-up; household view shows only members who shared; "My website" becomes the paid listings plugin add-on.
+
 ## Framework roadmap additions (to take back to the framework repo)
 
 | ID | Addition | Generic because | Priority | Status |
@@ -149,7 +195,7 @@ Storyboard changes from Section 2: form consent wording names the up-to-4-realto
 | NEW-8 | One-off invoices for amounts known later | Success fees, commissions | Later | New (A3) |
 | NEW-9 | Business-owned assets: an asset that belongs to a business rather than one consumer, viewable by consumers. Removed if the framework already allows it. | Inventory, rentals, events | Prototype | New |
 | NEW-11 | Sponsored billing: parent business pays for affiliates | Franchises, agencies | Later | New |
-| NEW-12 | Admin-managed prices for usage charges; discounts on usage charges | Any usage-billed product | Go-live | New (A3) |
+| NEW-12 | Usage charges: admin-set prices, discounts, spending caps per period, refunds and credits | Any usage-billed product | Go-live | New (A3) |
 | NEW-13 | Detailed sharing settings: share some data with a business, not all | Privacy-sensitive products | Later | New |
 | NEW-14 | SMS messages to consumers, with opt-out handling | Any consumer-facing product | Later | New |
 | NEW-15 | Configurable consumer onboarding: steps, questions, options, branching, versioned consent wording; defaults from the industry template; editable by platform admins | Every industry template needs an intake flow | Prototype (defaults); Go-live (admin editing) | New (relates to A4) |
@@ -160,6 +206,11 @@ Storyboard changes from Section 2: form consent wording names the up-to-4-realto
 | NEW-20 | Consumers created from a public form: consent saved; account claimed by email link (one-at-a-time version of B3) | Contact and enquiry forms in any industry | Prototype | New (relates to B3) |
 | NEW-21 | Search-engine-ready public pages: sitemap, page titles, structured data for public assets | Catalog and marketplace products | Go-live | New |
 | NEW-22 | Public site shell: landing page, pricing page generated from configured plans, legal pages, contact page; content from the rebrand file and industry template | Every product needs a public front door | Prototype | New (A2 and A4 fill it) |
+| NEW-23 | Basic CRM on connections: configurable stages, private notes, activity history | Any product where businesses manage consumer relationships | Prototype | New |
+| NEW-24 | Business verification: a status only platform admins can set, required before selected actions | Any marketplace | Prototype (by hand); Go-live (workflow) | New |
+| NEW-25 | Embeddable widgets and public business pages: a business embeds a widget of its public assets on any website (theming, allowed domains), plus an optional hosted page with custom domain | Catalog and inventory products | Go-live | New |
+| NEW-26 | Scheduled email reports: a business picks a report, frequency, time and recipients | Any B2B product | Go-live | New (uses B1) |
+| NEW-27 | Paid add-ons on top of a plan (e.g. listings plugin, listing agent subscription) | Any SaaS with optional extras | Go-live | Check whether plans already support add-ons |
 | PWA | Promote from nice-to-have to roadmap; groundwork for NEW-17 | Any consumer product | Go-live | On roadmap (nice to have) |
 | B2 note | Notifications must cover consumers, not only business members | Any product with consumers | Prototype (email) | Confirm with B2 scope |
 
@@ -170,6 +221,12 @@ Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one
 ## Checks for the owner
 
 All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating and free plan: yes. Coupons on usage: no. Sharing: all or nothing. Consumer profile fields: "sure" (read as yes). Assets: one copy per house, with who saved it and when (swipe history kept in the product). Consent record: assumed not stored today; covered by NEW-1. Consumers can start connections: yes. Family invite by email: yes. Public pages: none exist yet, including no landing page.
+
+## Checks still open
+
+1. Can one person belong to two businesses and switch between them (broker-owner who also sells)?
+2. Can a business have extra profile fields (license number, MLS agent ID)?
+3. Can a business buy paid add-ons on top of its plan?
 
 ## Open questions (product)
 
@@ -183,7 +240,7 @@ All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating 
 - [x] 0. Core model
 - [x] 1. Buyer app
 - [x] 2. Public website
-- [ ] 3. Realtor portal
+- [x] 3. Realtor portal
 - [ ] 4. Admin console
 - [ ] 5. Cross-cutting: billing, MLS feeds, value ratings, compliance
 - [ ] 6. Assemble the PRD
