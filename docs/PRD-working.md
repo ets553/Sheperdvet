@@ -65,6 +65,16 @@ Contact details in any lead include only family members who each consented.
 | D32 | Vendors, ads and market data are Later, built on the framework's Advertising spec. |
 | D33 | Business metrics (B7) must include usage revenue from leads, not only subscriptions. |
 | D34 | Staff permission levels exist in the framework but aren't needed yet; every staff member has full access for now. |
+| D35 | Which realtors get a lead when more than 4 want the area: rotate for now. The rule is an admin setting so other options (reply speed, first come, random) can be added later. |
+| D36 | Realtors pay for leads from prepaid credits; each lead draws down the balance. |
+| D37 | 20% fees are invoiced to the realtor's broker and received by Nestmatch Realty, for now. Expected to change, so who is invoiced is a setting. |
+| D38 | Unreported closings are caught later by matching MLS sold records to leads. |
+| D39 | Houses whose listing agent isn't on Nestmatch go on a recruitment list: listing agents ranked by buyer interest, invited to join. Until they join and are verified, the house is held by the Nestmatch Realty business. |
+| D40 | The listings plugin needs the realtor's broker to approve it and MLS sign-off tracked by admins. |
+| D41 | Whether MLS licences allow using listings to create sold leads is unknown; to be asked of each MLS before go-live. |
+| D42 | Value estimates are bought from a property-data provider for go-live. |
+| D43 | Step 6b is worded as the consumer's own request to be connected. |
+| D44 | No attorney review is planned before go-live (owner's decision). |
 
 ## Section 0: core model (agreed)
 
@@ -217,6 +227,56 @@ Storyboard changes from Section 3: separate realtor and broker workspaces (no ro
 
 Storyboard changes from Section 4: tenants become realtors and brokers; add verification queue; pricing becomes per-lead prices, 20% rate and add-on prices; lead rules show the cap and locked rules; remove exclusivity and in-brokerage routing; vendors and ads marked Later.
 
+## Section 5: cross-cutting (agreed)
+
+### 5A. Lead billing
+
+| # | Step | Framework pieces | Bucket | Status | Roadmap | Priority |
+|---|---|---|---|---|---|---|
+| A1 | Realtor picks areas and a model per area; 20% needs broker approval and signed referral agreement | Matching subscriptions; affiliation approvals | Framework + Product | New | NEW-7, NEW-5 | Prototype (free); Go-live (paid) |
+| A2 | Which realtors get a lead: rotation, as a replaceable admin setting (D35) | Product rule | Product | New | n/a | Prototype |
+| A3 | Skip realtors at their weekly budget cap | Spending caps | Framework | New | NEW-12 | Go-live |
+| A4 | Prepaid credits; each delivered lead draws down admin price minus discount (D36) | Usage billing; credit balance; admin prices | Framework | On roadmap / New | A3, NEW-12 | Go-live |
+| A5 | Low balance and failed top-ups: reminders, then pause buying | Failed-payment emails; reminders | Framework | Email Built; reminders On roadmap | A3 | Go-live |
+| A6 | Refunds within 7 days, returned as credits | Refunds and credits | Framework + Product | New | NEW-12 | Go-live |
+| A7 | 20% model: fee = commission × 20%, invoiced to the broker for now (setting) | One-off invoices | Framework + Product | New | NEW-8 | Later |
+| A8 | Closing statement upload | File uploads | Framework | On roadmap | B4 | Later |
+| A9 | Catch unreported closings with MLS sold data | Product | Product | New | n/a | Later |
+| A10 | Listing agent subscription; plugin add-on | Plans and add-ons | Framework | Built | n/a | Go-live |
+| A11 | Sales tax | Tax | Framework | On roadmap | A3 | Go-live |
+| A12 | Broker pays for its realtors | Sponsored billing | Framework | New | NEW-11 | Later |
+
+### 5B. MLS listing feeds
+
+| # | Piece | Framework pieces | Bucket | Status | Roadmap | Priority |
+|---|---|---|---|---|---|---|
+| B1 | Access to each MLS through Nestmatch Realty's membership | Product | Product | New | n/a | Prototype |
+| B2 | Import every few hours into house assets | Background jobs; business-owned assets | Framework + Product | On roadmap / New | B1, NEW-9 | Prototype |
+| B3 | Feed health monitoring | Operations | Framework + Product | On roadmap | B9 | Go-live |
+| B4 | Recruitment list: listing agents not on Nestmatch, ranked by buyer interest, invited to join; their houses held by Nestmatch Realty meanwhile (D39) | Platform invites to create a business; email deliverability | Framework + Product | New | NEW-31, B8 | Prototype (list); Go-live (invites) |
+| B5 | House moves to the listing agent's business when they join and are verified | Verification; asset ownership | Framework + Product | New | NEW-24, NEW-9 | Prototype |
+| B6 | Display rules everywhere (brokerage shown, disclaimer, refresh limits, opt-outs, no edits) | Product | Product | New | n/a | Prototype |
+| B7 | Listing photos as the MLS allows | Product | Product | New | n/a | Prototype |
+| B8 | Plugin needs broker approval and tracked MLS sign-off (D40) | Affiliations; product workflow | Framework + Product | New | NEW-5 | Go-live |
+| B9 | Sold data feed for value ratings and closing checks | Product | Product | New | n/a | Go-live |
+
+### 5C. Value ratings
+
+All product; estimates bought from a property-data provider for go-live (D42). Thresholds and minimum comparable sales are admin settings; no badge when sales are too few or the listing broker opts out; "estimate", never "appraisal"; "Room to negotiate", never "Overpriced"; fewer badges in states that don't disclose sale prices. Priority: Go-live.
+
+### 5D. Compliance
+
+| # | Area | What the product does | Framework pieces | Status | Priority |
+|---|---|---|---|---|---|
+| D1 | Call and text consent | Separate opt-in; exact wording stored; consumer told which realtors got their details; withdrawing consent stops future sales and tells connected realtors | NEW-1 | New | Prototype |
+| D2 | State privacy laws and selling leads | Step 6b worded as the consumer's own request (D43) | NEW-15, NEW-19 | New | Prototype |
+| D3 | Browser privacy signals | Treated as opt-out of selling, except where the consumer explicitly asked to be connected | NEW-19 | New | Go-live |
+| D4 | Referral fees | 20% model through Nestmatch Realty, broker to broker; per-lead prices fixed | Product | New | Go-live |
+| D5 | Fair housing | No protected traits or stand-ins in matching, ranking, areas or preference learning | Product | New | Prototype |
+| D6 | Realtors' conduct | Realtor terms of service | A2 legal pages | On roadmap | Go-live |
+| D7 | Accessibility | WCAG 2.1 AA for public site and app | NEW-30 | New | Go-live |
+| D8 | Records | Audit log; consent records | Built / NEW-1 | Built / New | Prototype |
+
 ## Framework roadmap additions (to take back to the framework repo)
 
 | ID | Addition | Generic because | Priority | Status |
@@ -229,7 +289,7 @@ Storyboard changes from Section 4: tenants become realtors and brokers; add veri
 | NEW-8 | One-off invoices for amounts known later | Success fees, commissions | Later | New (A3) |
 | NEW-9 | Business-owned assets: an asset that belongs to a business rather than one consumer, viewable by consumers. Removed if the framework already allows it. | Inventory, rentals, events | Prototype | New |
 | NEW-11 | Sponsored billing: parent business pays for affiliates | Franchises, agencies | Later | New |
-| NEW-12 | Usage charges: admin-set prices, discounts, spending caps per period, refunds and credits | Any usage-billed product | Go-live | New (A3) |
+| NEW-12 | Usage charges: admin-set prices, discounts, spending caps per period, refunds and credits, prepaid credit balance | Any usage-billed product | Go-live | New (A3) |
 | NEW-13 | Detailed sharing settings: share some data with a business, not all | Privacy-sensitive products | Later | New |
 | NEW-14 | SMS messages to consumers, with opt-out handling | Any consumer-facing product | Later | New |
 | NEW-15 | Configurable consumer onboarding: steps, questions, options, branching, versioned consent wording; defaults from the industry template; editable by platform admins | Every industry template needs an intake flow | Prototype (defaults); Go-live (admin editing) | New (relates to A4) |
@@ -245,6 +305,10 @@ Storyboard changes from Section 4: tenants become realtors and brokers; add veri
 | NEW-25 | Embeddable widgets and public business pages: a business embeds a widget of its public assets on any website (theming, allowed domains), plus an optional hosted page with custom domain | Catalog and inventory products | Go-live | New |
 | NEW-26 | Scheduled email reports: a business picks a report, frequency, time and recipients; platform admins can manage schedules on a business's behalf | Any B2B product | Go-live | New (uses B1) |
 | NEW-28 | Reason-logged staff access: personal details hidden from staff by default; viewing them or signing in as a user requires a reason written to the audit log | Any product holding consumer data | Go-live | New (pairs with B6) |
+| NEW-30 | Accessibility baseline (WCAG 2.1 AA) for framework components and public pages | Every product | Go-live | New |
+| NEW-31 | Platform invites to create a business: tracked sign-up links sent by platform admins to prospective customers | Any B2B product recruiting customers | Prototype (list); Go-live (invites) | New (relates to referrals, nice to have) |
+| NEW-1 note | Withdrawing consent stops future connections and notifies businesses already connected | Lead-gen products | Prototype | Note on NEW-1 |
+| NEW-19 note | Global Privacy Control is an opt-out of selling, except where the consumer explicitly asked to be connected | Consumer products | Go-live | Note on NEW-19 |
 | B7 note | Business metrics include usage revenue (A3), not only subscriptions | Usage-billed products | Go-live | Note for B7 |
 | PWA | Promote from nice-to-have to roadmap; groundwork for NEW-17 | Any consumer product | Go-live | On roadmap (nice to have) |
 | B2 note | Notifications must cover consumers, not only business members | Any product with consumers | Prototype (email) | Confirm with B2 scope |
@@ -263,10 +327,13 @@ None. Section 3 answers: a broker-owner can also sell as a realtor (assumed one 
 
 ## Open questions (product)
 
-- Percentage fees: invoiced to the broker or the realtor? Attorney to confirm broker-to-broker rules per state.
+- Lead allocation: which options beyond rotation (reply speed, first come, random) and when.
+- 20% fees: invoiced to the broker for now; the owner expects this to change.
+- Do MLS licences allow using listings to create sold leads? Ask each MLS before go-live.
 - Is the introduction to a represented saver's realtor free or subscribers-only?
 - Broker fee: price and what it includes.
 - Swipe direction: keep left = save, or test right = save?
+- Risk accepted without attorney review (D44): call and text consent wording, whether selling leads is a "sale" in each launch state, referral fee structure, MLS licence terms, realtor terms of service.
 
 ## Sections
 
@@ -275,5 +342,5 @@ None. Section 3 answers: a broker-owner can also sell as a realtor (assumed one 
 - [x] 2. Public website
 - [x] 3. Realtor portal
 - [x] 4. Admin console
-- [ ] 5. Cross-cutting: billing, MLS feeds, value ratings, compliance
+- [x] 5. Cross-cutting: billing, MLS feeds, value ratings, compliance
 - [ ] 6. Assemble the PRD
