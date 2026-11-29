@@ -79,9 +79,9 @@ def main() -> None:
     hub = (HERE / "hub.html").read_text(encoding="utf-8")
     (OUT / "index.html").write_text(wrap(hub, "Nestmatch product storyboards: buyer app, public website, realtor portal and admin console."), encoding="utf-8")
     print("wrote", OUT / "index.html")
-    spec = ROOT / "docs" / "Nestmatch-Product-Spec.docx"
-    if spec.exists():
-        shutil.copy(spec, OUT / "nestmatch-product-spec.docx")
+    for src, dst in [("Nestmatch-Product-Spec.docx", "nestmatch-product-spec.docx"), ("Nestmatch-PRD.docx", "nestmatch-prd.docx")]:
+        if (ROOT / "docs" / src).exists():
+            shutil.copy(ROOT / "docs" / src, OUT / dst)
     (OUT / ".htaccess").write_text("AddDefaultCharset UTF-8\nDirectoryIndex index.html\n", encoding="utf-8")
     print("done:", BASE_URL)
 

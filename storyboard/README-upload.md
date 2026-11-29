@@ -14,7 +14,8 @@
 | `app.html` | /dev/nestmate/app.html | Buyer app storyboard |
 | `agent.html` | /dev/nestmate/agent.html | Realtor portal storyboard |
 | `admin.html` | /dev/nestmate/admin.html | Admin console storyboard |
-| `nestmatch-product-spec.docx` | /dev/nestmate/nestmatch-product-spec.docx | Product spec (Word) |
+| `nestmatch-prd.docx` | /dev/nestmate/nestmatch-prd.docx | Product requirements document (Word) |
+| `nestmatch-product-spec.docx` | /dev/nestmate/nestmatch-product-spec.docx | Original product spec (Word) |
 | `.htaccess` | — | Tells Apache to serve pages as UTF-8 and use index.html as the folder's home page |
 
 Notes:
@@ -43,8 +44,8 @@ Notes:
 **For agents, and for broker admins running a team.** Where agents work the leads they buy. It puts speed first with live reply timers, and gives them what no other lead source does: the buyer's profile, household and saved homes.
 - Today view with leads waiting for a reply and overnight client activity
 - Leads with contact, consent and profile; agent connections that introduce the buyer's agent only
-- Client households, a listing pricing tool built on the value estimate, and lead buying by market and budget
-- Their own website with the swipe widget, report schedules, and a Team view for broker admins
+- Client households, a listing pricing tool built on the value estimate, and lead buying by area with prepaid credits
+- Their own website with the swipe widget, report schedules, and a separate broker workspace for approvals and brokerage reports
 
 ### 4. Admin console (`admin.html`)
 **For the Nestmatch team running the platform.** The internal console: revenue, tenants, the lead marketplace, listing data and compliance, with every sensitive action written to an audit log.

@@ -61,7 +61,7 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-h
 .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--panel); opacity: .8; }
 .url { flex: 1; min-width: 0; background: var(--panel); border-radius: 8px; padding: 4px 12px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.app { position: relative; display: grid; grid-template-columns: 216px minmax(0, 1fr); height: 780px; }
+.app { position: relative; display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 800px; }
 @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 82dvh; min-height: 620px; } }
 
 /* sidebar */
@@ -254,6 +254,36 @@ input.cell:focus { border-color: var(--accent); outline: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.001ms !important; } }
+/* phase tags */
+.navr { margin-left: auto; display: inline-flex; gap: 4px; align-items: center; }
+.navr .count { margin-left: 0; }
+.ph { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 1px 5px; border-radius: 4px; line-height: 1.5; white-space: nowrap; }
+.ph-p { background: rgba(255, 255, 255, .12); color: var(--side-ink); }
+.ph-g { background: var(--sun); color: #1b1300; }
+.ph-l { border: 1px solid var(--side-muted); color: var(--side-muted); }
+.phase { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; vertical-align: 2px; margin-left: 6px; white-space: nowrap; }
+.phase.p { background: var(--accent-soft); color: var(--accent); }
+.phase.g { background: color-mix(in srgb, var(--sun) 30%, transparent); color: var(--warn); }
+.phase.l { border: 1px solid var(--line); color: var(--muted); }
+.legend { display: grid; gap: 4px; margin-top: 8px; }
+.legend span { display: flex; gap: 6px; align-items: center; }
+.banner { border-radius: 10px; padding: 10px 12px; font-size: 13px; background: var(--chip); margin-bottom: 14px; }
+.banner.later { border: 1px dashed var(--line); background: transparent; color: var(--muted); }
+.low { color: var(--bad); font-weight: 700; }
+.buyers { display: grid; gap: 6px; }
+.buyer { display: flex; justify-content: space-between; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+.buyer small { color: var(--muted); }
+.buyer.skip { opacity: .6; border-style: dashed; }
+.steps-t td:first-child { width: 44px; }
+textarea.field { height: auto; min-height: 110px; padding: 8px 10px; line-height: 1.45; resize: vertical; font-size: 13px; }
+.ver { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: grid; gap: 4px; }
+.ver.cur { border-color: var(--accent); }
+.ver b { font-size: 13px; }
+.ver p { margin: 0; color: var(--muted); }
+.vers { display: grid; gap: 8px; }
+.tokenlink { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+select option:disabled { color: var(--muted); }
+.toggle input.cell { width: 76px; height: 32px; accent-color: auto; }
 </style>
 
 <div class="wrap">
@@ -261,10 +291,10 @@ input.cell:focus { border-color: var(--accent); outline: none; }
     <div>
       <p class="eyebrow">Admin panel storyboard · clickable prototype</p>
       <h1>Nestmatch Admin</h1>
-      <p class="lede">The internal console for running the platform: brokerages and agents, buyers, the lead marketplace, pricing rules, MLS feeds, value ratings, vendors and ads, and compliance. All figures are example data.</p>
+      <p class="lede">The internal console for running the platform: realtors and brokers, verification, consumers, the lead marketplace and its rules, recruiting listing agents, MLS feeds, value ratings and compliance. Each screen is tagged Prototype, Go-live or Later to match the PRD. All figures are example data.</p>
     </div>
     <div class="notes" aria-live="polite">
-      <span class="n" id="noteNum">Screen 1 of 9</span>
+      <span class="n" id="noteNum">Screen 1</span>
       <b class="t" id="noteTitle">Overview</b>
       <span id="notePurpose"></span>
       <span class="try" id="noteTry"></span>
@@ -286,295 +316,395 @@ input.cell:focus { border-color: var(--accent); outline: none; }
 <script>
 (() => {
   const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
   const usd = n => '$' + Math.round(n).toLocaleString();
   const ICON = {
     overview: '<path d="M3 13h6V3H3zM11 21h10V11H11zM3 21h6v-6H3zM11 9h10V3H11z"/>',
-    brokerages: '<path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>',
-    clients: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.2.7 3.5 2.8 3.5 6"/>',
+    tenants: '<path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>',
+    verify: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    consumers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.2.7 3.5 2.8 3.5 6"/>',
+    reports: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 17v-3M12 17v-6M15 17v-4"/>',
+    recruit: '<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M19 8v6M16 11h6"/>',
     leads: '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
     pricing: '<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    interview: '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 8h8M8 12h5"/>',
     feeds: '<path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5"/>',
     value: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     vendors: '<path d="M3 7h18l-1.5 5h-15zM5 12v8h14v-8M9 20v-5h6v5"/>',
-    compliance: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    reports: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 17v-3M12 17v-6M15 17v-4"/>',
+    compliance: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8v5M12 16h.01"/>',
   };
+  const PH = { p: ['Prototype', 'ph-p'], g: ['Go-live', 'ph-g'], l: ['Later', 'ph-l'] };
   const VIEWS = [
-    { id: 'overview', name: 'Overview', group: 'Business', purpose: 'The morning check: buyers, leads sold, revenue by stream, the lead funnel, and anything that needs a person today.', tryit: 'Click an item under “Needs attention” to jump straight to it.' },
-    { id: 'brokerages', name: 'Brokerages', group: 'Business', purpose: 'Tenants: every brokerage, its agents, licensed states, MLS memberships, plan and lead spend. A solo agent is a brokerage of one.', tryit: 'Open a brokerage to see its agents, then pause or resume its lead buying.' },
-    { id: 'clients', name: 'Buyers', group: 'Business', purpose: 'Platform-level buyer accounts with their house profile, household, agent links and consent. Contact details stay masked until an admin gives a reason.', tryit: 'Open Jordan Rivera, pick a reason and reveal contact info. The access shows up in Compliance → Audit log.' },
-    { id: 'reports', name: 'Reports', group: 'Business', purpose: 'Performance reports for each brokerage and each agent: leads, response time, conversion, listing interest, client activity and billing. Build one, preview it, then email it on a schedule.', tryit: 'Switch to an agent report and untick a section. Then click “Schedule this report”, choose Weekly, and add an address outside the brokerage to see the warning.' },
-    { id: 'leads', name: 'Leads', group: 'Marketplace', purpose: 'Every lead sold: buyer leads, agent connections and vendor leads, with the routing trace that explains who got it and why.', tryit: 'Open the disputed lead and refund it, or open the “Under contract” referral and record the closing price.' },
-    { id: 'pricing', name: 'Pricing & rules', group: 'Marketplace', purpose: 'Per-market prices, exclusivity windows and referral percentages, plus routing rules. The compliance rules are locked on.', tryit: 'Change a price and save. The change is written to the audit log.' },
-    { id: 'feeds', name: 'MLS feeds', group: 'Data', purpose: 'Health of each MLS listing feed and its display-rule compliance, plus applications in progress.', tryit: 'The IRES feed is past the 12-hour refresh limit. Click “Refresh now”.' },
-    { id: 'value', name: 'Value ratings', group: 'Data', purpose: 'Tune the value-badge thresholds and the comparable-sales confidence gate, and see how listings would be rated.', tryit: 'Drag the thresholds or raise the minimum comps and watch the distribution change.' },
-    { id: 'vendors', name: 'Vendors & ads', group: 'Data', purpose: 'Moving-service vendors who buy leads, and settlement-service advertisers who must pass a RESPA review before their ads run.', tryit: 'Open Peak Home Loans, complete the review checklist and approve the ad.' },
-    { id: 'compliance', name: 'Compliance', group: 'Trust', purpose: 'Privacy requests with due dates, the consent ledger, and an audit log of every admin action.', tryit: 'Mark a privacy request complete, then check the audit log for your earlier actions.' },
+    { id: 'overview', name: 'Overview', group: 'Business', ph: 'p', purpose: 'The morning check: consumers, leads by type, revenue from lead credits and add-ons, the interview-to-sale funnel, and anything that needs a person today.', tryit: 'Click an item under “Needs attention” to jump straight to it.' },
+    { id: 'tenants', name: 'Realtors & brokers', group: 'Business', ph: 'p', purpose: 'Every realtor and broker business: verification, broker affiliation, plan and add-ons, credit balance and spend. Realtors are their own businesses; brokers are separate businesses they affiliate with.', tryit: 'Open Grace Kim (out of credit) and add courtesy credits, or open Front Range Homes to see its realtors and approvals.' },
+    { id: 'verify', name: 'Verification', group: 'Business', ph: 'p', purpose: 'Realtors and brokers must be verified (license and MLS agent ID) before buying leads or receiving listing contacts. For the prototype an admin checks each one by hand.', tryit: 'Approve Jonah Reyes, or reject a request with a reason. Both go to the audit log.' },
+    { id: 'consumers', name: 'Consumers', group: 'Business', ph: 'p', purpose: 'Consumer accounts with their family, realtor connection, lead status and consent records. Contact details stay hidden until an admin gives a reason, which is logged.', tryit: 'Open Jordan Rivera, pick a reason and reveal contact info, then find the entry in Compliance → Audit log.' },
+    { id: 'recruit', name: 'Recruitment', group: 'Business', ph: 'p', purpose: 'Listing agents who aren’t on Nestmatch yet, ranked by how many buyers saved their listings. Their houses are held by Nestmatch Realty until they join and are verified.', tryit: 'Invite the top listing agent. A tracked sign-up link is created and logged.' },
+    { id: 'reports', name: 'Reports', group: 'Business', ph: 'g', purpose: 'Realtor summaries and broker performance reports. Build one, preview it, and email it on a schedule on the business’s behalf.', tryit: 'Switch to a realtor summary, untick a section, then schedule it weekly.' },
+    { id: 'leads', name: 'Leads', group: 'Marketplace', ph: 'p', purpose: 'Every lead by type (area lead, match, listing interest, introduction), the realtors who got each area lead (up to 4), and the routing trace that explains why.', tryit: 'Open L-20481 to see rotation skip a realtor who was out of credit. Refund the disputed lead to return its credit.' },
+    { id: 'pricing', name: 'Pricing & rules', group: 'Marketplace', ph: 'g', purpose: 'Per-lead prices by area, discounts, the 20% rate, add-on prices, and the lead rules: the realtor cap, how realtors take turns, and the rules that can’t be switched off.', tryit: 'Change the price for Aurora and save. Note the allocation options that are coming later.' },
+    { id: 'interview', name: 'Interview & consent', group: 'Marketplace', ph: 'g', purpose: 'The consumer interview is configuration, not code: steps, wording and branching. Consent wording is versioned, and every consent record keeps the version the consumer saw.', tryit: 'Edit the consent wording and publish version 4.' },
+    { id: 'feeds', name: 'MLS feeds', group: 'Data', ph: 'p', purpose: 'Listing feed health and display rules, the open question to each MLS about using listings for sold leads, and MLS sign-off for realtors’ listings plugins.', tryit: 'Refresh the stale IRES feed, then mark Ana Ruiz’s plugin as signed off by the MLS.' },
+    { id: 'value', name: 'Value ratings', group: 'Data', ph: 'g', purpose: 'Estimates come from a property-data provider. Admins tune the badge thresholds and the minimum comparable sales needed to show a badge.', tryit: 'Raise the minimum comparable sales and watch coverage drop.' },
+    { id: 'vendors', name: 'Vendors & ads', group: 'Data', ph: 'l', purpose: 'Later: movers, lenders and other advertisers, built on the framework’s Advertising spec. Kept here so the idea isn’t lost.', tryit: 'Nothing to do yet. This screen is a placeholder for a later phase.' },
+    { id: 'compliance', name: 'Compliance', group: 'Trust', ph: 'g', purpose: 'Privacy requests with deadlines, consent records with the wording version and channels, and an audit log of every admin action.', tryit: 'Mark a privacy request complete, then read the audit log of your session.' },
   ];
 
   /* ---------- example data ---------- */
-  const BROKERAGES = [
-    { id: 'b2', name: 'Front Range Homes', agents: 31, states: ['CO'], mls: ['REcolorado'], plan: 'Team · 31 seats', leads: 388, spend: 29840, status: 'Active' },
-    { id: 'b1', name: 'Summit Ridge Realty', agents: 14, states: ['CO', 'WY'], mls: ['REcolorado', 'IRES'], plan: 'Pro · 14 seats', leads: 212, spend: 16960, status: 'Active' },
-    { id: 'b3', name: 'Cherry Creek Partners', agents: 9, states: ['CO'], mls: ['REcolorado'], plan: 'Pro · 9 seats', leads: 104, spend: 8320, status: 'Active' },
-    { id: 'b4', name: 'Dana Okafor Real Estate', agents: 1, states: ['CO'], mls: ['REcolorado'], plan: 'Solo', leads: 22, spend: 1760, status: 'Active', note: 'Brokerage of one' },
-    { id: 'b5', name: 'Boulder Valley Brokers', agents: 6, states: ['CO'], mls: ['IRES'], plan: 'Pro · 6 seats', leads: 0, spend: 0, status: 'Paused', note: 'Paused: card declined Nov 18' },
-    { id: 'b6', name: 'Nestmatch Realty', agents: 3, states: ['CO', 'AZ', 'TX'], mls: ['REcolorado', 'IRES'], plan: 'House brokerage', leads: 0, spend: 0, status: 'Internal', note: 'Sponsors MLS feeds; receives referral fees' },
+  const TENANTS = [
+    { id: 't1', type: 'Realtor', name: 'Ana Ruiz', broker: 'b1', ver: 'Verified', license: 'ER.100045210', mls: 'REcolorado · 58821', addons: ['Listing subscription', 'Listings plugin'], credits: 410, leads: 17, spend: 1240, status: 'Active', resp: '9 min', cr: .88, areas: [['Lakewood / Golden', 'Per lead'], ['Cherry Creek SD', 'Per lead']], clients: 33 },
+    { id: 't8', type: 'Realtor', name: 'Hannah Cole', broker: 'b1', ver: 'Verified', license: 'ER.100047733', mls: 'REcolorado · 59002', addons: [], credits: 260, leads: 15, spend: 450, status: 'Active', resp: '6 min', cr: .93, areas: [['Lakewood / Golden', 'Per lead']], clients: 29 },
+    { id: 't9', type: 'Realtor', name: 'Ravi Menon', broker: 'b1', ver: 'Verified', license: 'ER.100049120', mls: 'REcolorado · 59310', addons: ['Listing subscription'], credits: 180, leads: 12, spend: 360, status: 'Active', resp: '14 min', cr: .81, areas: [['Denver central', 'Per lead']], clients: 24 },
+    { id: 't2', type: 'Realtor', name: 'Marcus Webb', broker: 'b2', ver: 'Verified', license: 'ER.100031877', mls: 'REcolorado · 44120', addons: ['Listing subscription'], credits: 25, leads: 12, spend: 960, status: 'Active', resp: '7 min', cr: .9, areas: [['Denver central', 'Per lead'], ['Lakewood / Golden', 'Per lead']], clients: 21 },
+    { id: 't5', type: 'Realtor', name: 'Grace Kim', broker: 'b2', ver: 'Verified', license: 'ER.100052201', mls: 'REcolorado · 60117', addons: [], credits: 0, leads: 10, spend: 300, status: 'Out of credit', resp: '11 min', cr: .86, areas: [['Lakewood / Golden', 'Per lead'], ['Aurora', 'Per lead']], clients: 14 },
+    { id: 't3', type: 'Realtor', name: 'Lena Park', broker: 'b3', ver: 'Verified', license: 'ER.100040066', mls: 'REcolorado · 51983', addons: [], credits: 600, leads: 9, spend: 0, status: 'Active', resp: '18 min', cr: .8, areas: [['Lakewood / Golden', '20% at closing (approved by Cherry Creek Partners)'], ['Aurora', '20% at closing (approved by Cherry Creek Partners)']], clients: 18 },
+    { id: 't4', type: 'Realtor', name: 'Dana Okafor', broker: 'b4', ver: 'Verified', license: 'EA.100028810 (broker)', mls: 'REcolorado · 40551', addons: ['Listing subscription', 'Listings plugin'], credits: 220, leads: 8, spend: 480, status: 'Active', resp: '9 min', cr: .9, areas: [['Denver central', 'Per lead']], clients: 18 },
+    { id: 't6', type: 'Realtor', name: 'Jonah Reyes', broker: 'b5', ver: 'Waiting', license: 'ER.100061877', mls: 'IRES · 20457', addons: [], credits: 0, leads: 0, spend: 0, status: 'Can’t buy until verified', resp: '—', cr: 0, areas: [['Boulder County', 'Per lead']], clients: 0 },
+    { id: 't7', type: 'Realtor', name: 'Priscilla Hart', broker: null, brokerReq: 'b2', ver: 'Waiting', license: 'FA.100072210', mls: 'REcolorado · 61190', addons: [], credits: 0, leads: 0, spend: 0, status: 'Can’t buy until verified', resp: '—', cr: 0, areas: [], clients: 0 },
+    { id: 'b1', type: 'Broker', name: 'Front Range Homes', ver: 'Verified', license: 'EC.100011204', mls: 'REcolorado office F2210', addons: [], realtors: 31, status: 'Active' },
+    { id: 'b2', type: 'Broker', name: 'Summit Ridge Realty', ver: 'Verified', license: 'EC.100009917', mls: 'REcolorado office S1180', addons: [], realtors: 14, status: 'Active' },
+    { id: 'b3', type: 'Broker', name: 'Cherry Creek Partners', ver: 'Verified', license: 'EC.100014420', mls: 'REcolorado office C0877', addons: [], realtors: 9, status: 'Active' },
+    { id: 'b4', type: 'Broker', name: 'Dana Okafor Real Estate', ver: 'Verified', license: 'EC.100028810', mls: 'REcolorado office D3301', addons: [], realtors: 1, status: 'Active', note: 'Broker-owner who also sells as a realtor' },
+    { id: 'b5', type: 'Broker', name: 'Boulder Valley Brokers', ver: 'Verified', license: 'EC.100019034', mls: 'IRES office B0442', addons: [], realtors: 6, status: 'Active' },
+    { id: 'b6', type: 'Broker', name: 'Nestmatch Realty', ver: 'Internal', license: 'EC.100000001', mls: 'REcolorado, IRES', addons: [], realtors: 0, status: 'Internal', note: 'Holds the MLS memberships, receives 20% fees, holds houses until their listing agent joins' },
   ];
-  const AGENT_POOL = ['Ana Ruiz', 'Marcus Webb', 'Lena Park', 'Diego Alvarez', 'Hannah Cole', 'Ravi Menon', 'Grace Kim', 'Owen Brooks'];
-  const ROSTER = {
-    b1: ['Marcus Webb', 'Grace Kim', 'Diego Alvarez', 'Priscilla Hart'],
-    b2: ['Ana Ruiz', 'Hannah Cole', 'Ravi Menon', 'Owen Brooks'],
-    b3: ['Lena Park', 'Noah Fischer', 'Ines Duarte', 'Sofia Marin'],
-    b5: ['Jonah Reyes', 'Claire Dubois', 'Theo Larsen', 'Mia Santos'],
-    b6: ['Avery Quinn', 'Jamal Hughes', 'Beth Arnold'],
-  };
-  const agentsFor = b => b.id === 'b4'
-    ? [{ name: 'Dana Okafor', role: 'Designated broker', markets: 'Denver central', clients: 18, leads: 22 }]
-    : (ROSTER[b.id] || AGENT_POOL).slice(0, Math.min(4, b.agents)).map((n, i) => ({ name: n, role: i === 0 ? 'Designated broker' : 'Agent', markets: ['Denver central', 'Lakewood / Golden', 'Aurora', 'Boulder County'].at(i % 4), clients: 40 - i * 7, leads: Math.round(b.leads / Math.max(1, b.agents) * (1.6 - i * .2)) }));
+  const T = id => TENANTS.find(t => t.id === id);
+  const realtorsOf = bid => TENANTS.filter(t => t.type === 'Realtor' && t.broker === bid);
+  const APPROVALS = { b1: [['Ana Ruiz', 'Listings plugin', 'Approved Nov 18']], b2: [['Marcus Webb', 'Listings plugin', 'Waiting']], b3: [['Lena Park', '20% model', 'Approved Oct 2']], b4: [['Dana Okafor', 'Listings plugin', 'Approved Nov 10 (own brokerage)']], b5: [] };
 
-  const CLIENTS = [
-    { id: 'c1', name: 'Jordan Rivera', email: 'jordan.rivera@example.com', phone: '(555) 014-2290', market: '80206 · Denver', agent: 'Dana Okafor', household: 'Rivera household (2)', members: 'Jordan Rivera (primary), Sam Rivera (partner)', saves: 14, removes: 22, consent: 'Agent + vendors', consentOk: true, last: '2 hours ago',
-      criteria: 'Free standing · within 5 mi of 80206 · 2+ bd · 2+ ba · $350K–$650K · pre-approved · moving in 3–6 months',
-      narrative: 'Looking for a free standing home within 5 mi of 80206. Need at least 2 bedrooms and 2+ bathrooms, plus home office and fenced yard. Budget $350K to $650K, pre-approved. Planning to move in 3–6 months.' },
-    { id: 'c2', name: 'Priya Shah', email: 'priya.s@example.com', phone: '(555) 018-7741', market: 'Lakewood', agent: null, household: '—', members: '—', saves: 6, removes: 9, consent: 'Agent leads only', consentOk: true, last: 'Yesterday',
-      criteria: 'Condo or attached · Lakewood · 2+ bd · $280K–$420K · need a lender', narrative: 'First home. Want a low-maintenance condo or townhome near light rail, with in-unit laundry.' },
-    { id: 'c3', name: 'Marcus Lee', email: 'mlee@example.com', phone: '(555) 011-0932', market: 'Cherry Creek SD', agent: 'Ana Ruiz · Front Range Homes', household: 'Lee household (3)', members: 'Marcus Lee, Jae Lee, Min Lee (viewer)', saves: 31, removes: 40, consent: 'Agent + vendors', consentOk: true, last: '5 hours ago',
-      criteria: 'Free standing · Cherry Creek School District · 4+ bd · $650K–$900K · cash', narrative: 'Family of four moving from Seattle. Schools first, then a yard and a short drive to the Tech Center.' },
-    { id: 'c4', name: 'Elena Petrova', email: 'elena.p@example.com', phone: '(555) 016-4410', market: '80220 · Denver', agent: null, household: '—', members: '—', saves: 3, removes: 11, consent: 'None (browsing only)', consentOk: false, last: '3 days ago',
+  const VERIFY = [
+    { id: 'V-31', tid: 't6', submitted: 'Nov 28', checks: [['y', 'License ER.100061877 active on the state lookup'], ['y', 'MLS agent ID 20457 found on the IRES roster'], ['y', 'Affiliated broker Boulder Valley Brokers confirmed']], state: 'Waiting' },
+    { id: 'V-32', tid: 't7', submitted: 'Nov 29', checks: [['y', 'License FA.100072210 active on the state lookup'], ['y', 'MLS agent ID 61190 found on the REcolorado roster'], ['n', 'Broker affiliation not yet accepted by Summit Ridge Realty']], state: 'Waiting' },
+    { id: 'V-33', tid: null, name: 'Highline Property Group', type: 'Broker', license: 'EC.100039901', mls: 'REcolorado office H1022', submitted: 'Nov 29', checks: [['y', 'Brokerage license EC.100039901 active'], ['p', 'MLS office ID not yet confirmed with REcolorado']], state: 'Waiting' },
+  ];
+
+  const CONSUMERS = [
+    { id: 'c1', name: 'Jordan Rivera', email: 'jordan.rivera@example.com', phone: '(555) 014-2290', market: '80206 · Denver', family: 'Rivera family (2): Jordan (primary), Sam (partner)', realtor: 'Dana Okafor', lead: 'Match: saves go to Dana Okafor', consent: 'Agent contact · calls, texts, email · v3', consentOk: true, last: '2 hours ago', shared: 'Sharing with Dana: Jordan yes, Sam yes',
+      criteria: 'Free standing · within 5 mi of 80206 · 2+ bd · 2+ ba · $350K–$650K · pre-approved · moving in 3–6 months', narrative: 'Looking for a free standing home within 5 mi of 80206, with a home office and a fenced yard.' },
+    { id: 'c2', name: 'Priya Shah', email: 'priya.s@example.com', phone: '(555) 018-7741', market: 'Lakewood', family: 'Searching alone', realtor: null, lead: 'Area lead · Lakewood / Golden · sold to 3 realtors', consent: 'Up to 4 realtors · calls, texts, email · v3', consentOk: true, last: 'Yesterday', shared: '—',
+      criteria: 'Condo or attached · Lakewood · 2+ bd · $280K–$420K · needs a lender', narrative: 'First home. Low-maintenance condo or townhome near light rail, with in-unit laundry.' },
+    { id: 'c3', name: 'Marcus Lee', email: 'mlee@example.com', phone: '(555) 011-0932', market: 'Cherry Creek SD', family: 'Lee family (3): Marcus, Jae (partner), Min (viewer)', realtor: 'Ana Ruiz', lead: 'Match: saves go to Ana Ruiz', consent: 'Agent contact · email only · v3', consentOk: true, last: '5 hours ago', shared: 'Sharing with Ana: Marcus yes, Jae not yet (asked Nov 20)',
+      criteria: 'Free standing · Cherry Creek School District · 3+ bd with office · $650K–$900K · cash', narrative: 'Family moving from Seattle. Schools first, then a yard and a short drive to the Tech Center.' },
+    { id: 'c4', name: 'Elena Petrova', email: 'elena.p@example.com', phone: '(555) 016-4410', market: '80220 · Denver', family: 'Searching alone', realtor: null, lead: 'Just browsing: no leads sold', consent: 'None', consentOk: false, last: '3 days ago', shared: '—',
       criteria: 'Any type · 80220 · 1+ bd · $250K–$400K', narrative: 'Just browsing for now.' },
-    { id: 'c5', name: 'Tomás Garcia', email: 'tgarcia@example.com', phone: '(555) 013-5562', market: 'Aurora', agent: 'Lena Park · Cherry Creek Partners', household: '—', members: '—', saves: 9, removes: 7, consent: 'Agent + vendors', consentOk: true, last: 'Today',
+    { id: 'c5', name: 'Tomás Garcia', email: 'tgarcia@example.com', phone: '(555) 013-5562', market: 'Aurora', family: 'Searching alone', realtor: null, lead: 'Area lead · Aurora · sold to 1 realtor (Grace Kim skipped: out of credit)', consent: 'Up to 4 realtors · calls, texts, email · v3', consentOk: true, last: 'Today', shared: '—',
       criteria: 'Attached · Aurora · 3+ bd · $380K–$520K · pre-approved', narrative: 'Townhome with a garage, close to Buckley. Moving within 3 months.' },
-    { id: 'c6', name: 'Sam Rivera', email: 'sam.rivera@example.com', phone: '(555) 014-2291', market: '80206 · Denver', agent: 'Dana Okafor', household: 'Rivera household (2)', members: 'Jordan Rivera (primary), Sam Rivera (partner)', saves: 19, removes: 15, consent: 'Agent only', consentOk: true, last: '1 hour ago',
-      criteria: 'Free standing or attached · 80206 · 3+ bd · $400K–$650K', narrative: 'Walkability matters most. Needs a yard for the dog.' },
+    { id: 'c6', name: 'Kim Nguyen', email: 'kim.n@example.com', phone: '(555) 017-3308', market: 'Golden', family: 'Searching alone', realtor: null, lead: 'Listing interest · 6100 Ridge Rd → Ana Ruiz (opted in to listing-agent contact)', consent: 'Up to 4 realtors incl. listing agents · calls, texts, email · v3', consentOk: true, last: 'Today', shared: '—',
+      criteria: 'Free standing · Golden · 3+ bd · $650K–$800K', narrative: 'Mountain views, a garage for bikes.' },
   ];
 
   const LEADS = [
-    { id: 'L-20481', type: 'Buyer lead', client: 'P. Shah', market: 'Lakewood / Golden', property: 'Search profile', to: 'Front Range Homes · Ana Ruiz', model: 'flat', price: 70, status: 'Delivered', created: 'Nov 22, 9:14 AM',
-      trace: [['Consent on file', 'Agent leads, granted Nov 2 (text v3)'], ['Buyer has an agent?', 'No'], ['Saved a listing whose agent buys leads?', 'No'], ['Sold to market buyer', 'Front Range Homes holds Lakewood / Golden; exclusive for 30 days']] },
-    { id: 'L-20477', type: 'Agent connection', client: 'J. Rivera', market: 'Denver central', property: '4120 Larkspur Lane', to: 'Summit Ridge Realty ↔ Dana Okafor', model: 'flat', price: 35, status: 'Accepted', created: 'Nov 22, 8:02 AM',
-      trace: [['Consent on file', 'Agent + vendors, granted Oct 30 (text v3)'], ['Buyer has an agent?', 'Yes: Dana Okafor (active buyer’s agent)'], ['Listing agent buys leads?', 'Yes: Summit Ridge Realty'], ['Agent connection', 'Listing agent introduced to Dana Okafor; buyer contact withheld']] },
-    { id: 'L-20470', type: 'Vendor lead', client: 'M. Lee', market: 'Cherry Creek SD', property: 'Move date Jan 15', to: 'Mile High Movers', model: 'flat', price: 18, status: 'Delivered', created: 'Nov 21, 4:40 PM',
-      trace: [['Consent on file', 'Vendors: movers, granted Nov 10'], ['Trigger', 'Status changed to “Under contract”'], ['Vendor lead', 'Sent to Mile High Movers (Denver metro)']] },
-    { id: 'L-20462', type: 'Buyer lead', client: 'T. Garcia', market: 'Aurora', property: 'Search profile', to: 'Cherry Creek Partners · Lena Park', model: 'referral', price: null, status: 'Under contract', created: 'Nov 3, 11:20 AM',
-      trace: [['Consent on file', 'Agent + vendors, granted Nov 1'], ['Buyer has an agent?', 'No'], ['Referral market', 'Aurora sold on referral: 25% of buyer-agent commission'], ['Referral agreement', 'Signed by Cherry Creek Partners and Nestmatch Realty']] },
-    { id: 'L-20455', type: 'Agent connection', client: 'M. Lee', market: 'Cherry Creek SD', property: '17 Juniper Court', to: 'Front Range Homes ↔ Ana Ruiz', model: 'flat', price: 35, status: 'Disputed', created: 'Nov 20, 2:05 PM', dispute: 'Front Range Homes says the buyer’s agent is in their own brokerage, so no connection was needed.',
-      trace: [['Consent on file', 'Agent + vendors'], ['Buyer has an agent?', 'Yes: Ana Ruiz'], ['Listing agent buys leads?', 'Yes: Front Range Homes'], ['Agent connection', 'Created, but both agents are in the same brokerage']] },
-    { id: 'L-20431', type: 'Buyer lead', client: 'K. Nguyen', market: 'Denver central', property: 'Search profile', to: 'Summit Ridge Realty · Marcus Webb', model: 'flat', price: 80, status: 'Refunded', created: 'Nov 16, 10:48 AM',
-      trace: [['Consent on file', 'Agent leads'], ['Buyer has an agent?', 'No'], ['Sold to market buyer', 'Summit Ridge Realty'], ['Refunded', 'Invalid phone number']] },
-    { id: 'L-20398', type: 'Buyer lead', client: 'A. Brooks', market: 'Boulder County', property: 'Search profile', to: 'Summit Ridge Realty · Grace Kim', model: 'referral', price: null, status: 'Closed', closing: 742000, created: 'Sep 30, 3:12 PM',
-      trace: [['Consent on file', 'Agent leads'], ['Buyer has an agent?', 'No'], ['Referral market', 'Boulder County: 35% of buyer-agent commission'], ['Closed', 'Sale closed Nov 14 at $742,000']] },
+    { id: 'L-20481', type: 'Area lead', client: 'P. Shah', where: 'Lakewood / Golden', status: 'Delivered', created: 'Nov 29, 9:14 AM',
+      buyers: [['Ana Ruiz', 'Per lead · $30 credit'], ['Marcus Webb', 'Per lead · $30 credit'], ['Lena Park', '20% at closing']], skipped: [['Grace Kim', 'out of credit']],
+      trace: [['Consent on file', 'Up to 4 realtors · calls, texts, email · wording v3, Nov 2'], ['Has a realtor?', 'No, so this is an area lead'], ['Area subscribers', 'Lakewood / Golden: Hannah Cole, Grace Kim, Ana Ruiz, Marcus Webb, Lena Park'], ['Rotation', 'Next in turn: Grace Kim, Ana Ruiz, Marcus Webb, Lena Park (Hannah Cole got the last one)'], ['Skipped', 'Grace Kim: out of credit'], ['Delivered to 3 of 4', 'Ana Ruiz and Marcus Webb charged $30 each; Lena Park pays 20% at closing']] },
+    { id: 'L-20477', type: 'Match', client: 'J. Rivera', where: '4120 Larkspur Lane', status: 'Notified', created: 'Nov 29, 8:02 AM', buyers: [['Dana Okafor', 'Free · Jordan’s realtor']],
+      trace: [['Saved a house', 'Jordan saved 4120 Larkspur Lane'], ['Has a realtor?', 'Yes: Dana Okafor (connected, sharing on)'], ['Match', 'Dana notified by email and app; nothing sold']] },
+    { id: 'L-20490', type: 'Introduction', client: 'Represented buyer', where: '17 Juniper Court', status: 'Delivered', created: 'Nov 29, 8:39 AM', buyers: [['Ana Ruiz', 'Listing agent subscription · introduced to Dana Okafor']],
+      trace: [['Saved a house', 'A buyer represented by Dana Okafor saved 17 Juniper Court'], ['Listing agent', 'Ana Ruiz, listing agent subscriber'], ['Represented buyer', 'Buyer’s contact withheld; Ana introduced to Dana instead']] },
+    { id: 'L-20486', type: 'Listing interest', client: 'K. Nguyen', where: '6100 Ridge Rd', status: 'Delivered', created: 'Nov 29, 7:51 AM', buyers: [['Ana Ruiz', 'Listing agent subscription · contact shared']],
+      trace: [['Consent on file', 'Opted in to listing-agent contact · wording v3'], ['Has a realtor?', 'No'], ['Listing agent', 'Ana Ruiz subscribes, so she gets Kim’s contact'], ['Cap', 'Counts as 1 of Kim’s 4 realtors']] },
+    { id: 'L-20462', type: 'Area lead', client: 'T. Garcia', where: 'Aurora', status: 'Under contract', created: 'Nov 3, 11:20 AM', buyers: [['Lena Park', '20% at closing']], skipped: [['Grace Kim', 'out of credit']],
+      trace: [['Consent on file', 'Up to 4 realtors · v3'], ['Has a realtor?', 'No'], ['Area subscribers', 'Aurora: Grace Kim, Lena Park'], ['Skipped', 'Grace Kim: out of credit'], ['Delivered to 1 of 4', 'Lena Park, 20% at closing (Later)']] },
+    { id: 'L-20455', type: 'Area lead', client: 'D. Ortiz', where: 'Lakewood / Golden', status: 'Refund requested', created: 'Nov 27, 2:05 PM', dispute: 'Ana Ruiz: phone number not in service.', buyers: [['Ana Ruiz', 'Per lead · $30 credit'], ['Hannah Cole', 'Per lead · $30 credit']],
+      trace: [['Consent on file', 'Up to 4 realtors · v3'], ['Has a realtor?', 'No'], ['Rotation', 'Ana Ruiz, Hannah Cole'], ['Delivered to 2 of 4', 'Two subscribers in turn with credit']] },
   ];
+  const leadPill = s => ({ Delivered: 'info', Notified: 'ok', 'Under contract': 'info', 'Refund requested': 'bad', Refunded: '' }[s] ?? '');
 
   const PRICING = [
-    { market: 'Denver central', buyer: 80, conn: 35, vendor: 18, excl: 30, ref: 30 },
-    { market: 'Lakewood / Golden', buyer: 70, conn: 30, vendor: 16, excl: 30, ref: 30 },
-    { market: 'Aurora', buyer: 60, conn: 25, vendor: 15, excl: 21, ref: 25 },
-    { market: 'Boulder County', buyer: 95, conn: 40, vendor: 20, excl: 30, ref: 35 },
+    { area: 'Denver central', price: 30 }, { area: 'Lakewood / Golden', price: 30 }, { area: 'Cherry Creek SD', price: 30 },
+    { area: 'Aurora', price: 25 }, { area: 'Boulder County', price: 35 },
   ];
-  const marketRef = m => (PRICING.find(p => p.market === m) || PRICING[0]).ref;
+  const DISCOUNTS = [
+    ['NEWREALTOR', 'First 10 leads 50% off', 'Newly verified realtors', 'Until Jan 31'],
+    ['FRONTRANGE10', '10% off every lead', 'Front Range Homes realtors', 'No end date'],
+  ];
+  const RULES = { cap: 4, alloc: 'Rotate (taking turns)', invoiceTo: 'Broker', rate: 20, sub: 49, plugin: 29 };
+
+  const RECRUIT = [
+    { id: 'r1', name: 'Tom Becker', co: 'Becker Home Group', listings: 6, saves: 412, invited: null },
+    { id: 'r2', name: 'Alicia Monroe', co: 'Mesa Verde Realty Partners', listings: 4, saves: 287, invited: null },
+    { id: 'r3', name: 'Sam Whitfield', co: 'Whitfield & Co.', listings: 3, saves: 198, invited: 'Nov 21' },
+    { id: 'r4', name: 'Rosa Delgado', co: 'Pinecrest Realty', listings: 5, saves: 176, invited: null },
+    { id: 'r5', name: 'Kevin Albright', co: 'Albright Realty', listings: 2, saves: 94, invited: null },
+    { id: 'r6', name: 'Naomi Fischer', co: 'Lakeside Home Advisors', listings: 2, saves: 61, invited: null },
+  ];
+  let inviteSeq = 4821;
+
+  const STEPS = [
+    ['1', 'Home type', 'What kind of home are you looking for?', 'Condo · Attached · Free standing · Multi-family (pick one or more)', 'Next: 2'],
+    ['2', 'Where', 'Where do you want to live?', 'ZIP · City · School district, plus radius. Filled in from the website search.', 'Next: 3'],
+    ['3', 'Features', 'What does it need to have?', 'Bedrooms, bathrooms, garage, must-haves', 'Next: 4'],
+    ['4', 'Price', 'What’s your price range?', 'Min and max; financing status', 'Next: 5'],
+    ['5', 'Save your search', 'Save your search to see your matches', 'Apple · Google · Facebook · email link; then phone and move timeline', 'Next: 6a'],
+    ['6a', 'Your realtor', 'Are you working with a realtor?', 'Yes: find or invite them · No', 'Yes → 6c · No → 6b'],
+    ['6b', 'Help from realtors', 'Want up to 4 local realtors to help?', 'Shows the current consent wording; separate call/text opt-in', 'Yes → area leads · No → just browsing; then 6c'],
+    ['6c', 'Household', 'Searching with anyone?', 'Invite a partner or family by email, with a role', 'Done → thinking screen'],
+  ];
+  const CONSENT_VERSIONS = [
+    { v: 'v3', date: 'Nov 21', text: 'Connect me with up to 4 local realtors, which may include the listing agents of homes I save. I agree they and Nestmatch Realty may contact me about homes by phone call, text message (including automated texts) and email. Consent isn’t required to buy a home. Message and data rates may apply. Reply STOP to opt out.', count: 1342 },
+    { v: 'v2', date: 'Oct 1', text: 'I agree that up to 4 local realtors may contact me by phone, text and email about homes.', count: 2210 },
+    { v: 'v1', date: 'Sep 2', text: 'Nestmatch Realty and one local agent may contact me about homes.', count: 418 },
+  ];
 
   const FEEDS = [
-    { id: 'f1', name: 'REcolorado', area: 'Denver metro and most of Colorado', status: 'Healthy', cls: 'ok', api: 'RESO Web API', refreshed: '22 min ago', listings: 18442, idxOut: 312, avmOut: 1208, sold: 'VOW feed', checks: [['y', 'Listing brokerage shown on every listing'], ['y', 'MLS disclaimer and logo shown'], ['y', 'Refreshed within 12 hours'], ['y', 'IDX opt-outs hidden']] },
-    { id: 'f2', name: 'IRES', area: 'Northern Colorado and Boulder', status: 'Stale', cls: 'warn', api: 'RESO Web API', refreshed: '14 h 10 min ago', listings: 6105, idxOut: 98, avmOut: 340, sold: 'None (value ratings off)', checks: [['y', 'Listing brokerage shown on every listing'], ['y', 'MLS disclaimer and logo shown'], ['n', 'Refreshed within 12 hours'], ['y', 'IDX opt-outs hidden']] },
-    { id: 'f3', name: 'Pikes Peak MLS', area: 'Colorado Springs', status: 'Application', cls: '', api: 'RESO Web API', refreshed: '—', listings: 0, idxOut: 0, avmOut: 0, sold: '—', checks: [['y', 'Nestmatch Realty joined the MLS'], ['y', 'Brokerage authorized Nestmatch as IDX vendor'], ['p', 'Data license signed'], ['p', 'MLS compliance review']] },
+    { id: 'f1', name: 'REcolorado', area: 'Denver metro and most of Colorado', status: 'Healthy', cls: 'ok', refreshed: '22 min ago', listings: 18442, unclaimed: 15120, idxOut: 312, sold: 'Sold-data feed', ask: 'Asked Nov 20 · awaiting reply', checks: [['y', 'Listing brokerage shown on every listing'], ['y', 'MLS disclaimer and logo shown'], ['y', 'Refreshed within 12 hours'], ['y', 'IDX opt-outs hidden']] },
+    { id: 'f2', name: 'IRES', area: 'Northern Colorado and Boulder', status: 'Stale', cls: 'warn', refreshed: '14 h 10 min ago', listings: 6105, unclaimed: 5870, idxOut: 98, sold: 'None (no value badges)', ask: 'Not asked yet', checks: [['y', 'Listing brokerage shown on every listing'], ['y', 'MLS disclaimer and logo shown'], ['n', 'Refreshed within 12 hours'], ['y', 'IDX opt-outs hidden']] },
+    { id: 'f3', name: 'Pikes Peak MLS', area: 'Colorado Springs', status: 'Application', cls: '', refreshed: '—', listings: 0, unclaimed: 0, idxOut: 0, sold: '—', ask: 'Not asked yet', checks: [['y', 'Nestmatch Realty joined the MLS'], ['p', 'Data license signed'], ['p', 'MLS compliance review']] },
   ];
-
-  const VENDORS = [
-    { id: 'v1', name: 'Mile High Movers', cat: 'Mover', area: 'Denver metro', leads: 96, spend: 1728, status: 'Active', cls: 'ok' },
-    { id: 'v2', name: 'Sparkle Move-Out Cleaning', cat: 'Cleaner', area: 'Denver metro', leads: 61, spend: 976, status: 'Active', cls: 'ok' },
-    { id: 'v3', name: 'Staged to Sell Co.', cat: 'Stager', area: 'Denver, Boulder', leads: 22, spend: 440, status: 'Active', cls: 'ok' },
-    { id: 'v4', name: 'Fix-It Front Range', cat: 'Handyman', area: 'Denver metro', leads: 47, spend: 705, status: 'Active', cls: 'ok' },
-    { id: 'v5', name: 'Peak Home Loans', cat: 'Lender', area: 'Colorado', leads: 0, spend: 0, status: 'RESPA review', cls: 'warn', respa: true },
-    { id: 'v6', name: 'Keystone Title & Abstract', cat: 'Title / abstract', area: 'Colorado', leads: 0, spend: 0, status: 'Ads only', cls: 'info', respa: true },
-    { id: 'v7', name: 'ClearView Inspections', cat: 'Inspector', area: 'Denver metro', leads: 0, spend: 0, status: 'Ads only', cls: 'info', respa: true },
-  ];
-  const ADS = [
-    { slot: 'Swipe deck card (every 12th)', who: 'Keystone Title & Abstract', market: 'Denver central', fee: 2400, period: 'Nov 1 – Nov 30', imp: 84200 },
-    { slot: 'Listing page sidebar', who: 'ClearView Inspections', market: 'All Colorado', fee: 1800, period: 'Nov 1 – Dec 31', imp: 61900 },
-    { slot: 'Wrap-up screen', who: 'Peak Home Loans', market: 'All Colorado', fee: 3000, period: 'Starts after approval', imp: 0 },
+  const PLUGINS = [
+    { id: 'pl1', realtor: 'Ana Ruiz', mls: 'REcolorado', broker: 'Front Range Homes', brokerOk: 'Approved Nov 18', mlsOk: 'Pending' },
+    { id: 'pl2', realtor: 'Dana Okafor', mls: 'REcolorado', broker: 'Dana Okafor Real Estate', brokerOk: 'Approved Nov 10 (own brokerage)', mlsOk: 'Signed off Nov 12' },
+    { id: 'pl3', realtor: 'Marcus Webb', mls: 'REcolorado', broker: 'Summit Ridge Realty', brokerOk: 'Waiting for broker', mlsOk: 'Not started' },
   ];
 
   const PRIVACY = [
-    { id: 'PR-121', type: 'Delete my data', client: 'Elena Petrova', state: 'CO', received: 'Nov 20', due: 'Jan 4', left: 43, status: 'Open' },
-    { id: 'PR-118', type: 'Opt out of data sale', client: 'Wes Hollis', state: 'CA', received: 'Nov 9', due: 'Nov 24', left: 2, status: 'In progress' },
-    { id: 'PR-117', type: 'Access my data', client: 'Priya Shah', state: 'CO', received: 'Nov 7', due: 'Dec 22', left: 30, status: 'In progress' },
-    { id: 'PR-112', type: 'Delete my data', client: 'R. Okonkwo', state: 'TX', received: 'Oct 28', due: 'Dec 12', left: 20, status: 'Open' },
+    { id: 'PR-121', type: 'Delete my data', client: 'Elena Petrova', state: 'CO', received: 'Nov 20', due: 'Jan 4', left: 36, status: 'Open' },
+    { id: 'PR-118', type: 'Opt out of data sale', client: 'Wes Hollis', state: 'CA', received: 'Nov 9', due: 'Dec 1', left: 2, status: 'In progress' },
+    { id: 'PR-117', type: 'Access my data', client: 'Priya Shah', state: 'CO', received: 'Nov 7', due: 'Dec 22', left: 23, status: 'In progress' },
   ];
   const CONSENTS = [
-    ['Jordan Rivera', 'Agent contact', 'Dana Okafor', 'v3', 'Oct 30', '—'],
-    ['Jordan Rivera', 'Vendor contact', 'Movers, cleaners', 'v3', 'Oct 30', '—'],
-    ['Priya Shah', 'Agent contact', 'Agents in Lakewood / Golden', 'v3', 'Nov 2', '—'],
-    ['Marcus Lee', 'Vendor contact', 'Movers', 'v3', 'Nov 10', '—'],
-    ['Elena Petrova', 'Agent contact', 'Agents in 80220', 'v2', 'Sep 14', 'Nov 20'],
-    ['Sam Rivera', 'Agent contact', 'Dana Okafor', 'v3', 'Oct 31', '—'],
+    ['Jordan Rivera', 'Agent contact (Dana Okafor)', 'Calls, texts, email', 'v3', 'Nov 22', '—'],
+    ['Priya Shah', 'Up to 4 realtors · Lakewood / Golden', 'Calls, texts, email', 'v3', 'Nov 2', '—'],
+    ['Kim Nguyen', 'Up to 4 realtors incl. listing agents', 'Calls, texts, email', 'v3', 'Nov 29', '—'],
+    ['Marcus Lee', 'Agent contact (Ana Ruiz)', 'Email only', 'v3', 'Oct 29', '—'],
+    ['Tomás Garcia', 'Up to 4 realtors · Aurora', 'Calls, texts, email', 'v2', 'Nov 1', '—'],
+    ['Elena Petrova', 'Up to 4 realtors · 80220', 'Calls, texts, email', 'v2', 'Sep 14', 'Nov 20'],
   ];
   const AUDIT = [
-    { when: 'Nov 22, 7:58 AM', who: 'R. Patel (ops)', what: 'Paused lead buying for Boulder Valley Brokers', why: 'Card declined' },
-    { when: 'Nov 21, 3:15 PM', who: 'K. Moss (compliance)', what: 'Viewed contact info for Elena Petrova', why: 'Data request PR-121' },
-    { when: 'Nov 21, 9:02 AM', who: 'System', what: 'Updated consent text to v3 for new sign-ups', why: 'Counsel-approved wording' },
+    { when: 'Nov 28, 7:58 AM', who: 'R. Patel (ops)', what: 'Set Grace Kim to “Out of credit”', why: 'Balance reached $0' },
+    { when: 'Nov 28, 3:15 PM', who: 'K. Moss (ops)', what: 'Viewed contact info for Elena Petrova', why: 'Privacy request PR-121' },
+    { when: 'Nov 21, 9:02 AM', who: 'K. Moss (ops)', what: 'Published consent wording v3', why: 'Names listing agents and the cap of 4' },
   ];
 
   /* ---------- reporting data ---------- */
-  const DOMAINS = { b1: 'summitridge.example', b2: 'frontrangehomes.example', b3: 'cherrycreekpartners.example', b4: 'danaokafor.example', b5: 'bouldervalley.example' };
-  const PERIODS = { 'Last 7 days': [0.24, 'Nov 15 – 21, 2026'], 'Month to date': [0.73, 'Nov 1 – 22, 2026'], 'Last 30 days': [1, 'Oct 23 – Nov 21, 2026'], 'Last quarter': [2.9, 'Jul 1 – Sep 30, 2026'] };
-  const SECTIONS = { brokerage: ['Lead performance', 'Conversion funnel', 'Agent leaderboard', 'Listing interest', 'Billing & refunds'], agent: ['Lead performance', 'Conversion funnel', 'Client activity', 'Listing interest'] };
-  const RESP = { b1: '7 min', b2: '11 min', b3: '18 min', b4: '9 min', b5: '—' };
-  const LISTINGS = {
-    b1: [['4120 Larkspur Lane', 142, 61, 'Great value'], ['88 Harbor Row, Unit 12', 97, 88, 'Fair price'], ['250 Summit Ave, Unit 7', 63, 71, 'Room to negotiate']],
-    b2: [['17 Juniper Court', 121, 73, 'Above market'], ['31 Fenwick Row', 88, 40, 'No value rating']],
-    b3: [['902 Aster Way', 134, 22, 'Good value']],
-    b4: [['1650 Clarkson St', 41, 19, 'Fair price']],
-  };
+  const DOMAINS = { t1: 'frontrangehomes.example', t8: 'frontrangehomes.example', t9: 'frontrangehomes.example', t2: 'summitridge.example', t5: 'summitridge.example', t3: 'cherrycreekpartners.example', t4: 'danaokafor.example', b1: 'frontrangehomes.example', b2: 'summitridge.example', b3: 'cherrycreekpartners.example', b4: 'danaokafor.example', b5: 'bouldervalley.example' };
+  const domOf = id => DOMAINS[id] || 'example.com';
+  const PERIODS = { 'Last 7 days': [0.24, 'Nov 22 – 28, 2026'], 'Month to date': [0.97, 'Nov 1 – 29, 2026'], 'Last 30 days': [1, 'Oct 30 – Nov 28, 2026'], 'Last quarter': [2.9, 'Jul 1 – Sep 30, 2026'] };
+  const SECTIONS = { broker: ['Lead performance', 'Conversion funnel', 'Realtor leaderboard', 'Listing interest', 'Credits & charges'], realtor: ['Lead performance', 'Conversion funnel', 'Client activity', 'Listing interest', 'Credits & charges'] };
+  const LISTINGS = [
+    ['4120 Larkspur Lane', 't2', 142, 61, 'Great value'], ['250 Summit Ave, Unit 7', 't2', 63, 71, 'Room to negotiate'], ['88 Harbor Row, Unit 12', 't5', 97, 88, 'Fair price'],
+    ['17 Juniper Court', 't1', 121, 73, 'Above market'], ['31 Fenwick Row', 't1', 88, 40, 'No value rating'], ['6100 Ridge Rd', 't1', 64, 18, 'Good value'],
+    ['902 Aster Way', 't3', 134, 22, 'Good value'], ['1650 Clarkson St', 't4', 41, 19, 'Fair price'],
+  ];
   let schedSeq = 5;
   const SCHEDULES = [
-    { id: 's1', type: 'brokerage', subject: 'b2', secs: SECTIONS.brokerage.slice(), freq: 'Weekly', day: 'Mon', dom: 1, time: '07:00', recipients: ['broker@frontrangehomes.example', 'ops@frontrangehomes.example'], format: 'Email summary + PDF', status: 'Active' },
-    { id: 's2', type: 'agent', subject: 'b1:Marcus Webb', secs: SECTIONS.agent.slice(), freq: 'Daily', day: 'Mon', dom: 1, time: '06:30', recipients: ['marcus.webb@summitridge.example'], format: 'Email summary only', status: 'Active' },
-    { id: 's3', type: 'brokerage', subject: 'b1', secs: ['Lead performance', 'Billing & refunds'], freq: 'Monthly', day: 'Mon', dom: 1, time: '08:00', recipients: ['broker@summitridge.example', 'accounting@summitridge.example'], format: 'PDF + CSV attachments', status: 'Paused' },
-    { id: 's4', type: 'agent', subject: 'b2:Ana Ruiz', secs: SECTIONS.agent.slice(), freq: 'Weekly', day: 'Fri', dom: 1, time: '16:00', recipients: ['ana.ruiz@frontrangehomes.example'], format: 'Email summary + PDF', status: 'Active' },
+    { id: 's1', type: 'broker', subject: 'b1', secs: SECTIONS.broker.slice(), freq: 'Weekly', day: 'Mon', dom: 1, time: '07:00', recipients: ['broker@frontrangehomes.example'], format: 'Email summary + PDF', status: 'Active' },
+    { id: 's2', type: 'realtor', subject: 't2', secs: SECTIONS.realtor.slice(), freq: 'Daily', day: 'Mon', dom: 1, time: '06:30', recipients: ['marcus.webb@summitridge.example'], format: 'Email summary only', status: 'Active' },
+    { id: 's3', type: 'broker', subject: 'b2', secs: ['Lead performance', 'Credits & charges'], freq: 'Monthly', day: 'Mon', dom: 1, time: '08:00', recipients: ['broker@summitridge.example', 'accounting@summitridge.example'], format: 'PDF + CSV attachments', status: 'Paused' },
+    { id: 's4', type: 'realtor', subject: 't1', secs: SECTIONS.realtor.slice(), freq: 'Weekly', day: 'Fri', dom: 1, time: '16:00', recipients: ['ana.ruiz@frontrangehomes.example'], format: 'Email summary + PDF', status: 'Active' },
   ];
   const RUNS = [
-    ['Nov 22, 6:30 AM', 'Marcus Webb · daily summary', 'marcus.webb@summitridge.example', 'Delivered'],
-    ['Nov 21, 4:00 PM', 'Ana Ruiz · weekly summary', 'ana.ruiz@frontrangehomes.example', 'Delivered · opened'],
-    ['Nov 16, 7:00 AM', 'Front Range Homes · weekly performance', 'broker@frontrangehomes.example, ops@frontrangehomes.example', 'Delivered · opened'],
+    ['Nov 29, 6:30 AM', 'Marcus Webb · daily summary', 'marcus.webb@summitridge.example', 'Delivered'],
+    ['Nov 28, 4:00 PM', 'Ana Ruiz · weekly summary', 'ana.ruiz@frontrangehomes.example', 'Delivered · opened'],
+    ['Nov 23, 7:00 AM', 'Front Range Homes · weekly performance', 'broker@frontrangehomes.example', 'Delivered · opened'],
     ['Nov 1, 8:00 AM', 'Summit Ridge Realty · monthly performance', 'accounting@summitridge.example', 'Bounced'],
   ];
 
   /* ---------- app state ---------- */
-  const st = { view: 'overview', clientQ: '', leadTab: 'All', compTab: 'privacy', revealed: {}, th: [-5, -2, 2, 5], minComps: 3, idxPositiveOnly: true,
-    rType: 'brokerage', rBrk: 'b2', rAgent: 'Ana Ruiz', rPeriod: 'Month to date', rSecs: new Set([...SECTIONS.brokerage, ...SECTIONS.agent]), draft: null };
+  const st = { view: 'overview', clientQ: '', leadTab: 'All', compTab: 'privacy', tenTab: 'Realtor', revealed: {}, th: [-5, -2, 2, 5], minComps: 3, idxPositiveOnly: true,
+    rType: 'broker', rSubj: 'b1', rRealtor: 't1', rPeriod: 'Month to date', rSecs: new Set([...SECTIONS.broker, ...SECTIONS.realtor]), draft: null, consentDraft: '' };
   const ME = 'You (ops admin)';
-  const nowStamp = () => 'Nov 22, ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const nowStamp = () => 'Nov 29, ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const audit = (what, why) => AUDIT.unshift({ when: nowStamp(), who: ME, what, why });
 
   const toastEl = $('#toast');
-  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2400); }
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2600); }
 
   /* ---------- sidebar ---------- */
   function renderSide() {
-    const counts = { leads: LEADS.filter(l => l.status === 'Disputed').length, feeds: FEEDS.filter(f => f.cls === 'warn').length, vendors: VENDORS.filter(v => v.status === 'RESPA review').length, compliance: PRIVACY.filter(p => p.status !== 'Complete' && p.left <= 7).length };
+    const counts = { verify: VERIFY.filter(v => v.state === 'Waiting').length, leads: LEADS.filter(l => l.status === 'Refund requested').length, feeds: FEEDS.filter(f => f.cls === 'warn').length, compliance: PRIVACY.filter(p => p.status !== 'Complete' && p.left <= 7).length, tenants: TENANTS.filter(t => t.type === 'Realtor' && t.ver === 'Verified' && t.credits < 50).length };
     let html = `<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><span>Nestmatch<br><small>Admin</small></span></div>`;
     let g = '';
     VIEWS.forEach(v => {
       if (v.group !== g) { g = v.group; html += `<div class="navgroup">${g}</div>`; }
       const c = counts[v.id];
-      html += `<button class="nav" data-view="${v.id}"${v.id === st.view ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v.id]}</svg>${v.name}${c ? `<span class="count">${c}</span>` : ''}</button>`;
+      html += `<button class="nav" data-view="${v.id}"${v.id === st.view ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v.id]}</svg>${v.name}<span class="navr">${c ? `<span class="count">${c}</span>` : ''}<span class="ph ${PH[v.ph][1]}">${PH[v.ph][0]}</span></span></button>`;
     });
-    html += `<div class="sidefoot">Signed in as ops admin<br>Example data · Nov 22, 2026</div>`;
+    html += `<div class="sidefoot">Phase tags match the PRD: Prototype, Go-live, Later.<br>Example data · Nov 29, 2026</div>`;
     $('#side').innerHTML = html;
   }
 
   function go(id) {
     st.view = id; closeDrawer();
     const i = VIEWS.findIndex(v => v.id === id), v = VIEWS[i];
-    $('#noteNum').textContent = `Screen ${i + 1} of ${VIEWS.length}`;
+    $('#noteNum').textContent = `Screen ${i + 1} of ${VIEWS.length} · ${PH[v.ph][0]}`;
     $('#noteTitle').textContent = v.name;
     $('#notePurpose').textContent = v.purpose;
     $('#noteTry').innerHTML = `<span>Try it:</span> ${v.tryit}`;
     $('#url').textContent = 'admin.nestmatch.app/' + id;
     renderSide(); render(); $('#main').scrollTop = 0;
   }
-  const head = (title, sub, extra = '') => `<div class="vhead"><div><h2>${title}</h2><p>${sub}</p></div><div class="row">${extra}<span class="exdata">Example data</span></div></div>`;
+  const phaseTag = p => `<span class="phase ${p}">${PH[p][0]}</span>`;
+  const head = (title, sub, extra = '', p = null) => `<div class="vhead"><div><h2>${title}${p ? phaseTag(p) : ''}</h2><p>${sub}</p></div><div class="row">${extra}<span class="exdata">Example data</span></div></div>`;
 
   /* ---------- views ---------- */
   const R = {};
   R.overview = () => {
-    const streams = [['Agent leads', 71400], ['IDX websites', 38900], ['Moving services', 22150], ['Settlement ads', 12600], ['Market data', 3270]];
+    const streams = [['Lead credits used', 102450], ['Listing agent subscriptions', 21560], ['Listings plugin add-on', 9860]];
     const total = streams.reduce((a, s) => a + s[1], 0), max = streams[0][1];
-    const funnel = [['Finished interview', 3412], ['Gave contact consent', 2980], ['Leads created', 2210], ['Leads sold', 1964]];
+    const funnel = [['Finished interview', 3412], ['Saved a home', 2960], ['Asked for realtors (consent)', 1780], ['Area lead sold', 1690]];
+    const kinds = [['Matches (own realtor)', 1180], ['Area leads sold', 1690], ['Listing-interest contacts', 430], ['Introductions', 260]];
+    const waiting = VERIFY.filter(v => v.state === 'Waiting').length;
     const attn = [
-      ['bad', 'IRES feed is past the 12-hour refresh limit', 'Last refresh 14 h 10 min ago. Listings may show stale prices.', 'feeds'],
+      ['warn', `${waiting} verification request${waiting === 1 ? '' : 's'} waiting`, 'Realtors can’t buy leads until verified', 'verify'],
+      ['bad', 'Grace Kim is out of credit; Marcus Webb is low ($25)', 'Out-of-credit realtors are skipped in rotation', 'tenants'],
+      ['bad', 'IRES feed is past the 12-hour refresh limit', 'Last refresh 14 h 10 min ago', 'feeds'],
       ['warn', 'Privacy request PR-118 is due in 2 days', 'Opt out of data sale · California resident', 'compliance'],
-      ['warn', 'A scheduled report bounced', 'Summit Ridge Realty monthly performance · accounting@summitridge.example', 'reports'],
-      ['warn', 'Lead L-20455 is disputed', 'Front Range Homes: both agents are in the same brokerage', 'leads'],
-      ['info', 'Peak Home Loans is waiting for RESPA review', 'Lender ad for the wrap-up screen, $3,000/month', 'vendors'],
+      ['warn', 'A scheduled report bounced', 'Summit Ridge Realty monthly performance', 'reports'],
     ];
-    const sevColor = { bad: 'var(--bad)', warn: 'var(--warn)', info: 'var(--accent)' };
-    return head('Overview', 'November 2026, month to date') + `
+    const sev = { bad: 'var(--bad)', warn: 'var(--warn)', info: 'var(--accent)' };
+    return head('Overview', 'November 2026, month to date', '', 'p') + `
       <div class="kpis">
-        <div class="kpi"><div class="l">Active buyers (30 days)</div><div class="v">12,480</div><div class="d"><b>+8.2%</b> vs. October</div></div>
-        <div class="kpi"><div class="l">Leads sold</div><div class="v">1,964</div><div class="d"><b>+11.4%</b> vs. October</div></div>
-        <div class="kpi"><div class="l">Revenue to date</div><div class="v">${usd(total)}</div><div class="d">Target $165,000</div></div>
-        <div class="kpi"><div class="l">Refund rate</div><div class="v">2.1%</div><div class="d"><b class="neg">+0.4 pts</b> vs. October</div></div>
+        <div class="kpi"><div class="l">Active consumers (30 days)</div><div class="v">12,480</div><div class="d"><b>+8.2%</b> vs. October</div></div>
+        <div class="kpi"><div class="l">Leads created</div><div class="v">3,560</div><div class="d">Matches, area leads, listing interest, introductions</div></div>
+        <div class="kpi"><div class="l">Revenue to date</div><div class="v">${usd(total)}</div><div class="d">Credits bought: $118,300</div></div>
+        <div class="kpi"><div class="l">Realtors per area lead</div><div class="v">2.8</div><div class="d">Cap is ${RULES.cap}</div></div>
       </div>
       <div class="grid2">
-        <div class="card"><h3>Revenue by stream</h3><p class="sub">${usd(total)} month to date</p>
+        <div class="card"><h3>Revenue by stream</h3><p class="sub">${usd(total)} month to date · vendors and ads come later</p>
           <div class="bars">${streams.map(([n, v]) => `<div class="bar" title="${n}: ${usd(v)} (${(v / total * 100).toFixed(1)}%)"><span>${n}</span><span class="track"><span class="fill" style="display:block;width:${v / max * 100}%"></span></span><span class="val">${usd(v)}</span></div>`).join('')}</div>
         </div>
-        <div class="card"><h3>Lead funnel</h3><p class="sub">Buyers who started in November</p>
-          <div class="bars">${funnel.map(([n, v], i) => (i ? `<div class="drop">↓ ${(v / funnel[i - 1][1] * 100).toFixed(0)}% continue</div>` : '') + `<div class="bar" title="${n}: ${v.toLocaleString()}"><span>${n}</span><span class="track"><span class="fill" style="display:block;width:${v / funnel[0][1] * 100}%"></span></span><span class="val">${v.toLocaleString()}</span></div>`).join('')}</div>
+        <div class="card"><h3>Leads by type</h3><p class="sub">Created this month</p>
+          <div class="bars">${kinds.map(([n, v]) => `<div class="bar" title="${n}: ${v.toLocaleString()}"><span>${n}</span><span class="track"><span class="fill" style="display:block;width:${v / 1690 * 100}%"></span></span><span class="val">${v.toLocaleString()}</span></div>`).join('')}</div>
         </div>
       </div>
-      <div class="card" style="margin-top:14px"><h3>Needs attention</h3><p class="sub">Sorted by urgency</p>
-        <div class="alist">${attn.map(([s, t, d, v]) => `<button class="aitem" data-view="${v}"><span class="sev" style="background:${sevColor[s]}"></span><span><b>${t}</b><small>${d}</small></span><span class="go">Open →</span></button>`).join('')}</div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="card"><h3>Interview to sale</h3><p class="sub">Consumers who started in November</p>
+          <div class="bars">${funnel.map(([n, v], i) => (i ? `<div class="drop">↓ ${(v / funnel[i - 1][1] * 100).toFixed(0)}% continue</div>` : '') + `<div class="bar" title="${n}: ${v.toLocaleString()}"><span>${n}</span><span class="track"><span class="fill" style="display:block;width:${v / funnel[0][1] * 100}%"></span></span><span class="val">${v.toLocaleString()}</span></div>`).join('')}</div>
+        </div>
+        <div class="card"><h3>Needs attention</h3><p class="sub">Sorted by urgency</p>
+          <div class="alist">${attn.map(([s, t, d, v]) => `<button class="aitem" data-view="${v}"><span class="sev" style="background:${sev[s]}"></span><span><b>${t}</b><small>${d}</small></span><span class="go">Open →</span></button>`).join('')}</div>
+        </div>
       </div>`;
   };
 
-  R.brokerages = () => {
-    const spl = { Active: 'ok', Paused: 'warn', Internal: 'info' };
-    return head('Brokerages', `${BROKERAGES.length} tenants · ${BROKERAGES.reduce((a, b) => a + b.agents, 0)} agents`, '<button class="btn" data-act="invite">Invite brokerage</button>') + `
-      <div class="tablewrap"><table><thead><tr><th>Brokerage</th><th>Plan</th><th>Licensed in</th><th>MLS memberships</th><th class="num">Leads (30d)</th><th class="num">Spend (30d)</th><th>Status</th></tr></thead><tbody>
-      ${BROKERAGES.map(b => `<tr class="click" data-open="brokerage" data-id="${b.id}"><td><b>${b.name}</b>${b.note ? `<small>${b.note}</small>` : ''}</td><td class="nowrap">${b.plan}</td><td>${b.states.map(s => `<span class="tag">${s}</span>`).join('')}</td><td>${b.mls.map(s => `<span class="tag">${s}</span>`).join('')}</td><td class="num">${b.leads}</td><td class="num">${usd(b.spend)}</td><td><span class="pill ${spl[b.status]}">${b.status}</span></td></tr>`).join('')}
+  const verPill = v => `<span class="pill ${v === 'Verified' ? 'ok' : v === 'Internal' ? 'info' : v === 'Rejected' ? 'bad' : 'warn'}">${v}</span>`;
+  R.tenants = () => {
+    const realtors = TENANTS.filter(t => t.type === 'Realtor'), brokers = TENANTS.filter(t => t.type === 'Broker');
+    const tabs = [['Realtor', 'Realtors', realtors.length], ['Broker', 'Brokers', brokers.length]];
+    const body = st.tenTab === 'Realtor'
+      ? `<div class="tablewrap"><table><thead><tr><th>Realtor</th><th>Broker</th><th>Verification</th><th>Add-ons</th><th class="num">Credits</th><th class="num">Leads (30d)</th><th class="num">Spend (30d)</th><th>Status</th></tr></thead><tbody>
+        ${realtors.map(t => `<tr class="click" data-open="tenant" data-id="${t.id}"><td><b>${t.name}</b><small>${t.license}</small></td><td>${t.broker ? T(t.broker).name : `<span class="muted">Requested: ${T(t.brokerReq).name}</span>`}</td><td>${verPill(t.ver)}</td><td>${t.addons.map(a => `<span class="tag">${a}</span>`).join('') || '<span class="muted">Free plan</span>'}</td><td class="num ${t.ver === 'Verified' && t.credits < 50 ? 'low' : ''}">${usd(t.credits)}</td><td class="num">${t.leads}</td><td class="num">${usd(t.spend)}</td><td><span class="pill ${t.status === 'Active' ? 'ok' : t.status === 'Paused' || t.status === 'Out of credit' ? 'bad' : 'warn'}">${t.status}</span></td></tr>`).join('')}
+        </tbody></table></div>`
+      : `<div class="tablewrap"><table><thead><tr><th>Broker</th><th>Verification</th><th class="num">Realtors</th><th class="num">On Nestmatch</th><th>Approvals</th><th>Status</th></tr></thead><tbody>
+        ${brokers.map(b => { const ap = APPROVALS[b.id] || []; return `<tr class="click" data-open="tenant" data-id="${b.id}"><td><b>${b.name}</b>${b.note ? `<small>${b.note}</small>` : `<small>${b.license}</small>`}</td><td>${verPill(b.ver)}</td><td class="num">${b.realtors}</td><td class="num">${realtorsOf(b.id).length}</td><td>${ap.length ? ap.map(a => `<span class="tag">${a[0]}: ${a[1]}</span>`).join('') : '<span class="muted">—</span>'}</td><td><span class="pill ${b.status === 'Active' ? 'ok' : 'info'}">${b.status}</span></td></tr>`; }).join('')}
+        </tbody></table></div>`;
+    return head('Realtors & brokers', 'Realtors are their own businesses; brokers are separate businesses they affiliate with', '', 'p') +
+      `<div class="tabs" role="tablist">${tabs.map(([id, n, c]) => `<button class="tab" role="tab" data-ttab="${id}" aria-selected="${id === st.tenTab}">${n}<b>${c}</b></button>`).join('')}</div>` + body;
+  };
+
+  R.verify = () => {
+    const rows = VERIFY.map(v => { const t = v.tid ? T(v.tid) : null; return { ...v, name: t ? t.name : v.name, type: t ? t.type : v.type, license: t ? t.license : v.license, mls: t ? t.mls : v.mls, broker: t ? (t.broker ? T(t.broker).name : `Requested: ${T(t.brokerReq).name}`) : '—' }; });
+    return head('Verification', 'License and MLS agent ID checked before a business can buy leads or receive listing contacts', '', 'p') +
+      `<div class="banner">Prototype: an admin checks each request by hand. Go-live: the same queue with automatic license and MLS roster lookups.</div>
+      <div class="tablewrap"><table><thead><tr><th>Request</th><th>Business</th><th>License</th><th>MLS ID</th><th>Broker</th><th>Submitted</th><th>Status</th></tr></thead><tbody>
+      ${rows.map(v => `<tr class="click" data-open="verify" data-id="${v.id}"><td class="nowrap"><b>${v.id}</b></td><td><b>${v.name}</b><small>${v.type}</small></td><td class="nowrap">${v.license}</td><td class="nowrap">${v.mls}</td><td>${v.broker}</td><td class="nowrap">${v.submitted}</td><td>${verPill(v.state)}</td></tr>`).join('')}
       </tbody></table></div>`;
   };
 
-  R.clients = () => {
+  R.consumers = () => {
     const q = st.clientQ.toLowerCase();
-    const rows = CLIENTS.filter(c => !q || (c.name + c.market + (c.agent || 'unassigned')).toLowerCase().includes(q));
-    return head('Buyers', '12,480 active in the last 30 days · showing a sample') + `
-      <div class="toolbar"><input class="search" id="clientQ" placeholder="Search by name, market or agent" value="${st.clientQ}" aria-label="Search buyers"></div>
-      <div class="tablewrap"><table><thead><tr><th>Buyer</th><th>Market</th><th>Agent</th><th>Household</th><th class="num">Saved / removed</th><th>Consent</th><th>Last active</th></tr></thead><tbody>
-      ${rows.map(c => `<tr class="click" data-open="client" data-id="${c.id}"><td><b>${c.name}</b></td><td>${c.market}</td><td>${c.agent || '<span class="pill warn">Unassigned</span>'}</td><td>${c.household}</td><td class="num">${c.saves} / ${c.removes}</td><td><span class="pill ${c.consentOk ? 'ok' : ''}">${c.consent}</span></td><td class="nowrap muted">${c.last}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">No buyers match “${st.clientQ}”.</td></tr>`}
+    const rows = CONSUMERS.filter(c => !q || (c.name + c.market + (c.realtor || 'none') + c.lead).toLowerCase().includes(q));
+    return head('Consumers', '12,480 active in the last 30 days · showing a sample', '', 'p') + `
+      <div class="toolbar"><input class="search" id="clientQ" placeholder="Search by name, area, realtor or lead" value="${st.clientQ}" aria-label="Search consumers"></div>
+      <div class="tablewrap"><table><thead><tr><th>Consumer</th><th>Area</th><th>Realtor</th><th>Lead status</th><th>Consent</th><th>Last active</th></tr></thead><tbody>
+      ${rows.map(c => `<tr class="click" data-open="consumer" data-id="${c.id}"><td><b>${c.name}</b><small>${c.family}</small></td><td>${c.market}</td><td>${c.realtor || '<span class="muted">None</span>'}</td><td>${c.lead}</td><td><span class="pill ${c.consentOk ? 'ok' : ''}">${c.consent}</span></td><td class="nowrap muted">${c.last}</td></tr>`).join('') || `<tr><td colspan="6" class="muted">No consumers match “${st.clientQ}”.</td></tr>`}
       </tbody></table></div>`;
   };
 
-  const leadPrice = l => l.model === 'referral'
-    ? (l.closing ? usd(l.closing * 0.025 * marketRef(l.market) / 100) : `${marketRef(l.market)}% referral`)
-    : usd(l.price);
-  const leadPill = s => ({ Delivered: 'info', Accepted: 'ok', Closed: 'ok', 'Under contract': 'info', Disputed: 'bad', Refunded: '' }[s] ?? '');
+  R.recruit = () => head('Recruitment', 'Listing agents not on Nestmatch, ranked by buyer saves on their listings', '', 'p') + `
+    <div class="banner">Their houses are held by <b>Nestmatch Realty</b> until they join and are verified. When they do, the houses move to their own business automatically (matched by MLS agent ID). Invites are tracked sign-up links.</div>
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>Listing agent</th><th>Brokerage</th><th class="num">Listings</th><th class="num">Buyer saves (30d)</th><th>Invite</th></tr></thead><tbody>
+    ${RECRUIT.slice().sort((a, b) => b.saves - a.saves).map((r, i) => `<tr><td class="num">${i + 1}</td><td><b>${r.name}</b></td><td>${r.co}</td><td class="num">${r.listings}</td><td class="num">${r.saves}</td><td class="nowrap">${r.invited ? `<span class="pill info">Invited ${r.invited}</span>${r.link ? `<small class="tokenlink">${r.link}</small>` : ''}` : `<button class="btn sm" data-act="invite" data-id="${r.id}">Invite to join</button>`}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="muted" style="font-size:12px;margin-top:10px">Invite emails say how many buyers saved their listings, never who. Invites go through the framework’s email sending and are logged.</p>`;
+
+  const leadPrice = b => b[1];
   R.leads = () => {
-    const types = ['All', 'Buyer lead', 'Agent connection', 'Vendor lead'];
+    const types = ['All', 'Area lead', 'Match', 'Listing interest', 'Introduction'];
     const rows = LEADS.filter(l => st.leadTab === 'All' || l.type === st.leadTab);
-    return head('Leads', 'Every lead sold, with how it was routed') + `
+    return head('Leads', 'Every lead by type, who got it, and how it was routed', '', 'p') + `
       <div class="tabs" role="tablist">${types.map(t => `<button class="tab" role="tab" data-ltab="${t}" aria-selected="${t === st.leadTab}">${t === 'All' ? 'All' : t + 's'}<b>${t === 'All' ? LEADS.length : LEADS.filter(l => l.type === t).length}</b></button>`).join('')}</div>
-      <div class="tablewrap"><table><thead><tr><th>Lead</th><th>Type</th><th>Buyer</th><th>Market</th><th>Sold to</th><th class="num">Price</th><th>Status</th></tr></thead><tbody>
-      ${rows.map(l => `<tr class="click" data-open="lead" data-id="${l.id}"><td class="nowrap"><b>${l.id}</b><small>${l.created}</small></td><td class="nowrap">${l.type}</td><td>${l.client}</td><td>${l.market}<small>${l.property}</small></td><td>${l.to}</td><td class="num nowrap">${leadPrice(l)}</td><td><span class="pill ${leadPill(l.status)}">${l.status}</span></td></tr>`).join('')}
+      <div class="tablewrap"><table><thead><tr><th>Lead</th><th>Type</th><th>Consumer</th><th>Area or house</th><th>Went to</th><th>Status</th></tr></thead><tbody>
+      ${rows.map(l => `<tr class="click" data-open="lead" data-id="${l.id}"><td class="nowrap"><b>${l.id}</b><small>${l.created}</small></td><td class="nowrap">${l.type}</td><td>${l.client}</td><td>${l.where}</td><td>${l.buyers.map(b => b[0]).join(', ')}${l.type === 'Area lead' ? `<small>${l.buyers.length} of ${RULES.cap}</small>` : ''}</td><td><span class="pill ${leadPill(l.status)}">${l.status}</span></td></tr>`).join('')}
       </tbody></table></div>
-      <p class="muted" style="font-size:12px;margin-top:10px">Buyer names are shortened in lists. Full contact details are only in the Buyers screen, behind a logged reason.</p>`;
+      <p class="muted" style="font-size:12px;margin-top:10px">Consumer names are shortened in lists. Full contact details are only on the Consumers screen, behind a logged reason.</p>`;
   };
 
-  R.pricing = () => head('Pricing & rules', 'Changes apply to new leads only', '<button class="btn" data-act="savePricing">Save changes</button>') + `
-    <div class="tablewrap"><table><thead><tr><th>Market</th><th class="num">Buyer lead</th><th class="num">Agent connection</th><th class="num">Vendor lead</th><th class="num">Exclusive for (days)</th><th class="num">Referral (% of commission)</th></tr></thead><tbody>
-    ${PRICING.map((p, i) => `<tr><td><b>${p.market}</b></td>${['buyer', 'conn', 'vendor', 'excl', 'ref'].map(k => `<td class="num"><input class="cell" type="number" min="0" data-price="${i}" data-k="${k}" value="${p[k]}" aria-label="${p.market} ${k}"></td>`).join('')}</tr>`).join('')}
-    </tbody></table></div>
-    <div class="grid2" style="margin-top:14px">
-      <div class="card"><h3>Routing rules</h3><p class="sub">Applied in this order to every lead</p>
-        <div class="toggle"><span><b>Consent required before any lead</b><small>Checks the consent ledger for the exact purpose and recipient.</small></span><span class="lock">🔒 Always on</span></div>
-        <div class="toggle"><span><b>Never sell a represented buyer to another agent</b><small>Creates an agent connection instead (NAR Code of Ethics, Article 16).</small></span><span class="lock">🔒 Always on</span></div>
-        <div class="toggle"><label for="rSame" style="cursor:pointer"><b>Skip connections inside one brokerage</b><small>No charge when the listing and buyer’s agents share a brokerage.</small></label><input type="checkbox" id="rSame"></div>
-        <div class="toggle"><label for="rListing" style="cursor:pointer"><b>Offer unrepresented buyers to the listing agent first</b><small>When the buyer saved that agent’s listing.</small></label><input type="checkbox" id="rListing" checked></div>
+  R.pricing = () => head('Pricing & rules', 'Changes apply to leads created from now on', '<button class="btn" data-act="savePricing">Save changes</button>', 'g') + `
+    <div class="grid2">
+      <div class="stack">
+        <div class="card"><h3>Price per area lead</h3><p class="sub">Charged from the realtor’s prepaid credits when the lead is delivered</p>
+          <div class="tablewrap"><table><thead><tr><th>Area</th><th class="num">Price</th></tr></thead><tbody>
+          ${PRICING.map((p, i) => `<tr><td><b>${p.area}</b></td><td class="num">$ <input class="cell" type="number" min="0" data-price="${i}" value="${p.price}" aria-label="${p.area} price"></td></tr>`).join('')}
+          </tbody></table></div>
+        </div>
+        <div class="card"><h3>Discounts</h3><p class="sub">Applied to lead charges</p>
+          <div class="tablewrap"><table><thead><tr><th>Code</th><th>Discount</th><th>Who</th><th>Ends</th></tr></thead><tbody>
+          ${DISCOUNTS.map(d => `<tr><td class="nowrap"><b>${d[0]}</b></td><td>${d[1]}</td><td>${d[2]}</td><td class="nowrap">${d[3]}</td></tr>`).join('')}
+          </tbody></table></div>
+        </div>
+        <div class="card"><h3>Add-on and model prices</h3>
+          <div class="thresh">
+            <label><span>Listing agent subscription (per realtor, monthly)</span><span class="inp">$<input class="cell" type="number" data-rule="sub" value="${RULES.sub}" aria-label="Listing agent subscription price"></span></label>
+            <label><span>Listings plugin add-on (per realtor, monthly)</span><span class="inp">$<input class="cell" type="number" data-rule="plugin" value="${RULES.plugin}" aria-label="Listings plugin price"></span></label>
+            <label><span>20% model: share of the realtor’s commission</span><span class="inp"><input class="cell" type="number" data-rule="rate" value="${RULES.rate}" aria-label="Commission share">%</span></label>
+          </div>
+        </div>
       </div>
-      <div class="card"><h3>Referral assumptions</h3><p class="sub">Used to estimate referral fees before a sale closes</p>
-        <div class="kv"><dt>Buyer-agent commission</dt><dd>2.5% of sale price (estimate)</dd><dt>Fee paid to</dt><dd>Nestmatch Realty (licensed brokerage)</dd><dt>Agreement</dt><dd>Signed referral agreement required before the lead is delivered</dd><dt>Verification</dt><dd>Closing statement uploaded within 30 days of close</dd></div>
+      <div class="stack">
+        <div class="card"><h3>Lead rules</h3><p class="sub">Applied to every lead, in this order</p>
+          <div class="toggle"><span><b>Consent required before any lead</b><small>Checks the consent record for the purpose, channels and wording version.</small></span><span class="lock">🔒 Always on</span></div>
+          <div class="toggle"><span><b>Never sell a represented buyer to other realtors</b><small>Their own realtor gets a match; a subscribing listing agent gets an introduction to that realtor.</small></span><span class="lock">🔒 Always on</span></div>
+          <div class="toggle"><label for="rCap"><b>Most realtors per consumer</b><small>Area leads and listing-interest contacts share this cap.</small></label><input class="cell" type="number" min="1" max="10" id="rCap" data-rule="cap" value="${RULES.cap}" aria-label="Realtor cap"></div>
+          <div class="toggle" style="display:grid;gap:6px"><label for="rAlloc"><b>Who gets a lead when more realtors want the area than the cap allows</b><small>Realtors who are out of credit or at their weekly cap are skipped.</small></label>
+            <select class="select" id="rAlloc"><option selected>Rotate (taking turns)</option><option disabled>Reply speed weighted (coming later)</option><option disabled>First come (coming later)</option><option disabled>Random (coming later)</option></select></div>
+          <div class="toggle" style="display:grid;gap:6px"><label for="rInv"><b>20% fees are invoiced to</b><small>Fees are received by Nestmatch Realty. Expected to change, so it’s a setting.</small></label>
+            <select class="select" id="rInv">${['Broker', 'Realtor'].map(o => `<option${o === RULES.invoiceTo ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
+        </div>
+        <div class="card"><h3>20% model closings ${phaseTag('l')}</h3><p class="sub">Recording a closing and invoicing the fee comes in a later phase, along with catching unreported closings from MLS sold data.</p></div>
       </div>
     </div>`;
 
-  R.feeds = () => head('MLS feeds', 'Listing data comes from each MLS through Nestmatch Realty’s memberships') + `
+  R.interview = () => {
+    const cur = CONSENT_VERSIONS[0];
+    return head('Interview & consent', 'The consumer interview and consent wording are configuration, not code', '', 'g') + `
+      <div class="tablewrap"><table class="steps-t"><thead><tr><th>Step</th><th>Name</th><th>Question</th><th>Answers</th><th>Then</th></tr></thead><tbody>
+      ${STEPS.map(s => `<tr><td><b>${s[0]}</b></td><td class="nowrap">${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="card"><h3>Edit the consent wording</h3><p class="sub">Shown at step 6b and on listing-page forms. Publishing creates a new version; existing consents keep the version they agreed to.</p>
+          <textarea class="field" id="consentDraft" aria-label="Consent wording draft">${st.consentDraft || cur.text}</textarea>
+          <div class="row" style="margin-top:10px"><button class="btn" data-act="publishConsent">Publish as ${'v' + (CONSENT_VERSIONS.length + 1)}</button><span class="muted" style="font-size:12px">Channels: phone calls, text messages, email</span></div>
+        </div>
+        <div class="card"><h3>Consent versions</h3><p class="sub">Every consent record stores the version the consumer saw</p>
+          <div class="vers">${CONSENT_VERSIONS.map((v, i) => `<div class="ver ${i === 0 ? 'cur' : ''}"><b>${v.v} · ${v.date}${i === 0 ? ' · current' : ''}</b><p>${v.text}</p><span class="muted" style="font-size:12px">${v.count.toLocaleString()} consumers agreed to this version</span></div>`).join('')}</div>
+        </div>
+      </div>`;
+  };
+
+  R.feeds = () => head('MLS feeds', 'Listing data comes from each MLS through Nestmatch Realty’s memberships', '', 'p') + `
     <div class="grid3">${FEEDS.map(f => `
       <div class="card feed">
         <div class="top"><div><h3>${f.name}</h3><p class="sub" style="margin:0">${f.area}</p></div><span class="pill ${f.cls}">${f.status}</span></div>
         <div class="stats">
           <div class="stat"><div class="l">Active listings</div><div class="v">${f.listings.toLocaleString()}</div></div>
           <div class="stat"><div class="l">Last refresh</div><div class="v" style="${f.cls === 'warn' ? 'color:var(--bad)' : ''}">${f.refreshed}</div></div>
+          <div class="stat"><div class="l">Held by Nestmatch Realty</div><div class="v">${f.unclaimed.toLocaleString()}</div></div>
           <div class="stat"><div class="l">IDX opt-outs</div><div class="v">${f.idxOut.toLocaleString()}</div></div>
-          <div class="stat"><div class="l">Estimate opt-outs</div><div class="v">${f.avmOut.toLocaleString()}</div></div>
         </div>
-        <div class="muted" style="font-size:12px">${f.api} · Sold data: ${f.sold}</div>
+        <div class="muted" style="font-size:12px">Sold data: ${f.sold}</div>
         <ul class="clist">${f.checks.map(([s, t]) => `<li><span class="${s}">${s === 'y' ? '✓' : s === 'n' ? '✕' : '○'}</span><span>${t}</span></li>`).join('')}</ul>
+        <div class="callout"><b>Open question:</b> does this MLS licence allow using listings to create leads that are sold? <span class="muted">${f.ask}</span>${f.ask === 'Not asked yet' ? ` <button class="btn ghost sm" data-act="asked" data-id="${f.id}" style="margin-top:6px">Mark as asked</button>` : ''}</div>
         <div class="row">${f.status === 'Application' ? '<button class="btn ghost sm" data-act="nudge">Email MLS contact</button>' : `<button class="btn ${f.cls === 'warn' ? '' : 'ghost'} sm" data-act="refresh" data-id="${f.id}">Refresh now</button><button class="btn danger sm" data-act="pauseFeed" data-id="${f.id}">Pause display</button>`}</div>
-      </div>`).join('')}</div>`;
+      </div>`).join('')}</div>
+    <h3 class="h3x">Listings plugin sign-off ${phaseTag('g')}</h3>
+    <div class="tablewrap"><table><thead><tr><th>Realtor</th><th>MLS</th><th>Broker approval</th><th>MLS sign-off</th><th></th></tr></thead><tbody>
+    ${PLUGINS.map(p => `<tr><td><b>${p.realtor}</b><small>${p.broker}</small></td><td>${p.mls}</td><td><span class="pill ${p.brokerOk.startsWith('Approved') ? 'ok' : 'warn'}">${p.brokerOk}</span></td><td><span class="pill ${p.mlsOk.startsWith('Signed') ? 'ok' : p.mlsOk === 'Pending' ? 'warn' : ''}">${p.mlsOk}</span></td><td>${p.brokerOk.startsWith('Approved') && p.mlsOk === 'Pending' ? `<button class="btn ghost sm" data-act="signoff" data-id="${p.id}">Mark signed off</button>` : ''}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="muted" style="font-size:12px;margin-top:10px">A realtor’s listings plugin goes live only after their broker approves it and the MLS signs off.</p>`;
 
-  // Deterministic sample of listings: list price vs estimate (%), and number of comparable sales
+  // Deterministic sample of listings: list price vs estimate (%), and comparable sales
   const SAMPLE = (() => { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; return Array.from({ length: 800 }, () => { const u = rnd(), v = rnd(); return { pct: 1 + 4.2 * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v), comps: Math.floor(14 * Math.sqrt(rnd())) }; }); })();
   const BADGES = [['Great value', 'var(--good)'], ['Good value', 'color-mix(in srgb, var(--good) 55%, var(--panel))'], ['Fair price', 'var(--muted)'], ['Above market', 'var(--warn)'], ['Room to negotiate', 'var(--bad)'], ['No rating', 'var(--line)']];
   function dist() {
@@ -589,7 +719,8 @@ input.cell:focus { border-color: var(--accent); outline: none; }
   }
   R.value = () => {
     const labels = ['Great value if list is at or below', 'Good value if at or below', 'Fair price if below', 'Above market if below'];
-    return head('Value ratings', 'List price compared with an estimate from recent comparable sales') + `
+    return head('Value ratings', 'List price compared with an estimate from a property-data provider', '', 'g') + `
+      <div class="banner">Estimates are bought from a property-data provider for go-live. Nestmatch sets the badge thresholds and the minimum comparable sales here.</div>
       <div class="grid2">
         <div class="stack">
           <div class="card"><h3>Badge thresholds</h3><p class="sub">Percent difference between list price and estimate. Anything above the last line is “Room to negotiate”.</p>
@@ -598,55 +729,54 @@ input.cell:focus { border-color: var(--accent); outline: none; }
             </div>
           </div>
           <div class="card"><h3>Where badges show</h3>
-            <div class="toggle"><label for="vIdx" style="cursor:pointer"><b>Agent IDX websites: positive badges only</b><small>Great value, Good value and Fair price. Others show nothing.</small></label><input type="checkbox" id="vIdx" ${st.idxPositiveOnly ? 'checked' : ''}></div>
-            <div class="toggle"><span><b>Respect listing-broker opt-outs</b><small>1,548 listings across feeds have estimates turned off.</small></span><span class="lock">🔒 Always on</span></div>
-            <div class="toggle"><span><b>Buyer app wording for the top tier</b><small>“Room to negotiate”, never “Overpriced”.</small></span><span class="lock">Set in copy</span></div>
+            <div class="toggle"><label for="vIdx" style="cursor:pointer"><b>Listings plugin: positive badges only</b><small>Great value, Good value and Fair price. Others show nothing.</small></label><input type="checkbox" id="vIdx" ${st.idxPositiveOnly ? 'checked' : ''}></div>
+            <div class="toggle"><span><b>Respect listing-broker opt-outs</b><small>Listings whose broker turned estimates off show no badge.</small></span><span class="lock">🔒 Always on</span></div>
+            <div class="toggle"><span><b>Wording</b><small>“Estimate”, never “appraisal”; “Room to negotiate”, never “Overpriced”.</small></span><span class="lock">Set in copy</span></div>
           </div>
         </div>
         <div class="stack">
           <div class="card"><h3>How listings would be rated</h3><p class="sub">800 sample listings · updates as you edit</p><div id="distBox">${distHTML()}</div></div>
-          <div class="card"><h3>Estimate accuracy</h3><p class="sub">Estimate vs. later sale price, last 90 days</p>
-            <div class="kv"><dt>Median error</dt><dd><b>4.1%</b> (1,184 sales)</dd><dt>Within ±5%</dt><dd>63% of sales</dd><dt>Model version</dt><dd>avm-2026.11 · trained Nov 15</dd><dt>Sold-data feeds</dt><dd>REcolorado (VOW). IRES has none, so its listings get no badge.</dd></div>
+          <div class="card"><h3>Provider accuracy</h3><p class="sub">Estimate vs. later sale price, last 90 days</p>
+            <dl class="kv"><dt>Median error</dt><dd><b>4.1%</b> (1,184 sales)</dd><dt>Within ±5%</dt><dd>63% of sales</dd><dt>Sold data</dt><dd>REcolorado sold-data feed. IRES has none, so its listings get no badge.</dd></dl>
           </div>
         </div>
       </div>`;
   };
 
-  R.vendors = () => head('Vendors & ads', 'Lead buyers for moving services, and settlement-service advertisers') + `
-    <div class="tablewrap"><table><thead><tr><th>Vendor</th><th>Category</th><th>Service area</th><th class="num">Leads (30d)</th><th class="num">Spend (30d)</th><th>Status</th></tr></thead><tbody>
-    ${VENDORS.map(v => `<tr class="click" data-open="vendor" data-id="${v.id}"><td><b>${v.name}</b>${v.respa ? '<small>Settlement service: ads only, no per-lead deals</small>' : ''}</td><td>${v.cat}</td><td>${v.area}</td><td class="num">${v.leads}</td><td class="num">${usd(v.spend)}</td><td><span class="pill ${v.cls}">${v.status}</span></td></tr>`).join('')}
-    </tbody></table></div>
-    <h3 style="font-size:14px;margin:18px 0 8px">Ad placements</h3>
-    <div class="tablewrap"><table><thead><tr><th>Slot</th><th>Advertiser</th><th>Market</th><th class="num">Flat fee / month</th><th>Period</th><th class="num">Impressions (30d)</th></tr></thead><tbody>
-    ${ADS.map(a => `<tr><td>${a.slot}</td><td>${a.who}</td><td>${a.market}</td><td class="num">${usd(a.fee)}</td><td class="nowrap">${a.period}</td><td class="num">${a.imp ? a.imp.toLocaleString() : '—'}</td></tr>`).join('')}
+  R.vendors = () => head('Vendors & ads', 'Movers, cleaners, lenders and other advertisers', '', 'l') + `
+    <div class="banner later"><b>Later — built on the framework’s Advertising spec.</b> Not part of the prototype or go-live. Settlement-service advertisers (lenders, title, inspectors) would need a RESPA review before running ads.</div>
+    <div class="tablewrap"><table><thead><tr><th>Idea</th><th>Who pays</th><th>How</th></tr></thead><tbody>
+      <tr><td><b>Moving-service leads</b></td><td>Movers, cleaners, stagers, handymen</td><td>Per lead, when a consumer goes under contract</td></tr>
+      <tr><td><b>Settlement-service ads</b></td><td>Lenders, title companies, inspectors</td><td>Flat fee per placement, after a RESPA review</td></tr>
+      <tr><td><b>Market data</b></td><td>Realtors, builders, lenders</td><td>Aggregated, never individual consumers</td></tr>
     </tbody></table></div>`;
 
   R.compliance = () => {
-    const tabs = [['privacy', 'Privacy requests', PRIVACY.filter(p => p.status !== 'Complete').length], ['consent', 'Consent ledger', CONSENTS.length], ['audit', 'Audit log', AUDIT.length]];
+    const tabs = [['privacy', 'Privacy requests', PRIVACY.filter(p => p.status !== 'Complete').length], ['consent', 'Consent records', CONSENTS.length], ['audit', 'Audit log', AUDIT.length]];
     let body = '';
     if (st.compTab === 'privacy') body = `<div class="tablewrap"><table><thead><tr><th>Request</th><th>Type</th><th>Person</th><th>State</th><th>Received</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>
       ${PRIVACY.map(p => `<tr><td class="nowrap"><b>${p.id}</b></td><td>${p.type}</td><td>${p.client}</td><td>${p.state}</td><td class="nowrap">${p.received}</td><td class="nowrap">${p.due}${p.status !== 'Complete' ? `<small>${p.left} days left</small>` : ''}</td><td><span class="pill ${p.status === 'Complete' ? 'ok' : p.left <= 7 ? 'bad' : 'warn'}">${p.status}</span></td><td>${p.status !== 'Complete' ? `<button class="btn ghost sm" data-act="completePR" data-id="${p.id}">Mark complete</button>` : ''}</td></tr>`).join('')}
-      </tbody></table></div><p class="muted" style="font-size:12px;margin-top:10px">Deadlines follow the person’s state law. Deleting a buyer also removes them from household lists and withdraws undelivered leads.</p>`;
-    if (st.compTab === 'consent') body = `<div class="tablewrap"><table><thead><tr><th>Person</th><th>Purpose</th><th>Recipient</th><th>Text version</th><th>Granted</th><th>Revoked</th></tr></thead><tbody>
+      </tbody></table></div><p class="muted" style="font-size:12px;margin-top:10px">Browser privacy signals count as an opt-out of selling, except where the consumer explicitly asked to be connected with realtors.</p>`;
+    if (st.compTab === 'consent') body = `<div class="tablewrap"><table><thead><tr><th>Person</th><th>Agreed to</th><th>Channels</th><th>Wording</th><th>Granted</th><th>Withdrawn</th></tr></thead><tbody>
       ${CONSENTS.map(c => `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="tag">${c[3]}</span></td><td class="nowrap">${c[4]}</td><td class="nowrap">${c[5] === '—' ? '<span class="muted">—</span>' : `<span class="pill bad">${c[5]}</span>`}</td></tr>`).join('')}
-      </tbody></table></div><p class="muted" style="font-size:12px;margin-top:10px">Each record stores the exact text the person saw. Version v3 has been live since Nov 21.</p>`;
+      </tbody></table></div><p class="muted" style="font-size:12px;margin-top:10px">Each record stores the exact wording version shown. Withdrawing consent stops future leads and notifies realtors already connected.</p>`;
     if (st.compTab === 'audit') body = `<div class="tablewrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Reason</th></tr></thead><tbody>
       ${AUDIT.map(a => `<tr><td class="nowrap">${a.when}</td><td class="nowrap">${a.who}</td><td>${a.what}</td><td class="muted">${a.why}</td></tr>`).join('')}
       </tbody></table></div>`;
-    return head('Compliance', 'Privacy requests, consent records and admin activity') +
+    return head('Compliance', 'Privacy requests, consent records and admin activity', '', 'g') +
       `<div class="tabs" role="tablist">${tabs.map(([id, n, c]) => `<button class="tab" role="tab" data-ctab="${id}" aria-selected="${id === st.compTab}">${n}<b>${c}</b></button>`).join('')}</div>` + body;
   };
 
   /* ---------- reports ---------- */
-  const brkOf = id => BROKERAGES.find(b => b.id === id);
   const slugName = n => n.toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/\s+/g, '.');
-  const subjectName = (type, subj) => type === 'brokerage' ? brkOf(subj).name : `${subj.split(':')[1]} (${brkOf(subj.split(':')[0]).name})`;
-  const defaultRecipient = (type, subj) => type === 'brokerage' ? 'broker@' + DOMAINS[subj] : slugName(subj.split(':')[1]) + '@' + DOMAINS[subj.split(':')[0]];
-  const schedName = s => `${s.type === 'brokerage' ? brkOf(s.subject).name : s.subject.split(':')[1]} · ${s.freq.toLowerCase()} ${s.type === 'brokerage' ? 'performance' : 'summary'}`;
+  const subjectName = (type, subj) => type === 'broker' ? T(subj).name : `${T(subj).name} (${T(subj).broker ? T(T(subj).broker).name : 'no broker'})`;
+  const defaultRecipient = (type, subj) => type === 'broker' ? 'broker@' + domOf(subj) : slugName(T(subj).name) + '@' + domOf(subj);
+  const schedName = s => `${T(s.subject).name} · ${s.freq.toLowerCase()} ${s.type === 'broker' ? 'performance' : 'summary'}`;
   const fmtTime = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
-  const freqLabel = s => s.freq === 'Daily' ? `Daily at ${fmtTime(s.time)}` : s.freq === 'Weekly' ? `Every ${{ Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' }[s.day]} at ${fmtTime(s.time)}` : `Day ${s.dom} of each month at ${fmtTime(s.time)}`;
+  const DAYFULL = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+  const freqLabel = s => s.freq === 'Daily' ? `Daily at ${fmtTime(s.time)}` : s.freq === 'Weekly' ? `Every ${DAYFULL[s.day]} at ${fmtTime(s.time)}` : `Day ${s.dom} of each month at ${fmtTime(s.time)}`;
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const NOW = new Date(2026, 10, 22, 10, 0);
+  const NOW = new Date(2026, 10, 29, 10, 0);
   function nextSend(s) {
     const [h, m] = s.time.split(':').map(Number), d = new Date(NOW); d.setHours(h, m, 0, 0);
     if (s.freq === 'Daily') { if (d <= NOW) d.setDate(d.getDate() + 1); }
@@ -655,54 +785,49 @@ input.cell:focus { border-color: var(--accent); outline: none; }
     return `${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at ${fmtTime(s.time)} MT`;
   }
   const badgePill = b => ({ 'Great value': 'ok', 'Good value': 'ok', 'Above market': 'warn', 'Room to negotiate': 'bad' }[b] || '');
+  const brokersList = () => TENANTS.filter(t => t.type === 'Broker' && t.ver !== 'Internal');
+  const realtorsList = () => TENANTS.filter(t => t.type === 'Realtor' && t.ver === 'Verified');
 
   function reportHTML() {
-    const t = st.rType, subj = t === 'brokerage' ? st.rBrk : `${st.rBrk}:${st.rAgent}`, [f, range] = PERIODS[st.rPeriod], b = brkOf(st.rBrk);
-    const ags = agentsFor(b), ai = Math.max(0, ags.findIndex(a => a.name === st.rAgent));
-    const base = t === 'brokerage'
-      ? { leads: b.leads, spend: b.spend, resp: RESP[b.id], cr: .86 }
-      : { leads: ags[ai].leads, spend: ags[ai].leads * (b.spend / (b.leads || 1)), resp: ['6 min', '9 min', '14 min', '26 min'].at(ai), cr: [.93, .88, .81, .76].at(ai) };
-    const leads = Math.round(base.leads * f), spend = base.spend * f, refunds = Math.round(leads * .021), cpl = leads ? spend / leads : 0;
-    const fun = [['Leads received', leads], ['Contacted', Math.round(leads * base.cr)], ['Toured a home', Math.round(leads * .34)], ['Under contract', Math.round(leads * .09)], ['Closed', Math.round(leads * .05)]];
+    const t = st.rType, subj = t === 'broker' ? st.rSubj : st.rRealtor, [f, range] = PERIODS[st.rPeriod];
+    const team = t === 'broker' ? realtorsOf(subj).filter(r => r.ver === 'Verified') : [T(subj)];
+    const leads = Math.round(team.reduce((a, r) => a + r.leads, 0) * f), spend = team.reduce((a, r) => a + r.spend, 0) * f;
+    const cr = team.length ? team.reduce((a, r) => a + r.cr, 0) / team.length : 0, refunds = Math.round(leads * .021), cpl = leads ? spend / leads : 0;
+    const credits = team.reduce((a, r) => a + r.credits, 0);
+    const fun = [['Leads received', leads], ['Contacted', Math.round(leads * cr)], ['Toured a home', Math.round(leads * .34)], ['Under contract', Math.round(leads * .09)], ['Closed', Math.round(leads * .05)]];
     const stat = ([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`;
-    const listings = (LISTINGS[b.id] || []).filter((_, k) => t === 'brokerage' || k === ai);
-    const referral = LEADS.filter(l => l.model === 'referral' && l.closing && l.to.startsWith(b.name)).reduce((s, l) => s + l.closing * 0.025 * marketRef(l.market) / 100, 0);
+    const ids = team.map(r => r.id), listings = LISTINGS.filter(x => ids.includes(x[1]));
     const S = {
-      'Lead performance': `<div class="minis">${[['Leads received', leads.toLocaleString()], ['Lead spend', usd(spend)], ['Cost per lead', leads ? usd(cpl) : '—'], ['Median first response', leads ? base.resp : '—'], ['Refunds', refunds]].map(stat).join('')}</div>`,
-      'Conversion funnel': leads
-        ? `<div class="bars">${fun.map(([n, v]) => `<div class="bar" title="${n}: ${v} (${Math.round(v / leads * 100)}% of leads)"><span>${n}</span><span class="track"><span class="fill" style="display:block;width:${v / leads * 100}%"></span></span><span class="val">${v.toLocaleString()}</span></div>`).join('')}</div>`
-        : '<p class="muted" style="margin:0">No leads in this period.</p>',
-      'Agent leaderboard': `<div class="tablewrap"><table><thead><tr><th>Agent</th><th class="num">Leads</th><th class="num">Contacted</th><th class="num">First response</th><th class="num">Under contract</th></tr></thead><tbody>${ags.map((a, i) => `<tr><td><b>${a.name}</b></td><td class="num">${Math.round(a.leads * f)}</td><td class="num">${[93, 88, 81, 76].at(i)}%</td><td class="num">${['6 min', '9 min', '14 min', '26 min'].at(i)}</td><td class="num">${Math.round(a.leads * f * .09)}</td></tr>`).join('')}</tbody></table></div>`,
-      'Listing interest': listings.length
-        ? `<div class="tablewrap"><table><thead><tr><th>Listing</th><th class="num">Saves</th><th class="num">Removes</th><th class="num">Save rate</th><th>Value badge</th></tr></thead><tbody>${listings.map(([a, s, r, v]) => `<tr><td><b>${a}</b></td><td class="num">${Math.round(s * f)}</td><td class="num">${Math.round(r * f)}</td><td class="num">${Math.round(s / (s + r) * 100)}%</td><td><span class="pill ${badgePill(v)}">${v}</span></td></tr>`).join('')}</tbody></table></div>`
-        : '<p class="muted" style="margin:0">No active listings in this period.</p>',
-      'Billing & refunds': `<dl class="kv"><dt>Lead charges</dt><dd>${usd(spend)}</dd><dt>Refunds</dt><dd>${refunds} lead${refunds === 1 ? '' : 's'} · ${usd(refunds * cpl)}</dd><dt>Referral fees</dt><dd>${referral ? usd(referral) + ' from closed sales' : 'None this period'}</dd><dt>Invoice</dt><dd>Monthly, due on the 5th</dd></dl>`,
-      'Client activity': (() => { const c = ags[ai].clients; return `<div class="minis">${[['Active clients', c], ['Homes saved by clients', Math.round(c * 6 * f)], ['Households waiting on a partner', Math.round(c * .3)], ['Profiles updated after a check-in', Math.round(c * .15 * f)]].map(stat).join('')}</div>`; })(),
+      'Lead performance': `<div class="minis">${[['Leads received', leads.toLocaleString()], ['Credits used', usd(spend)], ['Cost per lead', leads ? usd(cpl) : '—'], ['First reply (median)', leads ? (team[0] || {}).resp || '—' : '—'], ['Refunds', refunds]].map(stat).join('')}</div>`,
+      'Conversion funnel': leads ? `<div class="bars">${fun.map(([n, v]) => `<div class="bar" title="${n}: ${v} (${Math.round(v / leads * 100)}% of leads)"><span>${n}</span><span class="track"><span class="fill" style="display:block;width:${v / leads * 100}%"></span></span><span class="val">${v.toLocaleString()}</span></div>`).join('')}</div>` : '<p class="muted" style="margin:0">No leads in this period.</p>',
+      'Realtor leaderboard': team.length ? `<div class="tablewrap"><table><thead><tr><th>Realtor</th><th class="num">Leads</th><th class="num">Contacted</th><th class="num">First reply</th><th class="num">Credits left</th></tr></thead><tbody>${team.map(r => `<tr><td class="nowrap"><b>${r.name}</b></td><td class="num">${Math.round(r.leads * f)}</td><td class="num">${Math.round(r.cr * 100)}%</td><td class="num">${r.resp}</td><td class="num">${usd(r.credits)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">No verified realtors on Nestmatch yet.</p>',
+      'Listing interest': listings.length ? `<div class="tablewrap"><table><thead><tr><th>Listing</th><th class="num">Saves</th><th class="num">Removes</th><th class="num">Save rate</th><th>Value badge</th></tr></thead><tbody>${listings.map(([a, , s, r, v]) => `<tr><td><b>${a}</b></td><td class="num">${Math.round(s * f)}</td><td class="num">${Math.round(r * f)}</td><td class="num">${Math.round(s / (s + r) * 100)}%</td><td><span class="pill ${badgePill(v)}">${v}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">No active listings in this period.</p>',
+      'Credits & charges': `<dl class="kv"><dt>Credits used</dt><dd>${usd(spend)}</dd><dt>Credits left</dt><dd>${usd(credits)}</dd><dt>Refunds</dt><dd>${refunds} lead${refunds === 1 ? '' : 's'} returned as credits</dd><dt>20% fees</dt><dd>Invoiced to the ${RULES.invoiceTo.toLowerCase()} at closing (later phase)</dd></dl>`,
+      'Client activity': (() => { const c = team[0] ? team[0].clients : 0; return `<div class="minis">${[['Active clients', c], ['Homes saved by clients', Math.round(c * 6 * f)], ['Households waiting on a partner', Math.round(c * .3)], ['Members not sharing yet', Math.round(c * .12)]].map(stat).join('')}</div>`; })(),
     };
     const secs = SECTIONS[t].filter(s => st.rSecs.has(s));
-    return `<div class="reportdoc"><div class="rhead"><p class="eyebrow">${t === 'brokerage' ? 'Brokerage performance' : 'Agent summary'}</p><h3>${subjectName(t, subj)}</h3><p>${range} · generated Nov 22, 2026</p></div>
+    return `<div class="reportdoc"><div class="rhead"><p class="eyebrow">${t === 'broker' ? 'Broker performance' : 'Realtor summary'}</p><h3>${subjectName(t, subj)}</h3><p>${range} · generated Nov 29, 2026</p></div>
       ${secs.map(s => `<div class="rsec"><h4>${s}</h4>${S[s]}</div>`).join('') || '<div class="rsec muted">Pick at least one section.</div>'}
-      <div class="rfoot">Buyers appear by initials only. Contact details stay in the agent portal.</div></div>`;
+      <div class="rfoot">Consumers appear by initials only. Contact details stay in the realtor’s workspace.</div></div>`;
   }
 
   R.reports = () => {
-    const t = st.rType, brks = BROKERAGES.filter(b => b.status !== 'Internal'), ags = agentsFor(brkOf(st.rBrk));
-    if (!ags.some(a => a.name === st.rAgent)) st.rAgent = ags[0].name;
+    const t = st.rType;
     const builder = `<div class="card builder"><h3>Build a report</h3>
-      <div class="formrow"><label for="rType">Report</label><select class="select" id="rType"><option value="brokerage"${t === 'brokerage' ? ' selected' : ''}>Brokerage performance</option><option value="agent"${t === 'agent' ? ' selected' : ''}>Agent summary</option></select></div>
-      <div class="formrow"><label for="rBrk">Brokerage</label><select class="select" id="rBrk">${brks.map(b => `<option value="${b.id}"${b.id === st.rBrk ? ' selected' : ''}>${b.name}</option>`).join('')}</select></div>
-      ${t === 'agent' ? `<div class="formrow"><label for="rAgent">Agent</label><select class="select" id="rAgent">${ags.map(a => `<option${a.name === st.rAgent ? ' selected' : ''}>${a.name}</option>`).join('')}</select></div>` : ''}
+      <div class="formrow"><label for="rType">Report</label><select class="select" id="rType"><option value="broker"${t === 'broker' ? ' selected' : ''}>Broker performance</option><option value="realtor"${t === 'realtor' ? ' selected' : ''}>Realtor summary</option></select></div>
+      ${t === 'broker' ? `<div class="formrow"><label for="rSubj">Broker</label><select class="select" id="rSubj">${brokersList().map(b => `<option value="${b.id}"${b.id === st.rSubj ? ' selected' : ''}>${b.name}</option>`).join('')}</select></div>`
+        : `<div class="formrow"><label for="rRealtor">Realtor</label><select class="select" id="rRealtor">${realtorsList().map(r => `<option value="${r.id}"${r.id === st.rRealtor ? ' selected' : ''}>${r.name}</option>`).join('')}</select></div>`}
       <div class="formrow"><label for="rPeriod">Period</label><select class="select" id="rPeriod">${Object.keys(PERIODS).map(p => `<option${p === st.rPeriod ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
       <div class="formrow"><span>Sections</span><div class="seclist">${SECTIONS[t].map(s => `<label><input type="checkbox" data-sec="${s}"${st.rSecs.has(s) ? ' checked' : ''}>${s}</label>`).join('')}</div></div>
       <div class="row"><button class="btn" data-act="newSchedule">Schedule this report</button><button class="btn ghost" data-act="sendOnce">Send once</button></div>
-      <p class="muted" style="font-size:12px;margin:0">Brokerage reports go to the broker and anyone they approve. Agent summaries go to that agent.</p></div>`;
+      <p class="muted" style="font-size:12px;margin:0">Broker reports go to the broker and anyone they approve. Realtor summaries go to that realtor.</p></div>`;
     const sched = `<h3 class="h3x">Scheduled reports</h3><div class="tablewrap"><table class="sched"><thead><tr><th>Report</th><th>When</th><th>Next send</th><th>Recipients</th><th>Format</th><th>Status</th><th></th></tr></thead><tbody>
       ${SCHEDULES.map(s => `<tr class="click" data-open="schedule" data-id="${s.id}"><td><b>${schedName(s)}</b><small>${s.secs.length} section${s.secs.length > 1 ? 's' : ''}</small></td><td class="nowrap">${freqLabel(s)}</td><td class="nowrap">${s.status === 'Paused' ? '<span class="muted">Paused</span>' : nextSend(s)}</td><td>${s.recipients.map(r => `<span class="tag">${r}</span>`).join('')}</td><td>${s.format}</td><td><span class="pill ${s.status === 'Active' ? 'ok' : 'warn'}">${s.status}</span></td><td class="nowrap"><button class="btn ghost sm" data-act="sendNow" data-id="${s.id}">Send now</button> <button class="btn ghost sm" data-act="toggleSched" data-id="${s.id}">${s.status === 'Active' ? 'Pause' : 'Resume'}</button></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No scheduled reports yet.</td></tr>'}
       </tbody></table></div>`;
     const runs = `<h3 class="h3x">Recent sends</h3><div class="tablewrap"><table><thead><tr><th>Sent</th><th>Report</th><th>To</th><th>Result</th></tr></thead><tbody>
       ${RUNS.slice(0, 8).map(([w, n, to, r]) => `<tr><td class="nowrap">${w}</td><td>${n}</td><td>${to}</td><td><span class="pill ${r.startsWith('Bounced') ? 'bad' : 'ok'}">${r}</span></td></tr>`).join('')}
       </tbody></table></div>`;
-    return head('Reports', 'Performance reports for brokerages and agents, sent by email on a schedule', '<button class="btn ghost" data-act="newSchedule">New schedule</button>') +
+    return head('Reports', 'Realtor summaries and broker performance reports, emailed on a schedule', '<button class="btn ghost" data-act="newSchedule">New schedule</button>', 'g') +
       `<div class="rgrid">${builder}<div id="reportPreview">${reportHTML()}</div></div>` + sched + runs;
   };
 
@@ -719,17 +844,38 @@ input.cell:focus { border-color: var(--accent); outline: none; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
 
   const D = {};
-  D.brokerage = id => {
-    const b = BROKERAGES.find(x => x.id === id), ag = agentsFor(b);
-    openDrawer(b.name, `${b.plan} · ${b.agents} agent${b.agents > 1 ? 's' : ''}`, `
-      <div class="dsec"><h4>Account</h4><dl class="kv"><dt>Status</dt><dd>${b.status}${b.note ? ` · ${b.note}` : ''}</dd><dt>Licensed in</dt><dd>${b.states.join(', ')}</dd><dt>MLS memberships</dt><dd>${b.mls.join(', ')}</dd><dt>Leads (30 days)</dt><dd>${b.leads} · ${usd(b.spend)}</dd><dt>Markets bought</dt><dd>${b.leads ? 'Denver central, Lakewood / Golden' : '—'}</dd></dl></div>
-      <div class="dsec"><h4>Agents${b.agents > ag.length ? ` (showing ${ag.length} of ${b.agents})` : ''}</h4>
-        <div class="tablewrap"><table><thead><tr><th>Agent</th><th>Market</th><th class="num">Clients</th><th class="num">Leads</th></tr></thead><tbody>${ag.map(a => `<tr><td><b>${a.name}</b><small>${a.role}</small></td><td>${a.markets}</td><td class="num">${a.clients}</td><td class="num">${a.leads}</td></tr>`).join('')}</tbody></table></div></div>
-      ${b.status === 'Internal' ? '<div class="callout info">This is Nestmatch’s own brokerage. It holds the MLS memberships and receives referral fees, so it can’t buy leads.</div>'
-        : `<div class="row"><button class="btn ${b.status === 'Paused' ? '' : 'danger'}" data-act="toggleBrokerage" data-id="${b.id}">${b.status === 'Paused' ? 'Resume lead buying' : 'Pause lead buying'}</button><button class="btn ghost" data-act="viewAs" data-id="${b.id}">View as this brokerage</button><button class="btn ghost" data-act="brkReport" data-id="${b.id}">Reports</button></div>`}`);
+  D.tenant = id => {
+    const t = T(id);
+    if (t.type === 'Broker') {
+      const rs = realtorsOf(id), ap = APPROVALS[id] || [];
+      return openDrawer(t.name, `Broker · ${t.realtors} realtors · ${rs.length} on Nestmatch`, `
+        <div class="dsec"><h4>Account</h4><dl class="kv"><dt>Verification</dt><dd>${t.ver}</dd><dt>License</dt><dd>${t.license}</dd><dt>MLS office</dt><dd>${t.mls}</dd>${t.note ? `<dt>Note</dt><dd>${t.note}</dd>` : ''}</dl></div>
+        <div class="dsec"><h4>Affiliated realtors on Nestmatch</h4>${rs.length ? `<div class="tablewrap"><table><thead><tr><th>Realtor</th><th>Verification</th><th class="num">Leads</th></tr></thead><tbody>${rs.map(r => `<tr><td class="nowrap"><b>${r.name}</b></td><td>${verPill(r.ver)}</td><td class="num">${r.leads}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">None yet.</p>'}</div>
+        <div class="dsec"><h4>Approvals this broker gives</h4>${ap.length ? `<dl class="kv">${ap.map(a => `<dt>${a[0]}</dt><dd>${a[1]}: ${a[2]}</dd>`).join('')}</dl>` : '<p class="muted" style="margin:0">None.</p>'}<p class="muted" style="font-size:12px;margin:8px 0 0">Brokers approve the 20% model and the listings plugin for their realtors.</p></div>
+        <div class="dsec"><h4>Pay for its realtors ${phaseTag('l')}</h4><p class="muted" style="margin:0;font-size:13px">A broker fee covering its realtors’ service comes later.</p></div>
+        ${t.ver === 'Internal' ? '<div class="callout info">Nestmatch’s own brokerage. It holds the MLS memberships, receives 20% fees and holds houses until their listing agent joins.</div>' : `<div class="row"><button class="btn ghost" data-act="brkReport" data-id="${id}">Reports</button></div>`}`);
+    }
+    const b = t.broker ? T(t.broker).name : `Requested: ${T(t.brokerReq).name}`;
+    openDrawer(t.name, `Realtor · ${b}`, `
+      <div class="dsec"><h4>Account</h4><dl class="kv"><dt>Verification</dt><dd>${t.ver}</dd><dt>License</dt><dd>${t.license}</dd><dt>MLS agent ID</dt><dd>${t.mls}</dd><dt>Plan and add-ons</dt><dd>${t.addons.join(', ') || 'Free plan'}</dd><dt>Status</dt><dd>${t.status}</dd></dl></div>
+      <div class="dsec"><h4>Lead areas</h4>${t.areas.length ? `<dl class="kv">${t.areas.map(a => `<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('')}</dl>` : '<p class="muted" style="margin:0">None chosen yet.</p>'}</div>
+      <div class="dsec"><h4>Prepaid credits</h4><dl class="kv"><dt>Balance</dt><dd class="${t.credits < 50 && t.ver === 'Verified' ? 'low' : ''}">${usd(t.credits)}</dd><dt>Used (30 days)</dt><dd>${usd(t.spend)} on ${t.leads} leads</dd></dl>
+        ${t.ver === 'Verified' ? `<div class="row" style="margin-top:10px"><select class="select" id="credAmt" style="max-width:160px"><option value="30">$30 (1 lead)</option><option value="90">$90 (3 leads)</option><option value="150">$150 (5 leads)</option></select><button class="btn ghost sm" data-act="credit" data-id="${id}">Add courtesy credits</button></div>` : ''}</div>
+      ${t.ver === 'Verified' ? `<div class="row"><button class="btn ${t.status === 'Paused' ? '' : 'danger'}" data-act="togglePause" data-id="${id}">${t.status === 'Paused' ? 'Resume lead buying' : 'Pause lead buying'}</button><button class="btn ghost" data-act="viewAs" data-id="${id}">View as this realtor</button><button class="btn ghost" data-act="rltReport" data-id="${id}">Reports</button></div>`
+        : `<div class="callout">Not verified yet, so this realtor can’t buy leads or receive listing contacts. <button class="btn ghost sm" data-view="verify" style="margin-left:6px">Open verification</button></div>`}`);
   };
-  D.client = id => {
-    const c = CLIENTS.find(x => x.id === id), shown = st.revealed[id];
+  D.verify = id => {
+    const v = VERIFY.find(x => x.id === id), t = v.tid ? T(v.tid) : null;
+    const name = t ? t.name : v.name, type = t ? t.type : v.type;
+    openDrawer(`${v.id} · ${name}`, `${type} verification · submitted ${v.submitted}`, `
+      <div class="dsec"><h4>Submitted</h4><dl class="kv"><dt>License</dt><dd>${t ? t.license : v.license}</dd><dt>MLS ID</dt><dd>${t ? t.mls : v.mls}</dd>${t ? `<dt>Broker</dt><dd>${t.broker ? T(t.broker).name : `Requested: ${T(t.brokerReq).name}`}</dd>` : ''}</dl></div>
+      <div class="dsec"><h4>Checks</h4><ul class="clist">${v.checks.map(([s, c]) => `<li><span class="${s}">${s === 'y' ? '✓' : s === 'n' ? '✕' : '○'}</span><span>${c}</span></li>`).join('')}</ul></div>
+      ${v.state === 'Waiting' ? `<div class="dsec"><h4>Decision</h4><div class="row"><button class="btn" data-act="approveV" data-id="${id}">Approve</button></div>
+        <div class="formrow" style="margin-top:12px"><label for="rejWhy">Or reject, with a reason the business will see</label><div class="row"><select class="select" id="rejWhy" style="flex:1"><option value="">Choose a reason…</option><option>License not found or inactive</option><option>MLS ID doesn’t match the name</option><option>Broker affiliation not accepted</option></select><button class="btn danger" data-act="rejectV" data-id="${id}" id="rejBtn" disabled>Reject</button></div></div></div>`
+        : `<div class="callout info">Decision: ${v.state}.</div>`}`);
+  };
+  D.consumer = id => {
+    const c = CONSUMERS.find(x => x.id === id), shown = st.revealed[id];
     const mask = s => s.replace(/^(.).*(@.*)$/, '$1••••••$2');
     openDrawer(c.name, `${c.market} · last active ${c.last}`, `
       <div class="dsec"><h4>Contact</h4>
@@ -738,47 +884,31 @@ input.cell:focus { border-color: var(--accent); outline: none; }
           <div class="formrow" style="margin-top:10px"><label for="why">Reason for viewing contact details</label>
             <div class="row"><select class="select" id="why" style="flex:1"><option value="">Choose a reason…</option><option>Support ticket</option><option>Lead dispute</option><option>Privacy request</option><option>Fraud review</option></select><button class="btn" data-act="reveal" data-id="${c.id}" disabled id="revealBtn">Reveal</button></div></div>`}
       </div>
-      <div class="dsec"><h4>Relationships</h4><dl class="kv"><dt>Agent</dt><dd>${c.agent || 'None (eligible to be sold as a buyer lead)'}</dd><dt>Household</dt><dd>${c.household}</dd><dt>Members</dt><dd>${c.members}</dd><dt>Swipes</dt><dd>${c.saves} saved · ${c.removes} removed</dd></dl></div>
+      <div class="dsec"><h4>Family and realtor</h4><dl class="kv"><dt>Family</dt><dd>${c.family}</dd><dt>Realtor</dt><dd>${c.realtor || 'None'}</dd><dt>Sharing</dt><dd>${c.shared}</dd><dt>Lead status</dt><dd>${c.lead}</dd></dl></div>
       <div class="dsec"><h4>House profile</h4><p style="margin:0 0 8px;font-size:13px">${c.criteria}</p><div class="narr">${c.narrative}</div></div>
-      <div class="dsec"><h4>Consent</h4>${c.consentOk ? `<span class="pill ok">${c.consent}</span>` : `<div class="callout">No contact consent. This buyer can’t be sold as a lead or contacted by vendors.</div>`}</div>`);
+      <div class="dsec"><h4>Consent record</h4>${c.consentOk ? `<span class="pill ok">${c.consent}</span>` : '<div class="callout">No consent to be contacted. This consumer is “just browsing”, so no leads are sold.</div>'}</div>`);
   };
   D.lead = id => {
     const l = LEADS.find(x => x.id === id);
     let actions = '';
-    if (l.status === 'Disputed') actions = `<div class="callout"><b>Dispute:</b> ${l.dispute}</div><div class="row"><button class="btn" data-act="refund" data-id="${l.id}">Refund ${usd(l.price)}</button><button class="btn ghost" data-act="rejectDispute" data-id="${l.id}">Reject dispute</button></div>`;
-    else if (l.status === 'Under contract') actions = `<div class="formrow"><label for="closePrice">Closing price</label><input class="field" id="closePrice" type="number" step="1000" placeholder="e.g. 489000"></div><div class="calc" id="feeCalc">Fee = closing price × 2.5% commission × ${marketRef(l.market)}% referral</div><div class="row"><button class="btn" data-act="closeLead" data-id="${l.id}" id="closeBtn" disabled>Mark closed and invoice</button></div>`;
-    else if (l.status === 'Delivered' || l.status === 'Accepted') actions = `<div class="row"><button class="btn danger" data-act="refund" data-id="${l.id}">Refund ${usd(l.price)}</button><button class="btn ghost" data-act="resend" data-id="${l.id}">Resend to recipient</button></div>`;
-    else if (l.status === 'Closed') actions = `<div class="callout info">Closed at ${usd(l.closing)}. Referral fee ${leadPrice(l)} invoiced to ${l.to.split(' · ')[0]}.</div>`;
+    if (l.status === 'Refund requested') actions = `<div class="callout"><b>Refund requested:</b> ${l.dispute}</div><div class="row"><button class="btn" data-act="refund" data-id="${l.id}">Refund as credit ($30)</button><button class="btn ghost" data-act="rejectRefund" data-id="${l.id}">Reject request</button></div>`;
+    else if (l.status === 'Under contract') actions = `<div class="callout info">Recording the closing and invoicing 20% of the commission to the ${RULES.invoiceTo.toLowerCase()} comes later. ${phaseTag('l')}</div>`;
+    else actions = '<p class="muted" style="margin:0;font-size:13px">No action needed.</p>';
     openDrawer(l.id, `${l.type} · ${l.created}`, `
-      <div class="dsec"><h4>Summary</h4><dl class="kv"><dt>Buyer</dt><dd>${l.client}</dd><dt>Market</dt><dd>${l.market}</dd><dt>About</dt><dd>${l.property}</dd><dt>Sold to</dt><dd>${l.to}</dd><dt>Price</dt><dd>${leadPrice(l)}${l.model === 'referral' ? ' (paid at closing)' : ''}</dd><dt>Status</dt><dd><span class="pill ${leadPill(l.status)}">${l.status}</span></dd></dl></div>
+      <div class="dsec"><h4>Summary</h4><dl class="kv"><dt>Consumer</dt><dd>${l.client}</dd><dt>Area or house</dt><dd>${l.where}</dd><dt>Status</dt><dd><span class="pill ${leadPill(l.status)}">${l.status}</span></dd></dl></div>
+      <div class="dsec"><h4>Went to${l.type === 'Area lead' ? ` (${l.buyers.length} of ${RULES.cap})` : ''}</h4><div class="buyers">${l.buyers.map(b => `<div class="buyer"><b>${b[0]}</b><small>${leadPrice(b)}</small></div>`).join('')}${(l.skipped || []).map(s => `<div class="buyer skip"><b>${s[0]}</b><small>Skipped: ${s[1]}</small></div>`).join('')}</div></div>
       <div class="dsec"><h4>How it was routed</h4><ol class="trace">${l.trace.map(([t, d], i) => `<li><span class="dot ${i === l.trace.length - 1 ? 'end' : ''}">${i + 1}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></div>
       <div class="dsec"><h4>Actions</h4><div class="stack" style="gap:10px">${actions}</div></div>`);
-  };
-  D.vendor = id => {
-    const v = VENDORS.find(x => x.id === id);
-    const review = v.status === 'RESPA review';
-    openDrawer(v.name, `${v.cat} · ${v.area}`, `
-      <div class="dsec"><h4>Account</h4><dl class="kv"><dt>Status</dt><dd><span class="pill ${v.cls}">${v.status}</span></dd><dt>Leads (30 days)</dt><dd>${v.leads} · ${usd(v.spend)}</dd><dt>Placements</dt><dd>${ADS.filter(a => a.who === v.name).map(a => a.slot).join(', ') || '—'}</dd></dl></div>
-      ${v.respa ? `<div class="dsec"><h4>RESPA review</h4>
-        ${review ? `<p style="margin:0 0 10px;font-size:13px">${v.cat}s provide settlement services, so the ad must be a flat fee at fair market value, with no link to referrals. Check each item before approving.</p>
-          <div class="checks" id="respaChecks">
-            <label><input type="checkbox"> <span>Flat fee per placement, not per lead, click or closing</span></label>
-            <label><input type="checkbox"> <span>Fee matches the documented rate card (fair market value)</span></label>
-            <label><input type="checkbox"> <span>Ad is labeled “Sponsored”</span></label>
-            <label><input type="checkbox"> <span>Lender rankings and recommendations ignore who pays</span></label>
-          </div>
-          <div class="row" style="margin-top:12px"><button class="btn" data-act="approveVendor" data-id="${v.id}" id="approveBtn" disabled>Approve ad</button><button class="btn ghost" data-act="close">Send to counsel</button></div>`
-        : '<div class="callout info">Approved for flat-fee ads. Per-lead deals stay off for settlement-service providers.</div>'}</div>` : ''}`);
   };
 
   D.schedule = id => {
     const src = id ? SCHEDULES.find(x => x.id === id) : null;
-    const subj = st.rType === 'brokerage' ? st.rBrk : `${st.rBrk}:${st.rAgent}`;
+    const subj = st.rType === 'broker' ? st.rSubj : st.rRealtor;
     const d = src ? { ...src, recipients: [...src.recipients], secs: [...src.secs] }
       : { id: null, type: st.rType, subject: subj, secs: SECTIONS[st.rType].filter(x => st.rSecs.has(x)), freq: 'Weekly', day: 'Mon', dom: 1, time: '07:00', recipients: [defaultRecipient(st.rType, subj)], format: 'Email summary + PDF', status: 'Active' };
     st.draft = d;
     const opt = (arr, cur) => arr.map(v => `<option${String(v) === String(cur) ? ' selected' : ''}>${v}</option>`).join('');
-    openDrawer(src ? 'Edit schedule' : 'Schedule report', `${d.type === 'brokerage' ? 'Brokerage performance' : 'Agent summary'} · ${subjectName(d.type, d.subject)}`, `
+    openDrawer(src ? 'Edit schedule' : 'Schedule report', `${d.type === 'broker' ? 'Broker performance' : 'Realtor summary'} · ${subjectName(d.type, d.subject)}`, `
       <div class="dsec"><h4>Report</h4><div class="narr">${d.secs.join(' · ') || 'No sections picked'}</div></div>
       <div class="dsec"><h4>When</h4>
         <div class="formrow"><label for="sFreq">Frequency</label><select class="select" id="sFreq" data-s="freq">${opt(['Daily', 'Weekly', 'Monthly'], d.freq)}</select></div>
@@ -799,15 +929,16 @@ input.cell:focus { border-color: var(--accent); outline: none; }
   function updateDraft() {
     const d = st.draft; if (!d || drawer.hidden) return;
     const g = k => drawer.querySelector(`[data-s="${k}"]`);
+    if (!g('freq')) return;
     d.freq = g('freq').value; d.day = g('day').value; d.dom = +g('dom').value; d.time = g('time').value || '07:00'; d.format = g('fmt').value;
     d.recipients = g('rcpt').value.split(',').map(x => x.trim()).filter(Boolean);
     $('#sDayRow').hidden = d.freq !== 'Weekly'; $('#sDomRow').hidden = d.freq !== 'Monthly';
     $('#sCovers').textContent = `Each report covers the ${{ Daily: 'previous day', Weekly: 'previous 7 days', Monthly: 'previous calendar month' }[d.freq]}.`;
-    const bid = d.subject.split(':')[0], dom = DOMAINS[bid];
+    const dom = domOf(d.subject), owner = T(d.subject);
     const bad = d.recipients.filter(r => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r));
     const ext = d.recipients.filter(r => !bad.includes(r) && !r.endsWith('@' + dom));
     const warn = bad.length ? `Check ${bad.join(', ')}: that isn’t a valid email address.`
-      : ext.length ? `${ext.join(', ')} ${ext.length > 1 ? 'are' : 'is'} outside ${brkOf(bid).name}. This report includes lead data, so the broker must approve outside recipients before the first send.` : '';
+      : ext.length ? `${ext.join(', ')} ${ext.length > 1 ? 'are' : 'is'} outside ${owner.name}. This report includes lead data, so ${d.type === 'broker' ? 'the broker' : 'the realtor'} must approve outside recipients before the first send.` : '';
     const w = $('#sWarn'); w.hidden = !warn; w.textContent = warn;
     $('#sNext').textContent = d.recipients.length ? `Next send: ${nextSend(d)}, to ${d.recipients.length} recipient${d.recipients.length > 1 ? 's' : ''}.` : 'Add at least one recipient.';
     $('#sSave').disabled = !d.recipients.length || bad.length > 0 || !d.secs.length;
@@ -816,18 +947,69 @@ input.cell:focus { border-color: var(--accent); outline: none; }
   /* ---------- events ---------- */
   const app = $('#app');
   app.addEventListener('click', e => {
-    const nav = e.target.closest('[data-view]'); if (nav) { go(nav.dataset.view); return; }
     const a = e.target.closest('[data-act]');
     if (!a) {
+      const nav = e.target.closest('[data-view]'); if (nav) { go(nav.dataset.view); return; }
       const row = e.target.closest('[data-open]'); if (row) { D[row.dataset.open](row.dataset.id); return; }
       const lt = e.target.closest('[data-ltab]'); if (lt) { st.leadTab = lt.dataset.ltab; render(); return; }
       const ct = e.target.closest('[data-ctab]'); if (ct) { st.compTab = ct.dataset.ctab; render(); return; }
+      const tt = e.target.closest('[data-ttab]'); if (tt) { st.tenTab = tt.dataset.ttab; render(); return; }
       return;
     }
     if (a.disabled) return;
     const id = a.dataset.id, act = a.dataset.act;
     if (act === 'close') return closeDrawer();
-    if (act === 'brkReport') { st.rType = 'brokerage'; st.rBrk = id; return go('reports'); }
+    if (act === 'brkReport') { st.rType = 'broker'; st.rSubj = id; return go('reports'); }
+    if (act === 'rltReport') { st.rType = 'realtor'; st.rRealtor = id; return go('reports'); }
+    if (act === 'togglePause') {
+      const t = T(id); t.status = t.status === 'Paused' ? (t.credits > 0 ? 'Active' : 'Out of credit') : 'Paused';
+      audit(`${t.status === 'Paused' ? 'Paused' : 'Resumed'} lead buying for ${t.name}`, 'Admin action'); render(); D.tenant(id); renderSide(); return toast(`${t.name}: lead buying ${t.status === 'Paused' ? 'paused' : 'resumed'}.`);
+    }
+    if (act === 'credit') {
+      const t = T(id), amt = +$('#credAmt').value; t.credits += amt; if (t.status === 'Out of credit') t.status = 'Active';
+      audit(`Added ${usd(amt)} courtesy credits to ${t.name}`, 'Goodwill'); render(); D.tenant(id); renderSide(); return toast(`${usd(amt)} added. ${t.name} is back in rotation.`);
+    }
+    if (act === 'viewAs') { const t = T(id); audit(`Viewed the app as ${t.name}`, 'Support'); return toast(`This would open ${t.name}’s workspace, read-only. Logged.`); }
+    if (act === 'approveV') {
+      const v = VERIFY.find(x => x.id === id); v.state = 'Verified';
+      if (v.tid) { const t = T(v.tid); t.ver = 'Verified'; t.status = t.credits > 0 ? 'Active' : 'Out of credit'; if (!t.broker && t.brokerReq) t.broker = null; }
+      const name = v.tid ? T(v.tid).name : v.name;
+      audit(`Approved verification ${v.id} for ${name}`, 'License and MLS ID checked'); renderSide(); render(); D.verify(id); return toast(`${name} is verified and can buy leads once they add credits.`);
+    }
+    if (act === 'rejectV') {
+      const v = VERIFY.find(x => x.id === id), why = $('#rejWhy').value; v.state = 'Rejected';
+      if (v.tid) T(v.tid).ver = 'Rejected';
+      const name = v.tid ? T(v.tid).name : v.name;
+      audit(`Rejected verification ${v.id} for ${name}`, why); renderSide(); render(); D.verify(id); return toast(`${name} has been told why and can resubmit.`);
+    }
+    if (act === 'reveal') {
+      const c = CONSUMERS.find(x => x.id === id), why = $('#why').value;
+      st.revealed[id] = `${why} · ${nowStamp()}`; audit(`Viewed contact info for ${c.name}`, why); D.consumer(id); return toast('Contact details shown. Added to the audit log.');
+    }
+    if (act === 'invite') {
+      const r = RECRUIT.find(x => x.id === id); r.invited = 'Nov 29'; r.link = `nestmatch.com/join?i=INV-${inviteSeq++}`;
+      audit(`Invited ${r.name} (${r.co}) to join`, `${r.saves} buyer saves on ${r.listings} listings`); render(); return toast(`Invite sent with a tracked link: ${r.link}`);
+    }
+    if (act === 'refund') {
+      const l = LEADS.find(x => x.id === id); l.status = 'Refunded'; l.trace.push(['Refunded', '$30 returned to Ana Ruiz as credit']); T('t1').credits += 30;
+      audit(`Refunded ${l.id} to Ana Ruiz as $30 credit`, 'Phone number not in service'); renderSide(); render(); D.lead(id); return toast(`${l.id} refunded. $30 credit returned.`);
+    }
+    if (act === 'rejectRefund') { const l = LEADS.find(x => x.id === id); l.status = 'Delivered'; audit(`Rejected refund request on ${l.id}`, 'Contact details were valid'); renderSide(); render(); D.lead(id); return toast('Refund request rejected. The realtor is notified.'); }
+    if (act === 'savePricing') { audit('Updated pricing and lead rules', `Cap ${RULES.cap}; 20% invoiced to ${RULES.invoiceTo.toLowerCase()}`); return toast('Saved. Applies to leads created from now on.'); }
+    if (act === 'publishConsent') {
+      const text = ($('#consentDraft').value || '').trim(); if (!text) return toast('Write the wording first.');
+      const v = 'v' + (CONSENT_VERSIONS.length + 1); CONSENT_VERSIONS.unshift({ v, date: 'Nov 29', text, count: 0 }); st.consentDraft = '';
+      audit(`Published consent wording ${v}`, 'Interview & consent editor'); render(); return toast(`${v} is live. Existing consents keep the version they agreed to.`);
+    }
+    if (act === 'refresh') {
+      const f = FEEDS.find(x => x.id === id); f.refreshed = 'just now'; f.status = 'Healthy'; f.cls = 'ok'; f.checks.forEach(c => { if (c[1].startsWith('Refreshed')) c[0] = 'y'; });
+      audit(`Forced refresh of ${f.name} feed`, 'Refresh limit exceeded'); renderSide(); render(); return toast(`${f.name} refreshed. ${f.listings.toLocaleString()} listings updated.`);
+    }
+    if (act === 'pauseFeed') { const f = FEEDS.find(x => x.id === id); audit(`Paused display of ${f.name} listings`, 'Admin action'); f.status = 'Paused'; f.cls = 'bad'; renderSide(); render(); return toast(`${f.name} listings hidden from consumers and plugins.`); }
+    if (act === 'asked') { const f = FEEDS.find(x => x.id === id); f.ask = 'Asked Nov 29 · awaiting reply'; audit(`Asked ${f.name} whether listings may be used for sold leads`, 'Open question D41'); render(); return toast('Recorded. Follow up if there’s no reply in two weeks.'); }
+    if (act === 'signoff') { const p = PLUGINS.find(x => x.id === id); p.mlsOk = 'Signed off Nov 29'; audit(`Recorded ${p.mls} sign-off for ${p.realtor}’s listings plugin`, 'MLS confirmation received'); render(); return toast(`${p.realtor}’s listings plugin can go live.`); }
+    if (act === 'nudge') return toast('Email drafted to the MLS data-licensing contact.');
+    if (act === 'completePR') { const p = PRIVACY.find(x => x.id === id); p.status = 'Complete'; audit(`Completed ${p.id}: ${p.type.toLowerCase()} for ${p.client}`, 'Privacy request'); renderSide(); render(); return toast(`${p.id} marked complete. The person is emailed a confirmation.`); }
     if (act === 'newSchedule') return D.schedule(null);
     if (act === 'saveSchedule') {
       const d = st.draft, isNew = !d.id;
@@ -836,75 +1018,34 @@ input.cell:focus { border-color: var(--accent); outline: none; }
       closeDrawer(); if (st.view === 'reports') render(); return toast(`Scheduled. Next send ${nextSend(d)}.`);
     }
     if (act === 'sendTest') { RUNS.unshift([nowStamp(), `${schedName(st.draft)} (test)`, st.draft.recipients[0] || '—', 'Delivered']); if (st.view === 'reports') render(); return toast(`Test sent to ${st.draft.recipients[0]}.`); }
-    if (act === 'deleteSchedule') {
-      const d = st.draft; SCHEDULES.splice(SCHEDULES.findIndex(x => x.id === d.id), 1);
-      audit(`Deleted report schedule: ${schedName(d)}`, 'Admin action'); closeDrawer(); render(); return toast('Schedule deleted.');
-    }
-    if (act === 'sendNow') {
-      const s = SCHEDULES.find(x => x.id === id); RUNS.unshift([nowStamp(), schedName(s), s.recipients.join(', '), 'Delivered']);
-      audit(`Sent ${schedName(s)} now`, 'Manual send'); render(); return toast(`Sent to ${s.recipients.length} recipient${s.recipients.length > 1 ? 's' : ''}.`);
-    }
-    if (act === 'toggleSched') {
-      const s = SCHEDULES.find(x => x.id === id); s.status = s.status === 'Active' ? 'Paused' : 'Active';
-      audit(`${s.status === 'Paused' ? 'Paused' : 'Resumed'} report schedule: ${schedName(s)}`, 'Admin action'); render();
-      return toast(s.status === 'Paused' ? 'Schedule paused.' : `Resumed. Next send ${nextSend(s)}.`);
-    }
+    if (act === 'deleteSchedule') { const d = st.draft; SCHEDULES.splice(SCHEDULES.findIndex(x => x.id === d.id), 1); audit(`Deleted report schedule: ${schedName(d)}`, 'Admin action'); closeDrawer(); render(); return toast('Schedule deleted.'); }
+    if (act === 'sendNow') { const s = SCHEDULES.find(x => x.id === id); RUNS.unshift([nowStamp(), schedName(s), s.recipients.join(', '), 'Delivered']); audit(`Sent ${schedName(s)} now`, 'Manual send'); render(); return toast(`Sent to ${s.recipients.length} recipient${s.recipients.length > 1 ? 's' : ''}.`); }
+    if (act === 'toggleSched') { const s = SCHEDULES.find(x => x.id === id); s.status = s.status === 'Active' ? 'Paused' : 'Active'; audit(`${s.status === 'Paused' ? 'Paused' : 'Resumed'} report schedule: ${schedName(s)}`, 'Admin action'); render(); return toast(s.status === 'Paused' ? 'Schedule paused.' : `Resumed. Next send ${nextSend(s)}.`); }
     if (act === 'sendOnce') {
-      const subj = st.rType === 'brokerage' ? st.rBrk : `${st.rBrk}:${st.rAgent}`, to = defaultRecipient(st.rType, subj);
+      const subj = st.rType === 'broker' ? st.rSubj : st.rRealtor, to = defaultRecipient(st.rType, subj);
       RUNS.unshift([nowStamp(), `${subjectName(st.rType, subj)} · ${st.rPeriod.toLowerCase()} (one-off)`, to, 'Delivered']); render(); return toast(`Report sent to ${to}.`);
     }
-    if (act === 'invite') return toast('Invite sent. The brokerage sets up its license and MLS details on sign-up.');
-    if (act === 'toggleBrokerage') {
-      const b = BROKERAGES.find(x => x.id === id); b.status = b.status === 'Paused' ? 'Active' : 'Paused'; b.note = b.status === 'Paused' ? 'Paused by ops admin' : '';
-      audit(`${b.status === 'Paused' ? 'Paused' : 'Resumed'} lead buying for ${b.name}`, 'Admin action'); closeDrawer(); render(); return toast(`${b.name}: lead buying ${b.status === 'Paused' ? 'paused' : 'resumed'}.`);
-    }
-    if (act === 'viewAs') { const b = BROKERAGES.find(x => x.id === id); audit(`Viewed the app as ${b.name}`, 'Support'); return toast(`This would open the agent portal as ${b.name}, read-only. Logged.`); }
-    if (act === 'reveal') {
-      const c = CLIENTS.find(x => x.id === id), why = $('#why').value;
-      st.revealed[id] = `${why} · ${nowStamp()}`; audit(`Viewed contact info for ${c.name}`, why); renderSide(); D.client(id); return toast('Contact details shown. Added to the audit log.');
-    }
-    if (act === 'refund') { const l = LEADS.find(x => x.id === id); l.status = 'Refunded'; l.trace.push(['Refunded', `By ops admin on Nov 22`]); audit(`Refunded ${l.id} (${usd(l.price)}) to ${l.to.split(' · ')[0].split(' ↔ ')[0]}`,l.dispute ? 'Dispute upheld' : 'Admin action'); renderSide(); render(); D.lead(id); return toast(`${l.id} refunded.`); }
-    if (act === 'rejectDispute') { const l = LEADS.find(x => x.id === id); l.status = 'Accepted'; audit(`Rejected dispute on ${l.id}`, 'Connection was valid'); renderSide(); render(); D.lead(id); return toast('Dispute rejected. The brokerage is notified.'); }
-    if (act === 'resend') return toast('Lead resent to the recipient.');
-    if (act === 'closeLead') {
-      const l = LEADS.find(x => x.id === id); l.closing = +$('#closePrice').value; l.status = 'Closed'; l.trace.push(['Closed', `Closing price ${usd(l.closing)} recorded Nov 22`]);
-      audit(`Recorded closing for ${l.id} at ${usd(l.closing)}`, 'Closing statement'); render(); D.lead(id); return toast(`Invoice for ${leadPrice(l)} created.`);
-    }
-    if (act === 'savePricing') { audit('Updated market pricing', 'Pricing review'); return toast('Pricing saved. Applies to leads created from now on.'); }
-    if (act === 'refresh') {
-      const f = FEEDS.find(x => x.id === id); f.refreshed = 'just now'; f.status = 'Healthy'; f.cls = 'ok'; f.checks.forEach(c => { if (c[1].startsWith('Refreshed')) c[0] = 'y'; });
-      audit(`Forced refresh of ${f.name} feed`, 'Refresh limit exceeded'); renderSide(); render(); return toast(`${f.name} refreshed. ${f.listings.toLocaleString()} listings updated.`);
-    }
-    if (act === 'pauseFeed') { const f = FEEDS.find(x => x.id === id); audit(`Paused display of ${f.name} listings`, 'Admin action'); f.status = 'Paused'; f.cls = 'bad'; renderSide(); render(); return toast(`${f.name} listings hidden from buyers and agent sites.`); }
-    if (act === 'nudge') return toast('Email drafted to the MLS data-licensing contact.');
-    if (act === 'approveVendor') {
-      const v = VENDORS.find(x => x.id === id); v.status = 'Ads only'; v.cls = 'info'; const ad = ADS.find(x => x.who === v.name); if (ad) ad.period = 'Dec 1 – Dec 31';
-      audit(`Approved ${v.name} ad after RESPA review`, 'Checklist complete'); renderSide(); render(); D.vendor(id); return toast(`${v.name} approved. Its ad starts Dec 1.`);
-    }
-    if (act === 'completePR') { const p = PRIVACY.find(x => x.id === id); p.status = 'Complete'; audit(`Completed ${p.id}: ${p.type.toLowerCase()} for ${p.client}`, 'Privacy request'); renderSide(); render(); return toast(`${p.id} marked complete. The person is emailed a confirmation.`); }
   });
   app.addEventListener('input', e => {
     const t = e.target;
     if (t.dataset.s) { updateDraft(); return; }
     if (t.id === 'clientQ') { st.clientQ = t.value; const pos = t.selectionStart; render(); const n = $('#clientQ'); n.focus(); n.setSelectionRange(pos, pos); }
-    if (t.dataset.price) PRICING[+t.dataset.price][t.dataset.k] = +t.value;
+    if (t.dataset.price) PRICING[+t.dataset.price].price = +t.value;
+    if (t.dataset.rule) RULES[t.dataset.rule] = +t.value;
     if (t.dataset.th) { st.th[+t.dataset.th] = +t.value; $('#distBox').innerHTML = distHTML(); }
     if ('comps' in t.dataset) { st.minComps = Math.max(1, +t.value || 1); $('#distBox').innerHTML = distHTML(); }
-    if (t.id === 'closePrice') {
-      const l = LEADS.find(x => x.status === 'Under contract'), p = +t.value, r = marketRef(l.market);
-      $('#feeCalc').textContent = p ? `Fee = ${usd(p)} × 2.5% × ${r}% = ${usd(p * 0.025 * r / 100)}` : `Fee = closing price × 2.5% commission × ${r}% referral`;
-      $('#closeBtn').disabled = !(p > 10000);
-    }
+    if (t.id === 'consentDraft') st.consentDraft = t.value;
   });
   app.addEventListener('change', e => {
-    if (e.target.id === 'why') $('#revealBtn').disabled = !e.target.value;
-    if (e.target.closest('#respaChecks')) $('#approveBtn').disabled = [...document.querySelectorAll('#respaChecks input')].some(i => !i.checked);
-    if (e.target.id === 'vIdx') st.idxPositiveOnly = e.target.checked;
     const t = e.target;
+    if (t.id === 'why') $('#revealBtn').disabled = !t.value;
+    if (t.id === 'rejWhy') $('#rejBtn').disabled = !t.value;
+    if (t.id === 'vIdx') st.idxPositiveOnly = t.checked;
+    if (t.id === 'rInv') { RULES.invoiceTo = t.value; toast(`20% fees will be invoiced to the ${t.value.toLowerCase()}. Save to apply.`); }
     if (t.dataset.s) updateDraft();
     if (t.id === 'rType') { st.rType = t.value; render(); }
-    if (t.id === 'rBrk') { st.rBrk = t.value; render(); }
-    if (t.id === 'rAgent') { st.rAgent = t.value; $('#reportPreview').innerHTML = reportHTML(); }
+    if (t.id === 'rSubj') { st.rSubj = t.value; $('#reportPreview').innerHTML = reportHTML(); }
+    if (t.id === 'rRealtor') { st.rRealtor = t.value; $('#reportPreview').innerHTML = reportHTML(); }
     if (t.id === 'rPeriod') { st.rPeriod = t.value; $('#reportPreview').innerHTML = reportHTML(); }
     if (t.dataset.sec) { t.checked ? st.rSecs.add(t.dataset.sec) : st.rSecs.delete(t.dataset.sec); $('#reportPreview').innerHTML = reportHTML(); }
   });
