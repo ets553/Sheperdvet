@@ -104,7 +104,7 @@ Contact details in any lead include only family members who each consented.
 | 14 | Rethink your goals | Profile fields; comparison in product | Framework + Product | Fields Built; check-in New | n/a | Later |
 | 14a | New matching homes alert (email) | Scheduled jobs; notifications | Framework | On roadmap | B1, B2 | Go-live |
 | 15 | Text message alerts | SMS | Framework | New | NEW-14 | Later |
-| 16 | App in the App Store and Google Play (app shell) | Shell support, push, in-app sign-in links; Sign in with Apple | Framework | New | NEW-16, NEW-17, PWA | Go-live |
+| 16 | App in the App Store and Google Play (app shell) | Shell support, push, in-app sign-in links; Sign in with Apple and Facebook; in-app account deletion | Framework | New | NEW-16, NEW-17, NEW-18, PWA | Go-live |
 | 17 | Industry wording | Rename; template | Framework + settings | On roadmap | A2, A4 | Prototype |
 
 Storyboard changes from Section 1: move sign-in to step 5; rebuild step 6 as three questions with a consent screen; remove the lender option; remove "Keep it private" (replaced by "just browsing", which sells no leads).
@@ -125,10 +125,13 @@ Storyboard changes from Section 1: move sign-in to step 5; rebuild step 6 as thr
 | NEW-13 | Detailed sharing settings: share some data with a business, not all | Privacy-sensitive products | Later | New |
 | NEW-14 | SMS messages to consumers, with opt-out handling | Any consumer-facing product | Later | New |
 | NEW-15 | Configurable consumer onboarding: steps, questions, options, branching, versioned consent wording; defaults from the industry template; editable by platform admins | Every industry template needs an intake flow | Prototype (defaults); Go-live (admin editing) | New (relates to A4) |
-| NEW-16 | Sign in with Apple (Apple requires an equivalent option when an iPhone app offers Google sign-in) | Any product with an iPhone app | Go-live | New (fits A1b) |
+| NEW-16 | Sign in with Apple and Facebook (Better Auth providers), with account linking, Apple private relay email, and Meta's data deletion callback. Apple requires an equivalent option when an iPhone app offers Google or Facebook sign-in. | Any product with an iPhone app | Go-live | New (A1b Better Auth is done) |
 | NEW-17 | App shell support: push notifications, sign-in links that open inside the app | Any product shipping to app stores | Go-live | New (with PWA) |
+| NEW-18 | In-app account deletion for consumers and members (Apple requirement), with confirmation, email receipt and audit log | Any product with an app | Go-live | New (relates to B6) |
 | PWA | Promote from nice-to-have to roadmap; groundwork for NEW-17 | Any consumer product | Go-live | On roadmap (nice to have) |
 | B2 note | Notifications must cover consumers, not only business members | Any product with consumers | Prototype (email) | Confirm with B2 scope |
+
+A1b (Better Auth) is done. Framework request sent: docs/framework-requests/app-shell-and-social-login.md
 
 Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one family), NEW-10 (plan gating, free plan).
 
