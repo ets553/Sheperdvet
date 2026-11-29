@@ -57,7 +57,8 @@ Contact details in any lead include only family members who each consented.
 | Consumer ↔ realtor relationship | Consent-based connection | Framework | Built | MVP |
 | Open lead sold to up to 4 realtors | Brokered connections with a cap | Framework | New (NEW-1) | MVP |
 | Buy leads by area | Consumer matching subscriptions | Framework + settings | New (NEW-7) | MVP |
-| House | Shared asset with consumer links and "listed by" business | Framework + settings (A4 catalog) | Built mechanism; sharing Check (NEW-9) | MVP |
+| House | One asset per house, owned by its listing agent's business | Framework + settings (A4 catalog) | Built mechanism; business ownership New (NEW-9) | MVP |
+| Who saved or removed a house, and when | Product table: consumer, family, house, saved/removed, timestamp | Product | New | MVP |
 | What a connected realtor sees | All-or-nothing sharing; "Why?" reasons never shown to businesses (product rule) | Framework + Product | Built; detailed sharing New (NEW-13, Later) | MVP |
 | Houses from the MLS feed | Scheduled import job | Product, on B1 | B1 on roadmap | MVP |
 | House profile | Consumer profile fields (owner answered "sure"; read as existing) | Framework + settings | Built (confirm) | MVP |
@@ -72,13 +73,13 @@ Contact details in any lead include only family members who each consented.
 
 | ID | Addition | Generic because | Priority | Status |
 |---|---|---|---|---|
-| NEW-1 | Brokered connections with a cap: up-front consent to up to N businesses of a kind; consent record stores wording, time and channels (phone, text, email); platform creates connections; consumer told who | Any marketplace or lead-gen product | MVP | New (consent-record part pending check 7) |
+| NEW-1 | Brokered connections with a cap: up-front consent to up to N businesses of a kind; a consent record storing the exact wording, date and time, and channels (phone, text, email); platform creates connections; consumer told who | Any marketplace or lead-gen product | MVP | New |
 | NEW-2 | Assignment and member-scoped visibility | Any CRM-style product with teams | Later | New |
 | NEW-5 | Business affiliations with parent approvals | Franchises, agencies, independent contractors | MVP | New |
 | NEW-6 | More than one kind of business per product | Two-sided B2B products | MVP | New (possibly part of A4) |
 | NEW-7 | Consumer matching subscriptions | Lead-gen, related to Advertising spec | MVP | New |
 | NEW-8 | One-off invoices for amounts known later | Success fees, commissions | Later | New (A3) |
-| NEW-9 | Shared assets: many-to-many consumer links with a type; "listed by" business | Inventory, rentals, events | MVP | Check |
+| NEW-9 | Business-owned assets: an asset that belongs to a business (the listing agent) rather than one consumer, viewable by consumers. Removed if the framework already allows it. | Inventory, rentals, events | MVP | New |
 | NEW-11 | Sponsored billing: parent business pays for affiliates | Franchises, agencies | Later | New |
 | NEW-12 | Admin-managed prices for usage charges; discounts on usage charges | Any usage-billed product | MVP | New (A3) |
 | NEW-13 | Detailed sharing settings: share some data with a business, not all | Privacy-sensitive products | Later | New |
@@ -87,11 +88,7 @@ Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one
 
 ## Checks for the owner
 
-Answered: self-signup yes; family roles yes, one family only; plan gating and free plan yes; coupons on usage no; sharing all or nothing; consumer profile fields "sure" (read as yes).
-
-Still open:
-3. Assets: one house shared by many consumers (Option A), or one copy per consumer (Option B)? Can an asset be linked to a business?
-7. When a consumer approves a connection, does the framework store the consent wording, time and channels, or only "approved, on date"?
+All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating and free plan: yes. Coupons on usage: no. Sharing: all or nothing. Consumer profile fields: "sure" (read as yes). Assets: one copy per house, with who saved it and when (swipe history kept in the product). Consent record: assumed not stored today; covered by NEW-1.
 
 ## Open questions (product)
 
