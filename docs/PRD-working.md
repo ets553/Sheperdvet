@@ -149,7 +149,7 @@ Storyboard changes from Section 2: form consent wording names the up-to-4-realto
 
 | # | Feature | Framework pieces | Bucket | Status | Roadmap | Priority |
 |---|---|---|---|---|---|---|
-| 1 | Realtor sign-up: license number, MLS agent ID, lead areas, ask to join a broker | Business sign-up; business profile fields; affiliation request | Framework + settings | Sign-up Built; profile fields Check; affiliation New | NEW-5 | Prototype |
+| 1 | Realtor sign-up: license number, MLS agent ID, lead areas, ask to join a broker | Business sign-up; business profile fields; affiliation request | Framework + settings | Sign-up and profile fields Built; affiliation New | NEW-5 | Prototype |
 | 1a | Realtor verification before buying leads or claiming listings | Business verification status set by platform admins | Framework | New | NEW-24 | Prototype (by hand); Go-live (workflow) |
 | 2 | Today: leads waiting with reply timers, activity feed, numbers | Product views; notifications | Product + Framework | New; in-app On roadmap | B2 | Prototype |
 | 3 | Leads list and detail: contact, profile, saved homes, consent wording | Connection; consent record | Framework | Built; consent record New | NEW-1 | Prototype |
@@ -167,7 +167,7 @@ Storyboard changes from Section 2: form consent wording names the up-to-4-realto
 | 6b | 20% model (broker approval, signed referral agreement) | Affiliation approvals; agreement in product | Framework + Product | New | NEW-5 | Go-live |
 | 6c | Charges and invoices | Stripe customer portal; usage line items | Framework | Built; usage On roadmap | A3 | Go-live |
 | 7 | New-lead alerts | Email now; push via app shell; text later | Framework | Email Built; push New; text New | B2, NEW-17, NEW-14 | Prototype (email); Go-live (push) |
-| 8 | Listings plugin (paid add-on): embeddable plugin with all the realtor's listings, swipe, value badges, leads to the realtor; optional hosted page with custom domain | Embeddable widgets and public business pages; add-on billing | Framework + Product (plugin, MLS display rules) | New; add-ons Check | NEW-25, NEW-27 | Go-live |
+| 8 | Listings plugin (paid add-on): embeddable plugin with all the realtor's listings, swipe, value badges, leads to the realtor; optional hosted page with custom domain | Embeddable widgets and public business pages; add-on billing | Framework + Product (plugin, MLS display rules) | New; add-on billing Built | NEW-25 | Go-live |
 | 9 | Reports and email schedule | Scheduled email reports; background jobs | Framework + Product (report content) | New; jobs On roadmap | NEW-26, B1 | Go-live |
 | 10 | Assistant access | Member / Viewer | Framework | Built | n/a | Later |
 
@@ -210,13 +210,12 @@ Storyboard changes from Section 3: separate realtor and broker workspaces (no ro
 | NEW-24 | Business verification: a status only platform admins can set, required before selected actions | Any marketplace | Prototype (by hand); Go-live (workflow) | New |
 | NEW-25 | Embeddable widgets and public business pages: a business embeds a widget of its public assets on any website (theming, allowed domains), plus an optional hosted page with custom domain | Catalog and inventory products | Go-live | New |
 | NEW-26 | Scheduled email reports: a business picks a report, frequency, time and recipients | Any B2B product | Go-live | New (uses B1) |
-| NEW-27 | Paid add-ons on top of a plan (e.g. listings plugin, listing agent subscription) | Any SaaS with optional extras | Go-live | Check whether plans already support add-ons |
 | PWA | Promote from nice-to-have to roadmap; groundwork for NEW-17 | Any consumer product | Go-live | On roadmap (nice to have) |
 | B2 note | Notifications must cover consumers, not only business members | Any product with consumers | Prototype (email) | Confirm with B2 scope |
 
 A1b (Better Auth) is done. Framework request sent: docs/framework-requests/app-shell-and-social-login.md
 
-Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one family), NEW-10 (plan gating, free plan).
+Removed as already built: NEW-3 (consumer self-signup), NEW-4 (family roles, one family), NEW-10 (plan gating, free plan), NEW-27 (paid add-ons on a plan).
 
 ## Checks for the owner
 
@@ -224,9 +223,7 @@ All answered. Self-signup: yes. Family roles: yes, one family only. Plan gating 
 
 ## Checks still open
 
-1. Can one person belong to two businesses and switch between them (broker-owner who also sells)?
-2. Can a business have extra profile fields (license number, MLS agent ID)?
-3. Can a business buy paid add-ons on top of its plan?
+None. Section 3 answers: a broker-owner can also sell as a realtor (assumed one sign-in can belong to both their broker business and realtor business and switch between them; if not, add a framework item); businesses can have extra profile fields; plans support paid add-ons.
 
 ## Open questions (product)
 
